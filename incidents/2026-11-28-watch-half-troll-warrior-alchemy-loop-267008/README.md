@@ -7,3 +7,7 @@ The Borg map captures turn 267,008. The case preserves original saves from turns
 The original recording has not been reexecuted. The live shop goal is unavailable in a save, and the specific action rejected at the shop boundary remains unknown. The local pack-slack value was `-1`. This case does not establish that setting as the cause.
 
 The [evidence archive](borg-warrior-alchemy-loop.tar.gz) contains the original saves, Borg map, exact recording settings, live trace excerpts, and the fresh-memory comparison. The [archive checksum](SHA256SUMS) and the manifest inside the archive cover the retained bytes.
+
+## Follow-up: replays from turn 266,801 (2026-11-28)
+
+Fresh-Borg replays of the original turn-266,801 save were run on the recording build and on builds with the borg-reborn-rs fixes (#1398, #1401, #1414). None reproduces the loop. All reproduce the Home-entrance drops that came just before it, and the fixed builds step to floor and ignore those items. See [replay-266801](replay-266801/README.md).
