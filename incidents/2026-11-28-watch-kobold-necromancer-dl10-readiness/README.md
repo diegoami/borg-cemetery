@@ -1,0 +1,7 @@
+# Kobold Necromancer falls short of the DL10 teleport and healing requirements
+
+The level 24 Kobold Necromancer `Borg261128204027` reached DL11 on P-Borg build `3926961e678d25ad71a4efec148061595936d210`. Later traces repeatedly rejected DL10 with zero or one long-range teleport against the restock requirement of two. The profile's separate preparedness check required three. This case supports [borg-reborn-rs #1438](https://github.com/diegoami/borg-reborn-rs/issues/1438).
+
+At turn 4,574,397 the character held 97,455 gold, one Potion of Cure Critical Wounds, and 14 Cure Light Wounds. At 4,606,891 the DL10 readiness trace rejected two Critical potions against the required three. At 4,607,631 he still held two Critical, 95,553 gold, and a Staff of Teleportation with six charges. The capture documents the kit and purchase history. It does not establish that a shop had an affordable Critical potion on any particular visit when he left without one.
+
+The [evidence archive](borg-necromancer-dl10-readiness.tar.gz) contains the native save, original settings, frame observations, purchase excerpts and representative failed readiness checks. The save is the latest captured checkpoint from the same character. Its turn is recorded in the archive and is distinct from the sampled frames. No matching Borg map or full-session replay is included. The [archive checksum](SHA256SUMS) and its internal manifest cover the retained files.
