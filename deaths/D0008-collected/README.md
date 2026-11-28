@@ -10,7 +10,7 @@ Published alias: `D0008`. Canonical identity: [death-id.json](death-id.json).
 | --- | --- |
 | Cause | a grey mold |
 | Death turn | 10940 |
-| Program version | [5c23742ced30ad76ab9778cfa8bf23f04fc0eb1f](https://github.com/diegoami/borg-rs/commit/5c23742ced30ad76ab9778cfa8bf23f04fc0eb1f) |
+| Program version | [5c23742ced30ad76ab9778cfa8bf23f04fc0eb1f](https://github.com/diegoami/patched-borg-c/commit/5c23742ced30ad76ab9778cfa8bf23f04fc0eb1f) |
 
 ## Build, watch or play
 

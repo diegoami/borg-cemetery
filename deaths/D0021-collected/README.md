@@ -10,7 +10,7 @@ Published alias: `D0021`. Canonical identity: [death-id.json](death-id.json).
 | --- | --- |
 | Cause | Grip, Farmer Maggot's Dog |
 | Death turn | 10881 |
-| Program version | [5cd2258dd78d9fed83c11f5df6a3afe88889337a](https://github.com/diegoami/borg-rs/commit/5cd2258dd78d9fed83c11f5df6a3afe88889337a) |
+| Program version | [5cd2258dd78d9fed83c11f5df6a3afe88889337a](https://github.com/diegoami/patched-borg-c/commit/5cd2258dd78d9fed83c11f5df6a3afe88889337a) |
 
 ## Build, watch or play
 

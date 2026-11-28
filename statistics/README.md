@@ -6,7 +6,7 @@ Death-archive statistics, separated by registry and exact retained build. These 
 
 | Registry | Dossiers | Known start families | Missing family | Retained attempts | Explicit repeats | Build groups |
 | --- | --- | --- | --- | --- | --- | --- |
-| [cemetery](sources/cemetery.md) | 343 | 343 | 0 | 351 | 8 | 39 |
+| [cemetery](sources/cemetery.md) | 348 | 345 | 0 | 364 | 12 | 43 |
 | [reborn-historical](sources/reborn-historical.md) | 2378 | 2375 | 0 | 2378 | 0 | 114 |
 
 Shared declared/qualified family keys across registry pairs: **1**. Registry totals are not pooled into an independent-birth count. Different family keys do not prove unrelated births.
@@ -29,7 +29,7 @@ A dossier is one retained case. Start families group declared/qualified starting
 
 | Metric | Known records | Minimum | Median | Mean | Maximum |
 | --- | --- | --- | --- | --- | --- |
-| turn | 343 | 160 | 13621 | 39910.08 | 1094860 |
+| turn | 348 | 160 | 13847 | 40074.14 | 1094860 |
 | depth | 318 | 0 | 1 | 1.35 | 18 |
 | level | 318 | 1 | 2 | 2.92 | 12 |
 
@@ -76,14 +76,18 @@ A build group uses project, commit, source-input hash, executable hash, implemen
 | [better-borg-c · 867c777845fd · 53cf9896b1c37b5e](builds/better-borg-c-867c777845fd-53cf9896b1c37b5e/README.md) | Unknown | Unknown | 5 | 5 | 27770 | Unknown |
 | [borg-reborn-rs · e5cc54697cf5 · 91efad63f300e348](builds/borg-reborn-rs-e5cc54697cf5-91efad63f300e348/README.md) | rust | no | 4 | 4 | 5100 | 0 |
 | [borg-rs · f772eb6dcb93 · 4190bcfe4490dd59](builds/borg-rs-f772eb6dcb93-4190bcfe4490dd59/README.md) | rust | yes | 4 | 4 | 5915.5 | 1 |
+| [better-borg-c · 1b95154f65b2 · e4fbfbb582213862](builds/better-borg-c-1b95154f65b2-e4fbfbb582213862/README.md) | Unknown | Unknown | 2 | 1 | 20445 | Unknown |
 | [better-borg-c · 1cd426af4848 · 140e093e023497bc](builds/better-borg-c-1cd426af4848-140e093e023497bc/README.md) | Unknown | Unknown | 2 | 2 | 112464 | Unknown |
 | [borg-reborn-rs · 103b50a4b7f6 · b293e1e65c7f1ae5](builds/borg-reborn-rs-103b50a4b7f6-b293e1e65c7f1ae5/README.md) | rust | no | 2 | 2 | 34021.5 | 1.5 |
 | [borg-reborn-rs · 24be98732748 · 7a1bcfe29ee1b68f](builds/borg-reborn-rs-24be98732748-7a1bcfe29ee1b68f/README.md) | c-pristine | no | 2 | 2 | 12626.5 | 1.5 |
 | [borg-reborn-rs · 24be98732748 · 7e2132ba8ad4f753](builds/borg-reborn-rs-24be98732748-7e2132ba8ad4f753/README.md) | rust | no | 2 | 2 | 12626.5 | 1.5 |
 | [borg-reborn-rs · 6cd5c8bf8245 · 36c4bcd3e05292c4](builds/borg-reborn-rs-6cd5c8bf8245-36c4bcd3e05292c4/README.md) | rust | no | 2 | 2 | 8567 | 1 |
 | [borg-reborn-rs · f02cd2940a74 · dd041c611ca31f4a](builds/borg-reborn-rs-f02cd2940a74-dd041c611ca31f4a/README.md) | rust | no | 2 | 2 | 42460.5 | 1 |
+| [better-borg-c · 127483bc4724 · ef65f88fa9a4d50c](builds/better-borg-c-127483bc4724-ef65f88fa9a4d50c/README.md) | Unknown | Unknown | 1 | 1 | 20445 | Unknown |
 | [better-borg-c · 22f817c96843 · 56d66261cfdedc8a](builds/better-borg-c-22f817c96843-56d66261cfdedc8a/README.md) | Unknown | Unknown | 1 | 1 | 179053 | Unknown |
 | [better-borg-c · 2cebef1b0f39 · ac0538b9d41fc2dd](builds/better-borg-c-2cebef1b0f39-ac0538b9d41fc2dd/README.md) | Unknown | Unknown | 1 | 1 | 73100 | Unknown |
+| [better-borg-c · 337e50eb6c73 · d6c122ddfee4e107](builds/better-borg-c-337e50eb6c73-d6c122ddfee4e107/README.md) | Unknown | Unknown | 1 | 1 | 174862 | Unknown |
+| [better-borg-c · 45eac63bd9f7 · b119584e092ef44d](builds/better-borg-c-45eac63bd9f7-b119584e092ef44d/README.md) | Unknown | Unknown | 1 | 1 | 20445 | Unknown |
 | [better-borg-c · 5c23742ced30 · 6b9c9e1452a9173e](builds/better-borg-c-5c23742ced30-6b9c9e1452a9173e/README.md) | Unknown | Unknown | 1 | 1 | 10940 | Unknown |
 | [borg-reborn-rs · 08631d514134 · cc3e21278f3800b0](builds/borg-reborn-rs-08631d514134-cc3e21278f3800b0/README.md) | rust | no | 1 | 1 | 3640 | 1 |
 | [borg-reborn-rs · 7f8c6b80a617 · 3316a68f0837207c](builds/borg-reborn-rs-7f8c6b80a617-3316a68f0837207c/README.md) | rust | yes | 1 | 1 | 96820 | 2 |

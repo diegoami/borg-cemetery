@@ -4,7 +4,7 @@ Curated dossiers retained in this checkout.
 
 Recomputed from `deaths/D*/record.json` and accompanying identity/summary/assessment files in this checkout.
 
-Input inventory SHA-256: `1fe9de2a5396aa9b676f5c74f6d0f4fb4a584dd61be295b49a3d266d02882fce`.
+Input inventory SHA-256: `1461111289a1cf6941819c3a89e4462b54baca64cafa53d78a61ccd4a4d7ae64`.
 
 The companion snapshot for an external source retains normalized statistical fields and per-file hashes, not raw logs, saves or executables. Unknown seeds are not replaced by requested seed values.
 
@@ -28,6 +28,7 @@ The companion snapshot for an external source retains normalized statistical fie
 | a giant white louse | 6 |
 | a giant yellow centipede | 6 |
 | a clear icky thing | 6 |
+| a gallant | 5 |
 | a white worm mass | 4 |
 | a rock lizard | 4 |
 | burning to a cinder in lava | 3 |
@@ -46,7 +47,6 @@ The companion snapshot for an external source retains normalized statistical fie
 | a soldier ant | 1 |
 | a scout | 1 |
 | a Quarterstaff | 1 |
-| a gallant | 1 |
 | an apprentice | 1 |
 | a kobold archer | 1 |
 | a large kobold | 1 |
@@ -56,6 +56,7 @@ The companion snapshot for an external source retains normalized statistical fie
 | a mean-looking mercenary | 1 |
 | a poison pit | 1 |
 | a pseudo-dragon | 1 |
+| a stegocentipede | 1 |
 | a killer brown beetle | 1 |
 | a griffon | 1 |
 | a blood falcon | 1 |
@@ -71,7 +72,7 @@ Among retained death dossiers only; no comparison of survival performance is imp
 
 | Metric | Known records | Minimum | Median | Mean | Maximum |
 | --- | --- | --- | --- | --- | --- |
-| turn | 343 | 160 | 13621 | 39910.08 | 1094860 |
+| turn | 348 | 160 | 13847 | 40074.14 | 1094860 |
 | depth | 318 | 0 | 1 | 1.35 | 18 |
 | level | 318 | 1 | 2 | 2.92 | 12 |
 
@@ -128,6 +129,7 @@ Among retained death dossiers only; no comparison of survival performance is imp
 | Elf Necromancer | 3 |
 | Hobbit Paladin | 3 |
 | Gnome Necromancer | 3 |
+| Human Warrior; default point buy; normal UI birth | 3 |
 | Human Rogue | 2 |
 | Gnome Mage | 2 |
 | Human Warrior | 2 |
@@ -159,8 +161,10 @@ Among retained death dossiers only; no comparison of survival performance is imp
 | High-Elf Blackguard | 1 |
 | Half-Elf Warrior | 1 |
 | Dwarf Blackguard | 1 |
+| HeadlessDeathProtocol Human Warrior | 1 |
 | Hobbit Rogue | 1 |
-| Human Warrior; default point buy; normal UI birth | 1 |
+| ReplayHeadlessDeath Human Warrior | 1 |
+| ReplayVisibleDeath | 1 |
 | Measure Gnome Mage | 1 |
 | Measure Half-Elf Warrior | 1 |
 | Measure Gnome Paladin | 1 |

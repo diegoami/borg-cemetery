@@ -10,7 +10,7 @@ Published alias: `D0013`. Canonical identity: [death-id.json](death-id.json).
 | --- | --- |
 | Cause | a small kobold |
 | Death turn | 3716 |
-| Program version | [867c777845fd7453f175da4692a8468c734f6380](https://github.com/diegoami/borg-rs/commit/867c777845fd7453f175da4692a8468c734f6380) |
+| Program version | [867c777845fd7453f175da4692a8468c734f6380](https://github.com/diegoami/patched-borg-c/commit/867c777845fd7453f175da4692a8468c734f6380) |
 
 ## Build, watch or play
 

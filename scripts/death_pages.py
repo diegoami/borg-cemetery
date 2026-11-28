@@ -37,7 +37,7 @@ def save_page(directory, content):
 
 
 def source_link(program, source):
-    if program in ('borg-rs', 'borg-reborn-rs', 'better-borg-c') and re.fullmatch(r'[0-9a-f]{7,40}', str(source)):
+    if program in ('borg-rs', 'borg-reborn-rs', 'patched-borg-c') and re.fullmatch(r'[0-9a-f]{7,40}', str(source)):
         return f'[{source}](https://github.com/diegoami/{program}/commit/{source})'
     return text(source)
 
@@ -160,7 +160,11 @@ def dossier_page(directory):
     identity = record.get('identity', {})
     summary = read(directory / 'summary.json')
     source = first(identity.get('source'), identity.get('git_rev'))
-    program = 'borg-reborn-rs' if str(record.get('schema', '')).startswith('borg-reborn-rs/') else 'borg-rs'
+    schema = record.get('schema', '')
+    if schema.startswith('better-borg-c/'):
+        program = 'patched-borg-c'
+    else:
+        program = 'borg-reborn-rs' if schema.startswith('borg-reborn-rs/') else 'borg-rs'
     seed = identity.get('seed')
     terminal = record.get('terminal', {})
     human_inventory(directory)
@@ -185,6 +189,10 @@ def dossier_page(directory):
     if original.is_file():
         body = original.read_text().split('\n', 1)[-1].strip()
         body = re.sub(r'\[([^]]+)\]\([^)]*\.jsonl?[^)]*\)', r'\1 (machine evidence retained separately)', body)
+        if program == 'patched-borg-c':
+            original_docs = ('https://github.com/diegoami/patched-borg-c/blob/'
+                             'cc4c3e43aa0a863ad2fc4adab8f930277d181900/docs/')
+            body = body.replace('](../../measurement/', '](' + original_docs + 'measurement/')
         content += [body, '']
     animations = sorted((directory / 'media').glob('last-*-turns*.gif'),
                         key=lambda g: int(g.stem.split('-')[1]) if g.stem.split('-')[1].isdigit() else 0)
