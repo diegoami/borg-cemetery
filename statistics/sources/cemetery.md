@@ -4,13 +4,13 @@ Curated dossiers retained in this checkout.
 
 Recomputed from `deaths/D*/record.json` and accompanying identity/summary/assessment files in this checkout.
 
-Input inventory SHA-256: `433b0d9972e57a77db7bada858e49c0ce8645fbf92cc1bdabb1f48fa93a701b9`.
+Input inventory SHA-256: `1fe9de2a5396aa9b676f5c74f6d0f4fb4a584dd61be295b49a3d266d02882fce`.
 
 The companion snapshot for an external source retains normalized statistical fields and per-file hashes, not raw logs, saves or executables. Unknown seeds are not replaced by requested seed values.
 
 | Cause | Dossiers |
 | --- | --- |
-| a crow | 38 |
+| a crow | 41 |
 | poison | 32 |
 | a wild cat | 27 |
 | a grey mushroom patch | 25 |
@@ -24,24 +24,25 @@ The companion snapshot for an external source retains normalized statistical fie
 | a giant white mouse | 9 |
 | a cave spider | 8 |
 | a small kobold | 8 |
+| a kobold shaman | 7 |
 | a giant white louse | 6 |
 | a giant yellow centipede | 6 |
 | a clear icky thing | 6 |
-| a kobold shaman | 5 |
 | a white worm mass | 4 |
+| a rock lizard | 4 |
+| burning to a cinder in lava | 3 |
 | an acolyte | 3 |
 | a scrawny cat | 3 |
-| a rock lizard | 3 |
+| a kobold | 3 |
 | a wild dog | 3 |
 | a black naga | 3 |
 | a blue yeek | 3 |
 | Sméagol | 2 |
-| a kobold | 2 |
 | starvation | 2 |
 | a snaga | 2 |
-| burning to a cinder in lava | 2 |
 | a blue worm mass | 2 |
 | a fruit bat | 2 |
+| a priest | 1 |
 | a soldier ant | 1 |
 | a scout | 1 |
 | a Quarterstaff | 1 |
@@ -70,30 +71,30 @@ Among retained death dossiers only; no comparison of survival performance is imp
 
 | Metric | Known records | Minimum | Median | Mean | Maximum |
 | --- | --- | --- | --- | --- | --- |
-| turn | 334 | 160 | 13471 | 39213.44 | 1094860 |
-| depth | 309 | 0 | 1 | 1.32 | 18 |
-| level | 309 | 1 | 2 | 2.90 | 12 |
+| turn | 343 | 160 | 13621 | 39910.08 | 1094860 |
+| depth | 318 | 0 | 1 | 1.35 | 18 |
+| level | 318 | 1 | 2 | 2.92 | 12 |
 
 ## Characters
 
 | Character | Dossiers |
 | --- | --- |
-| Human Ranger | 17 |
-| Human Druid | 14 |
+| Human Ranger | 18 |
+| Human Druid | 15 |
 | Elf Ranger | 10 |
+| Human Necromancer | 10 |
+| Human Priest | 9 |
 | Half-Troll Ranger | 9 |
-| Human Necromancer | 9 |
 | Gnome Ranger | 8 |
-| Human Priest | 8 |
+| Half-Troll Necromancer | 7 |
 | Elf Rogue | 7 |
+| Human Paladin | 7 |
+| Human Mage | 7 |
 | Dwarf Necromancer | 7 |
 | Half-Orc Ranger | 7 |
 | Gnome Priest | 6 |
-| Half-Troll Necromancer | 6 |
 | Half-Elf Mage | 6 |
-| Human Paladin | 6 |
 | Half-Troll Priest | 6 |
-| Human Mage | 6 |
 | Dunadan Necromancer | 6 |
 | Hobbit Ranger | 6 |
 | Dunadan Ranger | 6 |
@@ -109,6 +110,7 @@ Among retained death dossiers only; no comparison of survival performance is imp
 | Dwarf Mage | 4 |
 | Kobold Priest | 4 |
 | Half-Elf Ranger | 4 |
+| Elf Warrior | 4 |
 | Half-Elf Necromancer | 4 |
 | Dunadan Priest | 4 |
 | Gnome Druid | 4 |
@@ -117,7 +119,6 @@ Among retained death dossiers only; no comparison of survival performance is imp
 | Elf Priest | 3 |
 | High-Elf Ranger | 3 |
 | Kobold Mage | 3 |
-| Elf Warrior | 3 |
 | Kobold Ranger | 3 |
 | Dunadan Blackguard | 3 |
 | Dwarf Ranger | 3 |
@@ -129,6 +130,7 @@ Among retained death dossiers only; no comparison of survival performance is imp
 | Gnome Necromancer | 3 |
 | Human Rogue | 2 |
 | Gnome Mage | 2 |
+| Human Warrior | 2 |
 | High-Elf Necromancer | 2 |
 | Elf Blackguard | 2 |
 | Half-Elf Paladin | 2 |
@@ -157,7 +159,6 @@ Among retained death dossiers only; no comparison of survival performance is imp
 | High-Elf Blackguard | 1 |
 | Half-Elf Warrior | 1 |
 | Dwarf Blackguard | 1 |
-| Human Warrior | 1 |
 | Hobbit Rogue | 1 |
 | Human Warrior; default point buy; normal UI birth | 1 |
 | Measure Gnome Mage | 1 |
