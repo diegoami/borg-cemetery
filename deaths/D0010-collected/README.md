@@ -10,7 +10,7 @@ Published alias: `D0010`. Canonical identity: [death-id.json](death-id.json).
 | --- | --- |
 | Cause | a kobold |
 | Death turn | 6309 |
-| Program version | [1cd426af4848f36d8f027bfae5114c7efcd572f6](https://github.com/diegoami/borg-rs/commit/1cd426af4848f36d8f027bfae5114c7efcd572f6) |
+| Program version | [1cd426af4848f36d8f027bfae5114c7efcd572f6](https://github.com/diegoami/patched-borg-c/commit/1cd426af4848f36d8f027bfae5114c7efcd572f6) |
 
 ## Build, watch or play
 

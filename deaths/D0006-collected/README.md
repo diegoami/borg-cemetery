@@ -10,7 +10,7 @@ Published alias: `D0006`. Canonical identity: [death-id.json](death-id.json).
 | --- | --- |
 | Cause | a killer brown beetle |
 | Death turn | 73100 |
-| Program version | [2cebef1b0f39aa068cde45b422df681a0e80d188](https://github.com/diegoami/borg-rs/commit/2cebef1b0f39aa068cde45b422df681a0e80d188) |
+| Program version | [2cebef1b0f39aa068cde45b422df681a0e80d188](https://github.com/diegoami/patched-borg-c/commit/2cebef1b0f39aa068cde45b422df681a0e80d188) |
 
 ## Build, watch or play
 

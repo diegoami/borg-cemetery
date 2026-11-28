@@ -10,7 +10,7 @@ Published alias: `D0007`. Canonical identity: [death-id.json](death-id.json).
 | --- | --- |
 | Cause | a soldier |
 | Death turn | 179053 |
-| Program version | [22f817c96843cc45da41dcefb0856ca507d8c66a](https://github.com/diegoami/borg-rs/commit/22f817c96843cc45da41dcefb0856ca507d8c66a) |
+| Program version | [22f817c96843cc45da41dcefb0856ca507d8c66a](https://github.com/diegoami/patched-borg-c/commit/22f817c96843cc45da41dcefb0856ca507d8c66a) |
 
 ## Build, watch or play
 
