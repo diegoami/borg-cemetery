@@ -1,4 +1,4 @@
-<!-- Adapted from diegoami/better-borg-c 85b6ba8e3748e061db1ff1206163c27272d2de31; original dual licence in angband/docs/copying.rst. -->
+<!-- Adapted from diegoami/patched-borg-c 85b6ba8e3748e061db1ff1206163c27272d2de31; original dual licence in angband/docs/copying.rst. -->
 # Death review: brainstorming and overall assessment
 
 Required when processing a natural-death report or materially updating its

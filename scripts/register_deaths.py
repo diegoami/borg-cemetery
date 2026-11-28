@@ -32,7 +32,7 @@ def _register(root):
             raise ValueError(f'Incomplete native death identity: {path}')
         dossier_page(path.parent)
         schema = str(record.get('schema', ''))
-        program = 'better-borg-c' if schema.startswith('better-borg-c/') else ('borg-reborn-rs' if schema.startswith('borg-reborn-rs/') else 'borg-rs')
+        program = 'patched-borg-c' if schema.startswith('better-borg-c/') else ('borg-reborn-rs' if schema.startswith('borg-reborn-rs/') else 'borg-rs')
         version = identity.get('git_rev', identity.get('source'))
         entries.append(f"| [{canonical_id(path.parent, record)}]({path.parent.name}/README.md) · {text(record['id'])} | {text(identity.get('seed', 'Not used / saved RNG'))} | "
                        f"{source_link(program, version)} | {text(record.get('raw_cause', 'Not recorded'))} | "

@@ -26,14 +26,14 @@ by itself.
   [../docs/death-analysis.md](../docs/death-analysis.md) is the cross-case
   survival analysis.
 
-## What is in here (88 dossiers, 2026-11-17)
+## Historical imports
 
 | Group | Dossiers | Source | What they are |
 | --- | ---: | --- | --- |
 | `D0001`–`D0004` (`-seedNNNN-class`) | 4 | borg-rs `f772eb6d` | First imported nine-class cohort, 2026-11-07 ([cohort page](cohort-2026-11-07.md)) |
 | `D0005`, `D0006` (`-recorded`) | 2 | borg-rs | Recorded games with original recordings ([release](https://github.com/diegoami/borg-cemetery/releases/tag/recordings-2026-11-15)) |
 | `D0007` | 1 | borg-reborn-rs `e9a6a521` | Seed 102 validation birth: report, GIF, three playable scenarios |
-| `D0006`–`D0030` (`-collected`) | 25 | better-borg-c (C Borg) | Natural deaths collected from CI, several builds |
+| `D0001`–`D0030` (C dossiers) | 30 | patched-borg-c | Natural deaths across several C builds. [Original registry](https://github.com/diegoami/patched-borg-c/blob/cc4c3e43aa0a863ad2fc4adab8f930277d181900/docs/deaths/README.md) |
 | `D0031`–`D0068` (`-rust-seedNNN`) | 38 | borg-reborn-rs `8a0b57c8` | Zoo #123 small tier, plan and town arms ([run report](../runs/2026-11-16-zoo-reborn-plan-m13-small/README.md)) |
 | `D0069`–`D0086` (`-rust-seedNNN`) | 18 | borg-reborn-rs `4ecb93d7` | Zoo #138 small tier with the #423 survival fixes ([run report](../runs/2026-11-16-zoo-reborn-survival-small/README.md)) |
 
