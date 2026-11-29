@@ -18,6 +18,10 @@ Report with the last 100 recorded screens (private page): https://claude.ai/arti
 - **Unused at death:** 3 Potions of True Seeing (engine effect `CURE:BLIND`) and 1 Potion of Speed. `borg_caution.rs:388` lists mushrooms, Cure Light/Serious/Critical, staffs and Healing as blind cures, not True Seeing, which the Borg uses only as Detect Invisible. The fatal fight never considered speed; the last Speed was spent at turn 761,941 on a salamander and a scout (danger 110).
 - **The paired control says nothing about this death.** The two arms split at game turn 225,268: the ship arm kept a spare War Hammer the off arm dropped (`town_home_melee_spares`), and the games differ from there.
 
+## Follow-up
+
+- True Seeing as a blindness cure, behind a flag (compiled 0): [borg-reborn-rs#1499](https://github.com/diegoami/borg-reborn-rs/pull/1499), issue [borg-reborn-rs#1498](https://github.com/diegoami/borg-reborn-rs/issues/1498). On this game, with the flag on, a replay from birth matches the original until turn 770,911, where the Borg quaffs True Seeing, and it was alive at turn 900,000 (CL19, max DL9). One game on a patched copy of the specimen, not a rate.
+
 ## Not checked
 
 - What produced danger 675 from a 12-HP centipede at turn 770,643.
