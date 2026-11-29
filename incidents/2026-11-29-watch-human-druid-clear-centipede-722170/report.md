@@ -12,8 +12,9 @@ uncompressed payloads were re-hashed against the manifest on 2026-11-29: no
 mismatch.
 
 **Status: analysis, not reviewed.** A watched death outside the seeded
-population registry: one life, never a survival-rate sample. The birth seed is
-unknown and nothing was replayed (see
+population registry: one life, never a survival-rate sample. The startup seed
+(4004229632, verified against the first frame, see `birth-seed.json`) is known;
+nothing was replayed (see
 [What this evidence cannot show](#what-this-evidence-cannot-show)).
 
 How claims are marked: **Observed** is in the retained logs; **Source** is read
@@ -26,7 +27,9 @@ lead for an experiment, not a finding (RULES 14).
 The Druid was already leaving the level (the `leaving` and `fleeing` goals are
 set at every retained decision) and stood in a corridor against the wall of a
 **monster nest**. Double-speed stegocentipedes, a killer brown beetle and an
-invisible giant clear centipede came out and met a Druid with **no mana** and
+invisible giant clear centipede came out. The Druid had rested before it walked
+here, and it spent its mana on **ten spell casts** against the first arrivals;
+by the time the stegocentipedes reached melee it had **no mana** and
 **seven wound potions**. The potions were spent one turn at a time between 721,867
 and 722,027 and did not end the fight. A Phase Door that two HP-dependent gates
 refused at 70 and 61 HP, a retreat into a dead-end spur and a last Phase Door at 15
@@ -101,6 +104,16 @@ seven times between 721,487 and 721,677, the potion kind unlogged; sends `a q` n
 times between 721,727 and 721,827 and `f 0` from 721,587 to 721,847. Mana reaches
 0 at 721,797 and stays there. The frames put HP at 82 at 721,767 and at 74 then 108
 across a quaff at 721,797. Position is (52,57) from 721,767 to 721,917.
+
+**Before the contact the Borg rested.** The last rest key (`R &`) is at 720,306 and
+the next key comes 590 game turns later (59 Druid turns, the length of a rest from
+low to full; its end state is not logged). It then walked about 26 turns (721,056 to
+721,307) and made contact at 721,427. So the engagement did not start from a skipped
+rest. SP at 721,427 is **not logged** (the frames start at 721,767, at 1 SP), but the
+stream has **ten spell casts** between 721,427 and 721,787 (`m b e`, `m a d`, at
+721,427–721,477, 721,507, 721,517, 721,567 and 721,787) and mana reaches 0 on the
+way. **Inferred:** the mana pool was spent on earlier targets while the nest kept
+sending more, with no gap long enough to rest.
 
 The retained logs do not identify the first targets. By 721,857 the Borg was out of
 mana, and its candidate list shows every spell and device at `nonpositive_return`
@@ -208,7 +221,7 @@ it.
 
 | # | Factor | Evidence | Strength |
 |---|---|---|---|
-| 1 | Engaged out of mana, against a double-speed group next to a nest | mana 0 from 721,797; one positive attack candidate; 117 stegocentipede blows | Observed |
+| 1 | Fought on after the mana ran out, against a double-speed group next to a nest | mana 0 from 721,797; one positive attack candidate; 117 stegocentipede blows; the Borg had rested at 720,306 | Observed; the full-rest start is **Inferred** |
 | 2 | Healing judged one turn at a time | seven quaffs, each lifting HP over the modelled reply; "not winning" already logged at 721,977 | Observed + Source |
 | 3 | The 50%-HP cliff in the unknown-landing gate | refused at 65% and 56%, accepted at 41%; the log suffix and the code agree | Observed + Source |
 | 4 | The last landing sample cannot see unexplored ground | below 50% HP never-seen grids are skipped (Source); the landing grid was never seen and had five occupied neighbours (Observed); the sample's contents are **not** logged | Observed + Source; the link is **Inferred** |
@@ -228,14 +241,72 @@ the spur, 20 HP a turn would have exceeded a lone beetle's roughly 10 HP a turn.
 Whether the core ever uses a staff in combat healing is not answered here (all quaffs
 are potions; no `u` appears).
 
+## Could it have rested?
+
+Before the fight it did (above). During it, the evidence points the other way.
+
+**Source** (`borg_recover.rs` at the pin). A mana rest starts when SP is below 80% of
+the maximum (`recover_mana_rest_sp_tenths` 8: 20 of 26 here), the danger is low enough
+(`avoidance` over `recover_danger_divisor` 4, or the stricter divisor 10), nothing in
+view blocks it (`borg_check_rest`), and food, cuts and poison allow it. The setting
+`recover_mana_rest_full_hp` is on. Both holds that keep a Borg from resting near a
+monster are **off** in this run: `recover_rest_monster_turns` = 0 and
+`recover_rest_reach_stairs` = 0. So nothing in the settings stopped a rest
+that the game itself would allow. The game does not allow one with an awake monster in
+view: a rest breaks at once, and the contact here was continuous from 721,427 (keys
+every ten turns, all attacks, casts, quaffs, shots or steps).
+
+**Observed:** the one rest during the retained fight is `R &` at 722,077, after the
+first Phase Door. It ran three turns (44 to 47 HP, 0 to 1 SP) and ended when the next
+stegocentipede came into view at 722,107. Against monsters at speed +10 that follow
+by smell (20) and hearing (12), a rest that needs a quiet minute is not available once
+they are awake and tracking. The question is therefore not "why did it not rest" but
+"why did it not leave before it ran dry".
+
+**Where the choice was.** The ranged exchange from 721,727 (`a q`, then `f 0`) means
+the stegocentipede was still at range for several Druid turns while mana was already
+at 0 to 1 and `BF_THRUST` was the only positive attack. That window, roughly 721,727
+to 721,857, is where leaving (stairs, Recall, Phase and rest) was cheapest. Its notes
+are not retained (the messages start at 721,856), so what the core considered then,
+and whether it logged a Recall forecast, is unknown.
+
+**How to change it: hypotheses, each testable.**
+
+1. **A "mana gone" trigger for casters.** When a caster whose best attack was a spell
+   is at or below a floor of its mana (for instance below `recover_mana_rest_sp_tenths`),
+   an awake mover is known that is faster than the Borg, and the fight race
+   (`#759`) is not clearly winning on melee alone, do not wait for the monster to arrive:
+   read Phase Door or Recall, or walk to a close staircase, while the monster is still
+   at range. Cost to measure: it will also fire on fights the Borg wins today.
+2. **An earlier Recall.** `caution_recall_survival` refuses a flight Recall when the
+   modelled contact exposure over the longest delay (34 turns) reaches HP. At 722,047 that
+   figure was 1,072 HP. The same forecast taken while the first monster is still ten
+   grids away should pass. Test: log the forecast on every think from the first
+   awake mover in view, and read Recall at the first pass when the Borg is `leaving`.
+3. **Count the mana in the fight race.** `#759` uses "finite supplies"; give a caster's
+   mana the same treatment, so "not winning" appears when the SP for the kill is not
+   there, not only when HP loses the race.
+4. **A pre-fight floor.** Resting to full before the walk already happened here. A
+   higher floor would not have changed this death, since the pool was spent during
+   the fight. It is not the lever.
+
+**How to test any of them.** The startup seed is now in the record and the key stream
+is retained, so the run can in principle be rebuilt from birth with the recorder build
+and the recorded inputs; that would also give the missing messages and notes for
+721,427 to 721,856, the SP history, and saves just before contact for counterfactual
+starts. That needs the build at `1ae411b1f` with the same compiler as the originating
+machine, and a replay that matches the recorded RNG state at frame 1 and the death
+at 722,170. A saved start restores the game but not the Borg's memory, so results on a
+loaded save are fresh-Borg trials, not the original life.
+
 ## What this evidence cannot show
 
 - **No pre-fight checkpoint.** Only the exit save exists, so there is no saved
   position from which to try an alternative. The "first observable contact"
   start the Cemetery prefers cannot be made from this recording; the full recorder
   streams and the matching executable remain on the originating machine.
-- **No replay.** The birth seed is unknown, the exit save was not reopened and the
-  recording was not replay-verified. The frame excerpt starts at 721,767 and the
+- **No replay.** The startup seed is known (`birth-seed.json`) but the game was not
+  replayed, the exit save was not reopened and the recording was not replay-verified. The frame excerpt starts at 721,767 and the
   messages at 721,856.
 - **The landing samples are not retained.** Which grids the 22-of-100 at 722,167
   counted is unknown, and so is whether a sampled grid lay in the nest.
@@ -261,7 +332,8 @@ None is proposed as a change; each needs a measurement before it is a claim.
    Creepy crawlies nest, and the engine lets the Borg's own death dump see it. Does the
    core treat a nest as a room to keep away from, and does the stairs-or-Recall decision
    happen early, while the first monster is still alone?
-5. **Mana reserve before a fight a caster can only melee**, and **the Staff of Cure
+5. **What a caster does when its mana is gone and a faster group is still coming.**
+   See [Could it have rested?](#could-it-have-rested) above. Also **the Staff of Cure
    Light Wounds** in combat healing.
 
 ## Where the evidence is
