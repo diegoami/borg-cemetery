@@ -299,14 +299,65 @@ machine, and a replay that matches the recorded RNG state at frame 1 and the dea
 at 722,170. A saved start restores the game but not the Borg's memory, so results on a
 loaded save are fresh-Borg trials, not the original life.
 
+## Replay from the seed and two experiments (2026-11-29)
+
+**Replay.** Build: `1ae411b1f` with GCC 13.3 on x86-64 (argument order right to left,
+as the harness requires), recorder on, `harness/run.sh OUT 4004229632 0 2 730000 menu,exact`
+(Human, Druid), the settings in this directory.
+- **The birth reproduces exactly.** Frame 1 has the same RNG state and index (17) as
+  `birth-seed.json`.
+- **The play does not.** Comparing the Borg's keys with `recorded-actions.txt.gz`
+  (leaving out the pseudo-keys 57344 and the spaces that the X11 stream logs and the
+  headless frontend does not), 118 keys agree and the 119th differs at **game turn 701**:
+  the original steps `9`, the replay `3`, during exploration on DL1 after several
+  town/DL1 stair changes. Two independent replays are identical to each other (66,861
+  keys), so the build is deterministic; the original differs from it for a reason this
+  evidence does not show. **No code path before turn 701 in the retained files can
+  explain it**; the owner's full native recording (inputs, RNG stream) is the missing
+  evidence. Until then **the original life cannot be rebuilt**, so the missing notes
+  (721,427 to 721,856), the SP history and a save before the contact are still
+  unavailable.
+- **The replay is another life from the same seed**, and it ends at game turn 513,437,
+  CL7, DL1 (max DL2): out of light (`Need to refuel but cant!`), tunnelling, killed by
+  an unseen monster (`Something bites you`). It is a reproducible death in its own
+  right (same command), unrelated to the nest. It was not analysed further here.
+
+**The mana test (experiment).** `caution_mana_gone_percent`: a caster below a share of its
+SP, with an awake faster monster in view, tries the flight Recall before the fight. In
+three short fresh-start runs it fired twice (a giant white mouse, speed +10), and the
+existing survival forecast refused both times (`modelled contact exposure 105.96 HP`
+against 35 HP). The same forecast refused Recall for the stegocentipedes at 722,047
+(1,072 HP against 70). **A mana test that only starts Recall cannot make this Borg leave**
+while a double-speed monster is in view: the forecast charges the longest delay (34 turns)
+at the full contact rate. Leaving on foot was not possible either (the stairs were over 20
+steps away, the monsters move two grids a turn). So, on this evidence, the point where a
+mana test could matter is before the monsters are awake and near, which is what
+detection is for.
+
+**Detect Life for the Druid (experiment).** The core's panel check tries Detect Evil,
+Detect Monsters, Read Minds and Seek Battle; none is a Druid spell, and Detect Life is only
+in the study ratings. Switch `light_detect_life` adds it. It needs the Druid's own override
+`light_detect_evil_spell_min_level__druid` (shipped at 10, the #685 mana rule) to be at or
+below the Druid's level, otherwise the whole chain is skipped; the global value does not
+override the class value. From a saved CL6 Druid on DL1/town, with that override at 1,
+it cast Detect Life **98 times in about 3,000 Druid turns** (6% failure, 1 SP), logged
+`You sense life!` and `Detected evil` and marked each panel. The control run with the
+same save and seed never cast it. Not shown: what the Borg does with a detected nest,
+whether the mana it costs is worth it, or whether it avoids a death like this one. That
+needs exploring play at CL10 or more, on many starts (a borg-zoo request, RULES 20), and
+the nest-avoidance rule itself is still to be designed. The patch
+([experiment-detect-life-and-mana-gate.patch](experiment-detect-life-and-mana-gate.patch),
+three files, both switches default 0) is not applied to any repository.
+
 ## What this evidence cannot show
 
 - **No pre-fight checkpoint.** Only the exit save exists, so there is no saved
   position from which to try an alternative. The "first observable contact"
   start the Cemetery prefers cannot be made from this recording; the full recorder
   streams and the matching executable remain on the originating machine.
-- **No replay.** The startup seed is known (`birth-seed.json`) but the game was not
-  replayed, the exit save was not reopened and the recording was not replay-verified. The frame excerpt starts at 721,767 and the
+- **No exact replay.** The startup seed reproduces the birth but not the play (diverges
+  at game turn 701, see above); the exit save was not reopened and the recording was not
+  replay-verified. The frame excerpt starts at 721,767 and the
   messages at 721,856.
 - **The landing samples are not retained.** Which grids the 22-of-100 at 722,167
   counted is unknown, and so is whether a sampled grid lay in the nest.
