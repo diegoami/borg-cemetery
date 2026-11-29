@@ -1,11 +1,13 @@
 {
-  "birth_seed": null,
+  "birth_seed": 4004229632,
+  "birth_seed_evidence": "birth-seed.json",
   "character": "Borg261129185859",
   "class": "Druid",
   "date": "2026-11-29",
   "executable_sha256": "d8c991d3d0ab261c38743710ac96e2d78e3de7123370cc4bf7eb6aa6d10ec9dd",
   "files_sha256": {
-    "README.md": "71b1540acc4274e3909873c3834696eb7a70e5ccc70a0facd58e6c1a89bb9f89",
+    "README.md": "ee7f9a7b82cd687a4b786a4d37905a8ee0ad7270ab8abd0f9be8fa600434c261",
+    "birth-seed.json": "518a4fab3952f902206ff259e81db8ad1be9f1fb652bd04562c88c1d9fcda1d8",
     "borg-death-log.txt.gz": "a0931da6369108343921bae2e3178858b77d86af7d8dec2b61bf754dfb641afe",
     "borg.txt": "6c1eee13b3f71e48d936861a8e7b19f902b6b197375f3c1c9381c36c62f318d1",
     "complete.json": "ddfc02ce581423e8892f6ba8d62c2da8e6150834e21e72c9486bfef10a4e9b5d",
@@ -33,7 +35,7 @@
   "kind": "recorded watched-game death",
   "limits": [
     "Watched death outside the seeded population registry.",
-    "The birth seed is unknown and exact replay was not attempted.",
+    "The startup seed was verified against frame 1. Exact replay was not attempted.",
     "The exit save was not reopened. Its bytes match the recorded world-fingerprint save and the live character-slot save.",
     "Full recorder streams and the matching executable are retained locally outside Git."
   ],
