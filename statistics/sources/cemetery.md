@@ -4,7 +4,7 @@ Curated dossiers retained in this checkout.
 
 Recomputed from `deaths/D*/record.json` and accompanying identity/summary/assessment files in this checkout.
 
-Input inventory SHA-256: `1461111289a1cf6941819c3a89e4462b54baca64cafa53d78a61ccd4a4d7ae64`.
+Input inventory SHA-256: `f05c35dc7da391823ce2178e2471926421990316e76feab0768f49c0a846002f`.
 
 The companion snapshot for an external source retains normalized statistical fields and per-file hashes, not raw logs, saves or executables. Unknown seeds are not replaced by requested seed values.
 
@@ -39,6 +39,7 @@ The companion snapshot for an external source retains normalized statistical fie
 | a black naga | 3 |
 | a blue yeek | 3 |
 | Sméagol | 2 |
+| an ironfist priest | 2 |
 | starvation | 2 |
 | a snaga | 2 |
 | a blue worm mass | 2 |
@@ -61,7 +62,6 @@ The companion snapshot for an external source retains normalized statistical fie
 | a griffon | 1 |
 | a blood falcon | 1 |
 | a giant white ant | 1 |
-| an ironfist priest | 1 |
 | a brown mold | 1 |
 | a baby black dragon | 1 |
 | a radiation eye | 1 |
@@ -72,9 +72,9 @@ Among retained death dossiers only; no comparison of survival performance is imp
 
 | Metric | Known records | Minimum | Median | Mean | Maximum |
 | --- | --- | --- | --- | --- | --- |
-| turn | 348 | 160 | 13847 | 40074.14 | 1094860 |
-| depth | 318 | 0 | 1 | 1.35 | 18 |
-| level | 318 | 1 | 2 | 2.92 | 12 |
+| turn | 349 | 160 | 13847 | 42168.50 | 1094860 |
+| depth | 319 | 0 | 1 | 1.37 | 18 |
+| level | 319 | 1 | 2 | 2.97 | 17 |
 
 ## Characters
 
@@ -119,6 +119,7 @@ Among retained death dossiers only; no comparison of survival performance is imp
 | Elf Mage | 4 |
 | Elf Priest | 3 |
 | High-Elf Ranger | 3 |
+| Human Warrior | 3 |
 | Kobold Mage | 3 |
 | Kobold Ranger | 3 |
 | Dunadan Blackguard | 3 |
@@ -132,7 +133,6 @@ Among retained death dossiers only; no comparison of survival performance is imp
 | Human Warrior; default point buy; normal UI birth | 3 |
 | Human Rogue | 2 |
 | Gnome Mage | 2 |
-| Human Warrior | 2 |
 | High-Elf Necromancer | 2 |
 | Elf Blackguard | 2 |
 | Half-Elf Paladin | 2 |
