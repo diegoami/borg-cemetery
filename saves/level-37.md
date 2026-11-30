@@ -8,6 +8,7 @@
 
 | Character | Race and class | Depth | State | Save | Evidence |
 | --- | --- | ---: | --- | --- | --- |
+| 1 | Gnome Mage | 0 | alive | [371853485d5117d8e9fed6108149d6a284bb91bf52cd8dc232421686bb0375ba.save.gz](../characters/saves/371853485d5117d8e9fed6108149d6a284bb91bf52cd8dc232421686bb0375ba.save.gz?raw=true) | [characters](../characters/README.md) |
 | 1 | Gnome Mage | 0 | alive | [mage-quiver-300-town.save.gz](../scenarios/late-inventory-mage-10815143/mage-quiver-300-town.save.gz?raw=true) | [scenarios/late-inventory-mage-10815143](../scenarios/late-inventory-mage-10815143/README.md) |
 | 1 | Gnome Mage | 0 | alive | [mage-quiver-40-town.save.gz](../scenarios/late-inventory-mage-10815143/mage-quiver-40-town.save.gz?raw=true) | [scenarios/late-inventory-mage-10815143](../scenarios/late-inventory-mage-10815143/README.md) |
 | 1 | Gnome Mage | 0 | alive | [mage-quiver-300-town.save.gz](../scenarios/town-quiver-1168/mage-quiver-300-town.save.gz?raw=true) | [scenarios/town-quiver-1168](../scenarios/town-quiver-1168/README.md) |
