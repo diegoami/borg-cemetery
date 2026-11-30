@@ -9,6 +9,7 @@ Each position has its source engine pin. A replay starts a fresh Borg and should
 
 | Race and class | CL | Location | Deepest DL so far | Gold | Turn | Seed | Save | Source |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | --- | --- |
+| Human Warrior | 31 | Town | 24 | 887 | 2,999,211 | 212818316 | [Save](saves/1b7ce4b60723cd97bbd73be52c70809276bb1f32adb648464fffef50169bfbcd.save.gz) | [Zoo run](https://github.com/diegoami/borg-zoo/actions/runs/46489044133) |
 | Human Warrior | 29 | Town | 21 | 167,292 | 2,500,102 | 212818316 | [Save](saves/4b2dc7722e26c54781c2b38a87859870da5946ef3b5649675ca4e629698a1cae.save.gz) | [Zoo run](https://github.com/diegoami/borg-zoo/actions/runs/46277668740) |
 | Human Warrior | 28 | Town | 22 | 368 | 2,500,003 | 212818316 | [Save](saves/f40ed3773d1a154627eb90643184133b93f54307fda5d53daede138b18db0622.save.gz) | [Zoo run](https://github.com/diegoami/borg-zoo/actions/runs/46489044133) |
 | Human Druid | 24 | Town | 19 | 349 | 2,500,010 | 1759985081 | [Save](saves/87d662d7de35b7a3a39499f1b1edaea6671af47da19ac3dd06da87fe61f1e782.save.gz) | [Zoo run](https://github.com/diegoami/borg-zoo/actions/runs/46439954529) |
