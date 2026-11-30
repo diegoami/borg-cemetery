@@ -1,0 +1,44 @@
+# Pull a Cemetery save
+
+Use the [saved-character catalog](../saves/README.md) to choose a save by its
+current character level. For another repository, pin the full Cemetery commit
+and the save's SHA-256 in the consuming run or fixture manifest.
+
+```bash
+CEMETERY=/path/to/borg-cemetery
+CEMETERY_COMMIT='FULL_CEMETERY_COMMIT'
+
+# In the consuming repository, list living level-10 saves as JSON.
+python3 "$CEMETERY/scripts/save_catalog.py" list 10 --ref "$CEMETERY_COMMIT"
+
+# Copy the sha256 of the chosen entry from that output.
+SAVE_SHA256='SHA256_FROM_LIST'
+python3 "$CEMETERY/scripts/save_catalog.py" pull "$SAVE_SHA256" ./character.save \
+  --ref "$CEMETERY_COMMIT"
+```
+
+The output filename must be new. The command reads the catalog and the original
+file or archive from the same commit, unpacks the save, and checks the SHA-256 of
+the uncompressed bytes before writing. The `evidence` field points to the
+source case at that commit. Use it to find the recorded build, configuration
+and lineage before loading the save. When running the Borg from a saved
+position, the engine state includes its saved RNG and the Borg starts with
+fresh memory.
+
+The only dependencies are Git, Python 3.10 or later, and a Cemetery checkout
+containing the pinned commit. For a dedicated checkout with on-demand blob
+fetching, use `git clone --filter=blob:none --sparse https://github.com/diegoami/borg-cemetery.git`
+and run `git -C borg-cemetery sparse-checkout add scripts`. The retrieval command
+can read the catalog and selected artifact through Git even when those
+directories are absent from the working tree.
+
+[The JSON catalog](../saves/catalog.json?raw=true) is also available for direct
+integration. Its `path` is relative to the repository root, `member` is the
+exact ZIP or tar member if applicable, and `sha256` hashes the uncompressed
+save. Read the catalog and artifact at the same commit.
+
+## Refreshing the catalog
+
+Stage new save files, archives and evidence metadata, then run
+`python3 scripts/save_catalog.py build` from a full checkout and stage the
+changes under `saves/` with the evidence. CI checks the generated catalog.

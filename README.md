@@ -2,6 +2,9 @@
 
 Recorded Angband Borg runs, written death investigations and playable saved scenarios.
 
+**[Browse saved characters by level](saves/README.md)** ·
+[Pull a save from another repository](docs/pull-saves.md)
+
 Borg and engine code stays in [borg-rs](https://github.com/diegoami/borg-rs)
 and [borg-reborn-rs](https://github.com/diegoami/borg-reborn-rs). This repository
 owns the [shared native death tools](docs/native-death-tools.md), run outputs,
