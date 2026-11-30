@@ -9,7 +9,7 @@ Every confirmed natural death gets an immutable source/build/input identity, ori
 > validation evidence. See [POINTER.md](POINTER.md) for the seam
 > (`BORG_DEATH_RECORDS_DIR`) and storage ownership.
 
-Dossiers: 159; distinct starting conditions: 158; retained process attempts: 158 (including repeats). This registry is not a survival-rate estimate.
+Dossiers: 160; distinct starting conditions: 159; retained process attempts: 159 (including repeats). This registry is not a survival-rate estimate.
 
 | Case | Discussion | Actual source | Seed | Raw cause | Death turn | Diagnosis |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -28,6 +28,7 @@ Dossiers: 159; distinct starting conditions: 158; retained process attempts: 158
 | [D-97512514298b2fb40f3ae10eb9728f2fe85ffe2d5eab6d0de38978036a94a94f](D-97512514298b2fb40f3ae10eb9728f2fe85ffe2d5eab6d0de38978036a94a94f/report.md) | unassigned | `68e39b7e8480` | 1031 | a crow | 3785 | unassessed |
 | [D-98bd7dc4f45defde70b12aeb5be17e4121678924814bbe544eee6caf6f1b88c0](D-98bd7dc4f45defde70b12aeb5be17e4121678924814bbe544eee6caf6f1b88c0/report.md) | unassigned | `e6446749f1e5` | 1024 | Fang, Farmer Maggot's Dog | 15673 | unassessed |
 | [D-b442f698797d568fd386bf61edea8cb45b95d21fbe0f605251d3a7b76b90275e](D-b442f698797d568fd386bf61edea8cb45b95d21fbe0f605251d3a7b76b90275e/report.md) | unassigned | `e6446749f1e5` | 1040 | a salamander | 4816 | unassessed |
+| [D-b8baa63b8c407eaed03a3616b1427d606f50c9b6dde648d0542475132d202dd5](D-b8baa63b8c407eaed03a3616b1427d606f50c9b6dde648d0542475132d202dd5/report.md) | unassigned | `d8d88af5d8ea` | 1017 | a fatal wound | 16410 | unassessed |
 | [D-bc1b22fc1490a595039e8df87926d78d7b6f752d38ca588737e242f79228eb06](D-bc1b22fc1490a595039e8df87926d78d7b6f752d38ca588737e242f79228eb06/report.md) | unassigned | `68e39b7e8480` | 1024 | Fang, Farmer Maggot's Dog | 15673 | unassessed |
 | [D-ca05d8af700ac4976a4c7823327ff0c3f401e7dc60ae0fe2e25995ec067a57fe](D-ca05d8af700ac4976a4c7823327ff0c3f401e7dc60ae0fe2e25995ec067a57fe/report.md) | unassigned | `68e39b7e8480` | 1071 | a gallant | 54788 | unassessed |
 | [D-d94eeb911c8d6ae0cc2a50cce142fa95cab7a7871f93b8d7eb6027dd18ef40b4](D-d94eeb911c8d6ae0cc2a50cce142fa95cab7a7871f93b8d7eb6027dd18ef40b4/report.md) | unassigned | `e6446749f1e5` | 1044 | a wild cat | 47367 | unassessed |
