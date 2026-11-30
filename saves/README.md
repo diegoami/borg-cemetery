@@ -2,7 +2,7 @@
 
 # Saved characters
 
-Browse 5,611 distinct save files by current character level. Each level page links to individual downloads, archived checkpoints and their source evidence.
+Browse 5,617 distinct save files by current character level. Each level page links to individual downloads, archived checkpoints and their source evidence.
 
 | Character level | Alive | Dead |
 | --- | ---: | ---: |
@@ -21,17 +21,18 @@ Browse 5,611 distinct save files by current character level. Each level page lin
 | [Level 13](level-13.md) | 1 | 0 |
 | [Level 14](level-14.md) | 4 | 0 |
 | [Level 15](level-15.md) | 7 | 0 |
-| [Level 16](level-16.md) | 3 | 0 |
+| [Level 16](level-16.md) | 4 | 0 |
 | [Level 17](level-17.md) | 16 | 0 |
 | [Level 18](level-18.md) | 3 | 0 |
 | [Level 19](level-19.md) | 6 | 0 |
-| [Level 20](level-20.md) | 5 | 0 |
+| [Level 20](level-20.md) | 6 | 0 |
 | [Level 21](level-21.md) | 1 | 0 |
-| [Level 22](level-22.md) | 5 | 1 |
+| [Level 22](level-22.md) | 6 | 1 |
 | [Level 23](level-23.md) | 2 | 0 |
-| [Level 24](level-24.md) | 5 | 0 |
-| [Level 25](level-25.md) | 3 | 0 |
+| [Level 24](level-24.md) | 6 | 0 |
+| [Level 25](level-25.md) | 4 | 0 |
 | [Level 27](level-27.md) | 2 | 0 |
+| [Level 28](level-28.md) | 1 | 0 |
 | [Level 29](level-29.md) | 1 | 0 |
 | [Level 37](level-37.md) | 5 | 0 |
 | [Level 45](level-45.md) | 10 | 0 |

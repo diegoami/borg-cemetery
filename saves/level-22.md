@@ -9,6 +9,7 @@
 | Character | Race and class | Depth | State | Save | Evidence |
 | --- | --- | ---: | --- | --- | --- |
 | Borg | Human Blackguard | 6 | alive | [739156a55c847e0a07fd1db3f871d685f48781be5d9081a6bfc6a43134dad134.save.gz](../characters/saves/739156a55c847e0a07fd1db3f871d685f48781be5d9081a6bfc6a43134dad134.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Druid | 0 | alive | [65c65ff089f0d6aca0a5d0ffa94d56f86c6cbba1e3fee08c5bab8872165fa94a.save.gz](../characters/saves/65c65ff089f0d6aca0a5d0ffa94d56f86c6cbba1e3fee08c5bab8872165fa94a.save.gz?raw=true) | [characters](../characters/README.md) |
 | Borg | Human Rogue | 0 | alive | [25528d68a2bc5848d251162e0fe4ebcb9d97d8b3a72aeef089e7690041524e3a.save.gz](../characters/saves/25528d68a2bc5848d251162e0fe4ebcb9d97d8b3a72aeef089e7690041524e3a.save.gz?raw=true) | [characters](../characters/README.md) |
 | Borg | Human Rogue | 5 | alive | [5ca31e406884be10d67742ac4b79fb7351f71d56b9f0ea3f6c714ad225576467.save.gz](../characters/saves/5ca31e406884be10d67742ac4b79fb7351f71d56b9f0ea3f6c714ad225576467.save.gz?raw=true) | [characters](../characters/README.md) |
 | Borg | Human Warrior | 0 | alive | [warrior-165.save.gz](../scenarios/warrior-empty-sling-1102/warrior-165.save.gz?raw=true) | [scenarios/warrior-empty-sling-1102](../scenarios/warrior-empty-sling-1102/README.md) |
