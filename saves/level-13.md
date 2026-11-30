@@ -4,6 +4,12 @@
 
 [All character levels](README.md) · [Download and use a save](README.md#using-a-save)
 
+## Individual downloads
+
+| Character | Race and class | Depth | State | Save | Evidence |
+| --- | --- | ---: | --- | --- | --- |
+| Borg | Human Necromancer | 3 | alive | [c4d85313557995ed7d2ca103007e1affea19629f4a75c13ef7119bed1924a312.save.gz](../characters/saves/c4d85313557995ed7d2ca103007e1affea19629f4a75c13ef7119bed1924a312.save.gz?raw=true) | [characters](../characters/README.md) |
+
 ## Archived saves
 
 ### balanced-999-incidents / bank-43979480269.tgz

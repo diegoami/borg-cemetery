@@ -8,4 +8,8 @@
 
 | Character | Race and class | Depth | State | Save | Evidence |
 | --- | --- | ---: | --- | --- | --- |
+| Borg | Human Blackguard | 4 | alive | [dfa890135c4aafc880d0434f4e257f60e7bcf4ee571b0b559e543843ac59f769.save.gz](../characters/saves/dfa890135c4aafc880d0434f4e257f60e7bcf4ee571b0b559e543843ac59f769.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Mage | 5 | alive | [797257069f98a55688cdb97cd7b72fa9a0b9df00d16b478c1e25f98405feb2de.save.gz](../characters/saves/797257069f98a55688cdb97cd7b72fa9a0b9df00d16b478c1e25f98405feb2de.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Paladin | 13 | alive | [6b24fe483acdae12893cb68a9a6678c0e5dcfa99b245bd552938e846e8297fbe.save.gz](../characters/saves/6b24fe483acdae12893cb68a9a6678c0e5dcfa99b245bd552938e846e8297fbe.save.gz?raw=true) | [characters](../characters/README.md) |
 | Borg | Human Warrior | 5 | alive | [5ff0cc6fc539c34569bf86e5362adbd672c8ff13083b425265643c02f1770a8b.save.gz](../characters/saves/5ff0cc6fc539c34569bf86e5362adbd672c8ff13083b425265643c02f1770a8b.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Warrior | 7 | alive | [ea13ad8230e9f21502d857a1e4688eebf9e521406c6004b5211c9ebb4a981f11.save.gz](../characters/saves/ea13ad8230e9f21502d857a1e4688eebf9e521406c6004b5211c9ebb4a981f11.save.gz?raw=true) | [characters](../characters/README.md) |
