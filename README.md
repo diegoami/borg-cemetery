@@ -53,6 +53,27 @@ Each death directory opens a `README.md` landing page on GitHub. CI generates
 these for new deaths and their episodes, including explicit unavailable states
 for evidence that was not retained. Original reports and records stay intact.
 
+## Zoo long-run checkpoints
+
+[Browse the character saves](characters/README.md) from Zoo runs by race,
+class, level, gold and location. Town saves retain their original wallet,
+inventory and engine RNG for matched shopping comparisons.
+
+After a Zoo long-save run, download its `raw-*` and `cells-*` artifacts and
+pass their directory, run ID and attempt to the importer. It keeps the latest
+checkpoint of each life, the first ones at useful level thresholds, and a
+high-level town arrival when one was captured. Reimporting adds no copies.
+The importer checks Zoo evidence hashes and the catalogue stores the exact
+original save and configuration. Stage the retained files and regenerate the
+canonical save catalogue so the new checkpoints appear in level listings.
+
+```sh
+python3 scripts/import_zoo_character_saves.py --artifacts ./zoo-artifacts --run RUN_ID --attempt ATTEMPT
+python3 scripts/import_zoo_character_saves.py --check
+git add characters
+python3 scripts/save_catalog.py build
+```
+
 ## Read and replay
 
 Every death and scenario directory has executable launchers, generated as part

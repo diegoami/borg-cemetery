@@ -4,6 +4,16 @@
 
 [All character levels](README.md) · [Download and use a save](README.md#using-a-save)
 
+## Individual downloads
+
+| Character | Race and class | Depth | State | Save | Evidence |
+| --- | --- | ---: | --- | --- | --- |
+| Borg | Human Blackguard | 1 | alive | [5e37df6930e31cbe0bc0880f75bbdbd56a7a0e766bb13b71578c731d9b684246.save.gz](../characters/saves/5e37df6930e31cbe0bc0880f75bbdbd56a7a0e766bb13b71578c731d9b684246.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Druid | 0 | alive | [f4a7bcc2656c6452b3ee1d576995f24382e0da5b6132ecdfa7a7ac473eec1ded.save.gz](../characters/saves/f4a7bcc2656c6452b3ee1d576995f24382e0da5b6132ecdfa7a7ac473eec1ded.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Priest | 3 | alive | [62394fdeb0ebcbcf5052e55f45b1c296cf601317246ed9d10d0834e78f435fcd.save.gz](../characters/saves/62394fdeb0ebcbcf5052e55f45b1c296cf601317246ed9d10d0834e78f435fcd.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Priest | 8 | alive | [d9eb7cb2688bd2fd5a89ea223872d1d0a81d8eec787c97396546b54e6bd0db32.save.gz](../characters/saves/d9eb7cb2688bd2fd5a89ea223872d1d0a81d8eec787c97396546b54e6bd0db32.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Warrior | 1 | alive | [53dd58aaaafb4fa81ed2c98858dcdc14db84d19acab3069739315526842431fa.save.gz](../characters/saves/53dd58aaaafb4fa81ed2c98858dcdc14db84d19acab3069739315526842431fa.save.gz?raw=true) | [characters](../characters/README.md) |
+
 ## Archived saves
 
 ### balanced-999-incidents / bank-43979480269.tgz

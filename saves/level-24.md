@@ -4,6 +4,14 @@
 
 [All character levels](README.md) · [Download and use a save](README.md#using-a-save)
 
+## Individual downloads
+
+| Character | Race and class | Depth | State | Save | Evidence |
+| --- | --- | ---: | --- | --- | --- |
+| Borg | Human Druid | 12 | alive | [189e64f3ce20811c5bdf3178923cfdae33683cc5cff0f1d39b935bbbcbc3cd3a.save.gz](../characters/saves/189e64f3ce20811c5bdf3178923cfdae33683cc5cff0f1d39b935bbbcbc3cd3a.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Rogue | 9 | alive | [52de7f366c4b7b27366a7186e4d01716551fa6566ded71938f75b052369423d4.save.gz](../characters/saves/52de7f366c4b7b27366a7186e4d01716551fa6566ded71938f75b052369423d4.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Warrior | 2 | alive | [45c4e129e9721bb482cfce1a12372fa686d566f8196aeb041a02b532973cd54c.save.gz](../characters/saves/45c4e129e9721bb482cfce1a12372fa686d566f8196aeb041a02b532973cd54c.save.gz?raw=true) | [characters](../characters/README.md) |
+
 ## Archived saves
 
 ### 2026-11-28-watch-hobbit-druid-stinking-cloud-loop-3245664 / borg-druid-stinking-cloud-loop.tar.gz

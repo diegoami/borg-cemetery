@@ -4,6 +4,12 @@
 
 [All character levels](README.md) · [Download and use a save](README.md#using-a-save)
 
+## Individual downloads
+
+| Character | Race and class | Depth | State | Save | Evidence |
+| --- | --- | ---: | --- | --- | --- |
+| Borg | Human Warrior | 20 | alive | [55d4070a34b321ddd780e464ef04c05c3d0df2edc9d65a9a4668f5259924852a.save.gz](../characters/saves/55d4070a34b321ddd780e464ef04c05c3d0df2edc9d65a9a4668f5259924852a.save.gz?raw=true) | [characters](../characters/README.md) |
+
 ## Archived saves
 
 ### 2026-11-27-watch-dwarf-priest-shovel-loop-5153079 / borg-priest-shovel-swap-loop.tar.gz

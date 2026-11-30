@@ -4,6 +4,15 @@
 
 [All character levels](README.md) · [Download and use a save](README.md#using-a-save)
 
+## Individual downloads
+
+| Character | Race and class | Depth | State | Save | Evidence |
+| --- | --- | ---: | --- | --- | --- |
+| Borg | Human Druid | 0 | alive | [58598bfaf64786fb8d9db3fc06479c74ba39d6817bcacd855e2fe93979d1f73d.save.gz](../characters/saves/58598bfaf64786fb8d9db3fc06479c74ba39d6817bcacd855e2fe93979d1f73d.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Ranger | 4 | alive | [0643bdda295fee0984ffaf69830bfbbc4b24a477f18dadd0acea1152b465e05f.save.gz](../characters/saves/0643bdda295fee0984ffaf69830bfbbc4b24a477f18dadd0acea1152b465e05f.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Rogue | 5 | alive | [1755ca06d0915f2e08ba1e2644bd8da53033492ed7c225311d87d8501cf4de75.save.gz](../characters/saves/1755ca06d0915f2e08ba1e2644bd8da53033492ed7c225311d87d8501cf4de75.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Rogue | 10 | alive | [67780b513d13807e9875078c0e0494467e9f2409f9c892b874334e3443177310.save.gz](../characters/saves/67780b513d13807e9875078c0e0494467e9f2409f9c892b874334e3443177310.save.gz?raw=true) | [characters](../characters/README.md) |
+
 ## Archived saves
 
 ### 2026-11-27-watch-elf-ranger-unused-stat-potions-2317989 / borg-ranger-unused-consumables.tar.gz
