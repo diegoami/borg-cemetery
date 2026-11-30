@@ -4,14 +4,14 @@ Curated dossiers retained in this checkout.
 
 Recomputed from `deaths/D*/record.json` and accompanying identity/summary/assessment files in this checkout.
 
-Input inventory SHA-256: `f05c35dc7da391823ce2178e2471926421990316e76feab0768f49c0a846002f`.
+Input inventory SHA-256: `959d23622961f7682cfedc7f67d09ce76061af480d8cbd9f7cecd0a1cb1bc13f`.
 
 The companion snapshot for an external source retains normalized statistical fields and per-file hashes, not raw logs, saves or executables. Unknown seeds are not replaced by requested seed values.
 
 | Cause | Dossiers |
 | --- | --- |
 | a crow | 41 |
-| poison | 32 |
+| poison | 33 |
 | a wild cat | 27 |
 | a grey mushroom patch | 25 |
 | a soldier | 25 |
@@ -72,9 +72,9 @@ Among retained death dossiers only; no comparison of survival performance is imp
 
 | Metric | Known records | Minimum | Median | Mean | Maximum |
 | --- | --- | --- | --- | --- | --- |
-| turn | 349 | 160 | 13847 | 42168.50 | 1094860 |
-| depth | 319 | 0 | 1 | 1.37 | 18 |
-| level | 319 | 1 | 2 | 2.97 | 17 |
+| turn | 350 | 160 | 13863 | 43079.22 | 1094860 |
+| depth | 320 | 0 | 1 | 1.37 | 18 |
+| level | 320 | 1 | 2 | 2.98 | 17 |
 
 ## Characters
 
@@ -87,9 +87,9 @@ Among retained death dossiers only; no comparison of survival performance is imp
 | Human Priest | 9 |
 | Half-Troll Ranger | 9 |
 | Gnome Ranger | 8 |
+| Human Paladin | 8 |
 | Half-Troll Necromancer | 7 |
 | Elf Rogue | 7 |
-| Human Paladin | 7 |
 | Human Mage | 7 |
 | Dwarf Necromancer | 7 |
 | Half-Orc Ranger | 7 |
