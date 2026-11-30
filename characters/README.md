@@ -1,6 +1,7 @@
-# Reusable native characters
+# Zoo long-run character checkpoints
 
-Original living saves from Zoo runs, compressed without changing their bytes. The [catalogue](catalog.json) gives the exact starting state, hashes, source, and configuration.
+Original living saves from Zoo runs, compressed without changing their bytes. The [checkpoint metadata](catalog.json) gives the exact starting state, hashes, source, and configuration.
+Browse the [full Cemetery save catalogue](../saves/README.md) for other saved characters.
 
 Town rows can exercise real shopping. Dungeon rows retain their saved position. Gold is observed in the native state log. A dash marks an unverified wallet.
 
