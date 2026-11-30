@@ -8,5 +8,7 @@
 
 | Character | Race and class | Depth | State | Save | Evidence |
 | --- | --- | ---: | --- | --- | --- |
+| Borg | Human Paladin | 3 | alive | [42106a78d056b231f8ad275678f22ae5324cae225521b5aff475b24218da9ea9.save.gz](../characters/saves/42106a78d056b231f8ad275678f22ae5324cae225521b5aff475b24218da9ea9.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Ranger | 3 | alive | [591ccfb2c009aef58d65577d6ad9823e6d237823a66fec9fe968899c19c12a7b.save.gz](../characters/saves/591ccfb2c009aef58d65577d6ad9823e6d237823a66fec9fe968899c19c12a7b.save.gz?raw=true) | [characters](../characters/README.md) |
 | Borg | Human Ranger | 7 | alive | [b3fcd10378fcc79ae0539f42a621dae5655944daa10951f59dbe50e011e59e21.save.gz](../characters/saves/b3fcd10378fcc79ae0539f42a621dae5655944daa10951f59dbe50e011e59e21.save.gz?raw=true) | [characters](../characters/README.md) |
 | Borg | Human Warrior | 0 | alive | [eea5be3f3dd0323562488ad2202389ceba12705241dc8526f37aac65f543ba09.save.gz](../characters/saves/eea5be3f3dd0323562488ad2202389ceba12705241dc8526f37aac65f543ba09.save.gz?raw=true) | [characters](../characters/README.md) |

@@ -10,4 +10,6 @@
 | --- | --- | ---: | --- | --- | --- |
 | 14 | Gnome Mage | 6 | alive | [mage-before-continuation.save.gz](../scenarios/middle-inventory-mage-9421204/mage-before-continuation.save.gz?raw=true) | [scenarios/middle-inventory-mage-9421204](../scenarios/middle-inventory-mage-9421204/README.md) |
 | Borg | Human Priest | 3 | alive | [2cbede768b27c4e160de4447b5f53669870972c5b60004f0a97889d647a12285.save.gz](../characters/saves/2cbede768b27c4e160de4447b5f53669870972c5b60004f0a97889d647a12285.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Priest | 5 | alive | [46cb201844908dda6235e103f4392585ed1b3910988ffe545efc5a3320b800d0.save.gz](../characters/saves/46cb201844908dda6235e103f4392585ed1b3910988ffe545efc5a3320b800d0.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Ranger | 15 | alive | [c9de7b2459c118dca678364a377c3c714390723d72709ebc63d747b3795a3e48.save.gz](../characters/saves/c9de7b2459c118dca678364a377c3c714390723d72709ebc63d747b3795a3e48.save.gz?raw=true) | [characters](../characters/README.md) |
 | Borg | Human Rogue | 5 | alive | [91b548e39f4b7836b8a4c0a23c61351bf2121ca4eff91c5d55d3509eb4771a0e.save.gz](../characters/saves/91b548e39f4b7836b8a4c0a23c61351bf2121ca4eff91c5d55d3509eb4771a0e.save.gz?raw=true) | [characters](../characters/README.md) |

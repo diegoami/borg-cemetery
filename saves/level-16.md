@@ -9,6 +9,10 @@
 | Character | Race and class | Depth | State | Save | Evidence |
 | --- | --- | ---: | --- | --- | --- |
 | Borg | Human Druid | 4 | alive | [6d6646a36d75183aeec7b7b75ed25c5a1eaed9707e738beba539371e88c1287c.save.gz](../characters/saves/6d6646a36d75183aeec7b7b75ed25c5a1eaed9707e738beba539371e88c1287c.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Mage | 6 | alive | [a9c40c71910da6f81cf85a8717ddf2027e32a82c9af3fd3aa442bbd5aa06a7ef.save.gz](../characters/saves/a9c40c71910da6f81cf85a8717ddf2027e32a82c9af3fd3aa442bbd5aa06a7ef.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Paladin | 5 | alive | [ec2af103d5dc8584a8e4ec842269541b47a27c8916217993b8265dae9a380ca3.save.gz](../characters/saves/ec2af103d5dc8584a8e4ec842269541b47a27c8916217993b8265dae9a380ca3.save.gz?raw=true) | [characters](../characters/README.md) |
 | Borg | Human Paladin | 6 | alive | [51d8299cda83ce3c35248874ecc46c3836bf707bedce1678613fd874e368014a.save.gz](../characters/saves/51d8299cda83ce3c35248874ecc46c3836bf707bedce1678613fd874e368014a.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Priest | 5 | alive | [f278d09c3223cf4567837c769473d1ffb2c412468b28c69204208eccd1af2353.save.gz](../characters/saves/f278d09c3223cf4567837c769473d1ffb2c412468b28c69204208eccd1af2353.save.gz?raw=true) | [characters](../characters/README.md) |
 | Borg | Human Ranger | 4 | alive | [7bfbc923fe8f4560c27d3f4f3e976b68a7edcc865d13ca5a053799049675876f.save.gz](../characters/saves/7bfbc923fe8f4560c27d3f4f3e976b68a7edcc865d13ca5a053799049675876f.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Rogue | 0 | alive | [2a17f5c17f61054beb6e60459cd17ba4f7489dc33a5069d35159b02d2e1908fd.save.gz](../characters/saves/2a17f5c17f61054beb6e60459cd17ba4f7489dc33a5069d35159b02d2e1908fd.save.gz?raw=true) | [characters](../characters/README.md) |
 | Borg | Human Warrior | 8 | alive | [bb35ec08b9647c219785d0def5b20bd949a89c660516ca876a7608adf459fbdc.save.gz](../characters/saves/bb35ec08b9647c219785d0def5b20bd949a89c660516ca876a7608adf459fbdc.save.gz?raw=true) | [characters](../characters/README.md) |
