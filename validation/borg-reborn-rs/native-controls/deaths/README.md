@@ -9,7 +9,7 @@ Every confirmed natural death gets an immutable source/build/input identity, ori
 > validation evidence. See [POINTER.md](POINTER.md) for the seam
 > (`BORG_DEATH_RECORDS_DIR`) and storage ownership.
 
-Dossiers: 160; distinct starting conditions: 159; retained process attempts: 159 (including repeats). This registry is not a survival-rate estimate.
+Dossiers: 161; distinct starting conditions: 160; retained process attempts: 160 (including repeats). This registry is not a survival-rate estimate.
 
 | Case | Discussion | Actual source | Seed | Raw cause | Death turn | Diagnosis |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -21,6 +21,7 @@ Dossiers: 160; distinct starting conditions: 159; retained process attempts: 159
 | [D-4989529c3003e8072b815f9c21fb9c6db8f4b9f23292011f7eea342a8d3c45eb](D-4989529c3003e8072b815f9c21fb9c6db8f4b9f23292011f7eea342a8d3c45eb/report.md) | unassigned | `68e39b7e8480` | 1010 | Fang, Farmer Maggot's Dog | 9650 | unassessed |
 | [D-768af75b51b219f9f7474ef65e31a9b6b63b1d3559c255cc8537598d846c829a](D-768af75b51b219f9f7474ef65e31a9b6b63b1d3559c255cc8537598d846c829a/report.md) | unassigned | `e6446749f1e5` | 1031 | a crow | 3785 | unassessed |
 | [D-77c9b934e3953ff89e932b3f3930c932aa519fc4feebda141eb261e459711b72](D-77c9b934e3953ff89e932b3f3930c932aa519fc4feebda141eb261e459711b72/report.md) | unassigned | `e6446749f1e5` | 1020 | a kobold | 45752 | unassessed |
+| [D-8d84193b783338b5e49649bfc5fcce28f0a00af29075740fddc48e5f30de3647](D-8d84193b783338b5e49649bfc5fcce28f0a00af29075740fddc48e5f30de3647/report.md) | unassigned | `1caa57d76b55` | 1021 | a soldier | 4243 | unassessed |
 | [D-90ba36f95c58606a52ef90de767fa9180137d3b5b9b5b80133e89e9202a61b2a](D-90ba36f95c58606a52ef90de767fa9180137d3b5b9b5b80133e89e9202a61b2a/report.md) | unassigned | `68e39b7e8480` | 1020 | a kobold | 45752 | unassessed |
 | [D-931243a2d75b6a83ac62e6e97274bfd941cc1defe59ddf8274012e450fd49b7c](D-931243a2d75b6a83ac62e6e97274bfd941cc1defe59ddf8274012e450fd49b7c/report.md) | unassigned | `68e39b7e8480` | 1042 | a cutpurse | 23577 | unassessed |
 | [D-93cb4a65e83c2e4d1621ba85cbde6cdddf6d75de2c9a066ceb1c1e95c43b541e](D-93cb4a65e83c2e4d1621ba85cbde6cdddf6d75de2c9a066ceb1c1e95c43b541e/report.md) | unassigned | `68e39b7e8480` | 1044 | a wild cat | 47367 | unassessed |

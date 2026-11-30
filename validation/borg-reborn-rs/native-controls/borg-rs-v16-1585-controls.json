@@ -3,22 +3,33 @@
   "purpose": "CI identity and export checks, not zoo comparison",
   "source": {
     "repository": "diegoami/borg-reborn-rs",
-    "change": "#1585 (PR #1611): borg-core refreshed to borg-rs 4.2.6-impact-v16 on engine c14fa18b; CI core death control moved from seed 1016 (now alive at the turn cap) to 1017, found by borg-zoo#869",
+    "change": "#1585 (PR #1611): borg-core refreshed to borg-rs 4.2.6-impact-v16 on engine c14fa18b; CI core death control moved from seed 1016 (now alive at the turn cap) to 1021, the earliest death borg-zoo#869 found in seeds 1016-1023",
     "git_rev": "d8d88af5d8ea2a0e717098dd002a2c85ee032801",
     "source_sha256": "00c27ff4774a3e2ee043f1375d137c9a616ea3e6f257aec91d65980ca3a71d0a"
   },
   "runs": [
     {
       "run": "core",
-      "case": "D-b8baa63b8c407eaed03a3616b1427d606f50c9b6dde648d0542475132d202dd5",
-      "command": "BORG_CORE=borg-rs BORG_CORE_OVERRIDES=off harness/run.sh OUT 1017 2 1 100000 menu",
-      "seed": 1017,
+      "case": "D-8d84193b783338b5e49649bfc5fcce28f0a00af29075740fddc48e5f30de3647",
+      "command": "BORG_CORE=borg-rs BORG_CORE_OVERRIDES=off harness/run.sh OUT 1021 2 1 100000 menu",
+      "seed": 1021,
       "race": "Elf",
       "class": "Mage",
+      "death_cause": "a soldier",
+      "game_turns": 4243,
+      "depth": 1,
+      "keys_sha256": "24aa45ccd95b413e6bd9fa5cd73b39d35f1a3201246cef0a86ae81c740e6aaba"
+    }
+  ],
+  "also_retained": [
+    {
+      "case": "D-b8baa63b8c407eaed03a3616b1427d606f50c9b6dde648d0542475132d202dd5",
+      "seed": 1017,
       "death_cause": "a fatal wound",
       "game_turns": 16410,
       "depth": 1,
-      "keys_sha256": "41a25d9f3d5fbef17940d5a8bc176ab4578835d8a845e8bc74a8a6a867ab406f"
+      "keys_sha256": "41a25d9f3d5fbef17940d5a8bc176ab4578835d8a845e8bc74a8a6a867ab406f",
+      "note": "the first replacement found; the same run, not used by CI"
     }
   ]
 }
