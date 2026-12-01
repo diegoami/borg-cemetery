@@ -8,6 +8,7 @@
 
 | Character | Race and class | Depth | State | Save | Evidence |
 | --- | --- | ---: | --- | --- | --- |
+| Borg261129191654 | Human Necromancer | 0 | alive | [character-slot.save.gz](../incidents/2026-11-29-watch-necromancer-lantern-brightness-3303615/character-slot.save.gz?raw=true) | [incidents/2026-11-29-watch-necromancer-lantern-brightness-3303615](../incidents/2026-11-29-watch-necromancer-lantern-brightness-3303615/README.md) |
 | Borg | Human Ranger | 3 | alive | [4d43a6a462684619a5815f2114240ec7b08414edbef3ff4ec729829f22cafa6e.save.gz](../characters/saves/4d43a6a462684619a5815f2114240ec7b08414edbef3ff4ec729829f22cafa6e.save.gz?raw=true) | [characters](../characters/README.md) |
 | Borg | Human Warrior | 11 | alive | [79f31c76514afda0f13af2a35ccf3dd7b7f59a943fc964d0d2cedcb342b3562a.save.gz](../characters/saves/79f31c76514afda0f13af2a35ccf3dd7b7f59a943fc964d0d2cedcb342b3562a.save.gz?raw=true) | [characters](../characters/README.md) |
 
