@@ -47,16 +47,27 @@ observed directly) or **hypothesis** (not measured; RULES 14).
    So every turn fell through to `borg_attack`. The Borg went 48 → 40 → 21 → 8
    and died during its fourth attack of the wait (source + recorded;
    the size of the modelled reply is inferred, see below).
-4. **Hypothesis: either change alone plausibly saves the life.**
-   - Recall read at any think from 2,709,243 to ~2,709,486 fires before
-     2,709,830. At that point the original Borg was alive at 59–71 HP with
-     several Phase Doors left.
-   - Alternatively, drinking CCW during the pending Recall: Recall needed
-     7–23 more actions after the death turn, and the Borg held 19 cures
-     against an observed 8–19 damage per action.
+4. **Tested: drinking the potions saves the Mage in most runs.** A
+   constructed scenario put the real character from the living save in the
+   recorded death situation, 100 runs per arm:
+   - 47/71 HP, Recall pending, no Phase Door or teleport, 0 charges on the
+     staves, open room at the death grid, about 11–15 orcs around it.
 
-   Neither path is measured. A counterfactual needs the original state at
-   2,710,045, which no retained save holds.
+   | | shipped Borg | drinks when nothing "covers" (scratch patch) | `caution_recall_wait_as_usual = 0` (setting only) |
+   |---|---|---|---|
+   | Reaches town by Recall | 0/100 | 76/100 | 94/100 |
+
+   - The shipped Borg never drank and died in all 100 runs, 2–7 actions in.
+     That is the recorded behaviour.
+   - In this situation the modelled reply was 180–248, against 71 maximum
+     HP. This confirms the inference in §2.
+   - Every death in the "drink" arm came after its 19th and last potion.
+   - Drinking only once 30% of HP is lost (the setting arm) lasts longer.
+
+   See [§5](#5-counterfactual-test-drinking-during-the-recall-wait). This
+   is a constructed scenario with a fresh Borg, not this life. An earlier
+   Recall (from 2,709,243 to about 2,709,486) remains a hypothesis
+   ([§3](#3-could-healing-or-an-escape-still-have-changed-the-outcome)).
 
 ## The fight, from the recording
 
@@ -232,12 +243,10 @@ Borg was alive throughout both windows (HP 42–71, with Phase Doors and five
 CLW drinks to spare). That is strong but indirect evidence that an earlier
 Recall survives. The read costs one action, and later rolls would differ.
 
-**Healing during the wait (hypothesis).** With 11 CCW (+60), 5 CSW (+40) and
-3 CLW (+20), and an observed 8–19 damage per action (12 on average), drinking
-CCW below about 45 HP keeps HP above 40 for more than the 7–23 actions needed.
-The risk is a single round above 71. With 8 adjacent snagas (1d8 each) plus
-arrows, that round is possible (maximum 64 from melee alone) but far from
-typical.
+**Healing during the wait (tested, §5).** With 11 CCW (+60), 5 CSW (+40)
+and 3 CLW (+20), the 7–23 actions the wait needed are within reach. In the
+constructed scenario, two ways of drinking reached town in 76 and 94 of 100
+runs. The shipped rules reached town in none.
 
 **Phase Door reserve (hypothesis).** The trip's stack was 15, which is
 `town_phase_max = 15` (pborg.yaml), the cap. A larger reserve would not
@@ -267,6 +276,86 @@ visit, the cap already bounded the stack.
   on a different level, 78,000 turns earlier. They belong to the inventory
   review, not to this death.
 
+## 5. Counterfactual test: drinking during the Recall wait
+
+**What was run.** The game ran on the recorded build (`e1ce7490`) with one
+scratch frontend hook, `SCEN_1677`. The hook is in
+[counterfactual/scenario-and-arm-b.patch](counterfactual/scenario-and-arm-b.patch)
+and is not in any repository's source. It loads the living save
+(2,706,814, the same DL12 level and orc horde) and then sets up the death
+situation:
+- removes the Phase Door scrolls and empties the Staves of Teleportation
+  and Slow Monsters and the Wand of Hold Monster;
+- leaves the Wand of Magic Missile with 5 charges and the potions at
+  11 CCW, 5 CSW and 3 CLW, as at death;
+- sets HP 47, SP 1, `word_recall = 15 + randint0(20)` (as reading the
+  scroll does) and no staircase within 30 grids;
+- moves the Mage to the nearest open-floor grid to the recorded death grid
+  (145,19);
+- places awake orcs with the frontend's `-start-monsters` placement.
+
+The Borg reads the pending Recall from the engine (`borg_trait.rs:2879`).
+It starts with fresh memory, and the engine RNG is reseeded per run
+(`-seed 1..50`, no `-keep-load-rng`). Each run stops at game turn 2,707,300,
+which is after the latest possible Recall.
+
+Two crowd sizes were run:
+- `recorded`: snaga 4 at distance 1, 4 at distance 3, cave orc 2 at
+  distance 3, orc tracker 1 at distance 4. This resembles the recorded
+  8–14 around and 2–0 safe grids.
+- `heavy`: 8 snagas adjacent, plus 2 snagas, 3 cave orcs and 1 tracker.
+
+The three arms were:
+- **A**: the shipped Borg.
+- **B**: patch `ARM_1677_DRINK` in `borg_combat_heal::quaff_for_reply`.
+  When no cure covers the modelled reply and Recall is pending, drink
+  CCW, else CSW, else CLW.
+- **C**: the shipped binary with the setting
+  `borg_param_caution_recall_wait_as_usual=0`. This re-enables
+  `buy_time_for_recall`, which drinks once 30% of max HP is lost.
+
+| Crowd | Arm | Runs | Reached town (Recall) | Died | Potions drunk before Recall (median) |
+|---|---|---|---|---|---|
+| recorded | A shipped | 50 | 0 | 50 | 0 |
+| recorded | B drink when uncovered | 50 | 39 | 11 | 16 |
+| recorded | C recall-wait cure | 50 | 49 | 1 | 11 |
+| heavy | A shipped | 50 | 0 | 50 | 0 |
+| heavy | B drink when uncovered | 50 | 37 | 13 | 16 |
+| heavy | C recall-wait cure | 50 | 45 | 5 | 12 |
+
+What the runs show (recorded in [results.jsonl](counterfactual/results.jsonl),
+with the seed-1 message logs of each arm):
+
+- **Arm A reproduces the recorded death.** In 100 of 100 runs it reported
+  "surrounded (15/0)" and "Danger:p=2000", then cast or aimed Magic Missile
+  and threw oil, never drank, and died 17–72 game turns in. The original
+  died 60 game turns after its read.
+- **The modelled reply in this situation is 180–248**, against a maximum of
+  71 HP (the arm B notes). No potion can "cover" it, which confirms §2's
+  inference that the reply was at least 71.
+- **Arm B's 24 deaths all came after its 19th, last potion.** It drinks at
+  every think, even at 53/71, so a late Recall outlasts the supply.
+- **Arm C drinks only past 30% lost** and keeps potions in reserve, so it
+  runs out less often (6 deaths in 100).
+- No arm cast Teleport Self or read Phase Door. One arm B run (recorded,
+  seed 7) was recalled at 7 HP and then took the town's down staircase. It
+  is counted as reaching town.
+
+Limits:
+- This is a constructed scenario with a fresh Borg, not the original life
+  or its exact state at 2,710,045. That state is not in any retained save.
+- The monster positions and the Recall delay are drawn per run.
+- The runs are 50 samples of one encounter, not independent lives.
+- The scratch patch for arm B is a test of the idea, not a proposed
+  implementation.
+
+Reproduce it as follows. Build `e1ce7490` with the patch applied, then run
+[counterfactual/one.sh](counterfactual/one.sh) `ARM CROWD SEED` for
+ARM in A, B or C, CROWD `recorded` or `heavy`, and SEED 1 to 50. Copy the
+living save to `$SCRATCH/runs/in.save` and set `ANGBAND_BIN` to the built
+binary, which must sit next to its `lib/`. The binary used here had
+SHA-256 `2bae7567d6947745a741f17e5cc0803cbc34cbb8e8818656827f9f6c6278e4a0`.
+
 ## Competing explanations, ranked
 
 1. **Return gated by the level timer, then no healing during the wait
@@ -282,7 +371,7 @@ visit, the cap already bounded the stack.
 4. **Fast-fragile cure ban (#842).** Rejected: no monster present is faster
    than +1 (final frame).
 
-## What this suggests (hypotheses for Track P; nothing measured)
+## What this suggests (hypotheses for Track P; only H2 is tested, in a constructed scenario)
 
 - **H1, return on a spent teleport.** When the teleport restock minimum
   fails in a fight the Borg is fleeing, let the return bypass the 100-turn
@@ -296,6 +385,12 @@ visit, the cap already bounded the stack.
   rather than the weakest, while Recall is pending or HP is under a
   fraction of max. Alternatively, let `buy_time_for_recall`'s cure rule (3)
   run under `caution_recall_wait_as_usual` when no escape remains.
+  **§5 tested both directions.** "Drink when nothing covers" reached town
+  in 76 of 100 runs and the 30%-loss Recall-wait cure in 94 of 100, against
+  0 of 100 for the shipped rules. The better variant drinks at a loss
+  threshold, not at every think. Whether
+  `caution_recall_wait_as_usual = 0` costs anything elsewhere (#603 chose
+  1) needs the zoo.
 - **H3, mana reserve for Teleport Self.** A Mage with no other teleport
   could keep 6 SP for Teleport Self rather than spending each point on
   Magic Missile. The setting `attack_reserve_spell_overexert = 0` and
@@ -305,10 +400,7 @@ visit, the cap already bounded the stack.
   Phase spell is not counted needs the zoo, not this one case.
 
 Each needs a borg-zoo measurement before it becomes a rule (RULES 14, 20).
-A constructed scenario is the cheaper first check: a Mage at 48/71 HP,
-Recall pending, 12 snagas, 11 CCW, no Phase Door. It is fast to build with
-`-start-depth 12 -start-monsters snaga:12:1`. Such a scenario is
-constructed, not this life, and is labelled so.
+§5's scenario is reusable for H2 variants.
 
 ## Reproduction
 
