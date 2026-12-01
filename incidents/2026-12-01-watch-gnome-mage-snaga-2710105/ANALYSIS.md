@@ -399,6 +399,63 @@ The deaths per crowd were 9 (recorded) and 14 (heavy) for the shipped Borg, and 
 - One run tried the empty Staff of Teleportation once (prototype bug: it does not check the charges).
 - The prototype has no mana reserve and no stairs-first step.
 
+## 7. Prototype v2, after review: which part prevents the deaths
+
+A static review of #1678 and of §6 raised three findings:
+- **P1:** a failed win check is not a certified loss. The first prototype's fallback trigger also pre-empted the status rules.
+- **P2:** with Recall pending, the escape step can keep teleporting. The ordering against #539's stairs and #758's survival forecast was untested, because the scenario removed the stairs.
+- **P3:** the prototype did not isolate which change helps. The §6 Recall count was also wrong; it has been corrected.
+
+All three were checked and hold. The v2 prototype answers them. It is in [counterfactual/hopeless-1678-prototype-v2.patch](counterfactual/hopeless-1678-prototype-v2.patch), scratch code on `e1ce7490` behind environment variables.
+
+**Triggers (P1).**
+- **Race trigger:** an *optimistic* race. Each attacker stops hitting once killed, and the Borg's attacks never fail and nothing regenerates. The fight is hopeless only if even this race loses.
+- **Horde trigger:** the race cannot be certified, danger is at least HP, and three or more awake monsters are within 6 grids. It has its own switch.
+- **Status:** the branch stands aside while the Borg is poisoned, cut, confused, blind or hallucinating.
+
+**Actions, each with its own switch.**
+- **R, early Recall.**
+  - If immediately threatened (danger at least HP, or an awake monster adjacent), teleport.
+  - Otherwise, if a staircase is reachable (#539's check), let the flee flow take it.
+  - Otherwise read Recall even when #758's forecast refuses; the run records the override.
+- **S, survival with Recall pending.** A Borg that is not immediately threatened waits out the countdown (P2). When threatened, it teleports once and reassesses next turn. Otherwise it cures once 30% of HP is lost, then reads the Recall-wait Phase Door.
+- **M, mana reserve.** In a hopeless fight, no attack spell may take SP below Teleport Self's cost.
+
+**Runs.** The scenario is §6's "early" one: the state when the staff emptied, the horde awake.
+- Two crowd sizes, 50 seeds each, 3,000 game turns per run, a fresh Borg each run.
+- R, S and M use both triggers, so they isolate the actions. F1 and F2 use all three actions and isolate the trigger.
+- A stairs-kept variant (no stair removal) ran A, F1 and F2 on the recorded crowd.
+- The results are in [results-hopeless-1678-v2.jsonl](counterfactual/results-hopeless-1678-v2.jsonl), the runner is [three.sh](counterfactual/three.sh), and seed-1 logs are kept for A, R and F2.
+- The binary's SHA-256 was `81ba7613a7ac7679e4f217c443935c47e2aa6418d7355ec3b9c9fb3c57a49ffe`.
+
+| Arm | Trigger | Runs | Died | Reached town by Recall | Left by stairs | Still on DL12 at the end | Branch fired | Read Recall |
+|---|---|---|---|---|---|---|---|---|
+| A shipped | – | 100 | 23 | 28 | 8 | 41 | – | 33 |
+| R early Recall | race + horde | 100 | **1** | 99 | 0 | 0 | 100 | 100 |
+| S pending-Recall survival | race + horde | 100 | 20 | 31 | 8 | 41 | 100 | 33 |
+| M mana reserve | race + horde | 100 | 11 | 28 | 10 | 51 | 100 | 31 |
+| F1 all actions | race only | 100 | 23 | 28 | 8 | 41 | **0** | 33 |
+| F2 all actions | race + horde | 100 | **0** | 100 | 0 | 0 | 100 | 100 |
+| A shipped, stairs kept | – | 50 | 9 | 12 | 8 | 21 | – | 12 |
+| F1, stairs kept | race only | 50 | 9 | 12 | 8 | 21 | 0 | 12 |
+| F2, stairs kept | race + horde | 50 | **0** | 50 | 0 | 0 | 50 | 50 |
+
+Deaths per crowd (recorded / heavy): A 9/14, R 0/1, S 9/11, M 4/7, F1 9/14, F2 0/0.
+
+**What the runs show.**
+
+1. **Early Recall carries the effect.** R alone took deaths from 23 to 1. The one death was heavy crowd, seed 26: it read Recall at once, then died to a cave orc before Recall took effect, with no cure drunk, because R has no survival step. S adds little on its own (20 deaths), because the shipped Borg reads Recall in only a third of runs, so S has little to act on. With both, F2 had 0 deaths in 150 runs, stairs-kept included.
+2. **The mana reserve helps by itself.** M halved the deaths (23 to 11), mostly by leaving the Borg alive and still on the level (51). Teleport Self moves it away from the crowd but does not end the fight.
+3. **The optimistic race never fires in this encounter.** F1 never triggered and behaved exactly as the shipped Borg: the same 23 deaths and the same outcome in every run. The race cannot be certified in a horde, because some attacker is always unseen or its damage unknown. Every trigger here came from the horde test. So the corrected modelled trigger is safe, but by itself it would not have saved this Mage. Whether the horde test fires in fights the Borg would win is the open question. Only ordinary play can answer it.
+4. **#758's forecast refused Recall in every hopeless run.** All 250 reads in R and F2 overrode it. In a horde, the forecast says the wait is not survivable whether or not the Borg reads Recall, so last-resort Recall has to override it. That is a design decision for the owner, not a tuning detail.
+5. **The stairs-first step never applied.** #539's reachable-stair check found no free staircase the flee flow could reach in any hopeless moment, stairs kept included, so the step was not exercised. In the stairs-kept runs, the shipped Borg left by stairs in 8 of 50, all later in the fight, after the horde had thinned. A scenario with a reachable staircase at the first hopeless decision is still needed to test the ordering.
+6. **P2 behaviour.** In F2, teleports while Recall was pending happened only when threatened: 90 across 100 runs, at most one per threatened decision. A safe Borg waited ("Resting for Recall").
+
+**Still open.**
+- How often the horde trigger fires in ordinary play, and what each early trip costs in time and depth (P3's last point). That is a borg-zoo measurement over many starts (RULES 20), not a local batch.
+- A scenario with a reachable staircase.
+- These are constructed scenarios with a fresh Borg: one encounter, not independent lives.
+
 ## Competing explanations, ranked
 
 1. **Return gated by the level timer, then no healing during the wait
