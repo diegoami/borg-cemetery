@@ -17,3 +17,18 @@
 | Borg | Human Rogue | 0 | alive | [2a17f5c17f61054beb6e60459cd17ba4f7489dc33a5069d35159b02d2e1908fd.save.gz](../characters/saves/2a17f5c17f61054beb6e60459cd17ba4f7489dc33a5069d35159b02d2e1908fd.save.gz?raw=true) | [characters](../characters/README.md) |
 | Borg | Human Warrior | 8 | alive | [bb35ec08b9647c219785d0def5b20bd949a89c660516ca876a7608adf459fbdc.save.gz](../characters/saves/bb35ec08b9647c219785d0def5b20bd949a89c660516ca876a7608adf459fbdc.save.gz?raw=true) | [characters](../characters/README.md) |
 | Borg261129185859 | Human Druid | — | dead | [death.save.gz](../incidents/2026-11-29-watch-human-druid-clear-centipede-722170/death.save.gz?raw=true) | [incidents/2026-11-29-watch-human-druid-clear-centipede-722170](../incidents/2026-11-29-watch-human-druid-clear-centipede-722170/README.md) |
+
+## Archived saves
+
+### 2026-11-30-watch-priest-door-heroism-2191414 / priest-door-heroism-evidence.tar.gz
+
+[Download archive](../incidents/2026-11-30-watch-priest-door-heroism-2191414/priest-door-heroism-evidence.tar.gz?raw=true) · [incidents/2026-11-30-watch-priest-door-heroism-2191414](../incidents/2026-11-30-watch-priest-door-heroism-2191414/README.md)
+
+<details>
+<summary>Show 1 archive members</summary>
+
+| Character | Race and class | Depth | State | Archive member |
+| --- | --- | ---: | --- | --- |
+| Borg261130012454 | Half-Elf Priest | 5 | alive | `./checkpoint.save` |
+
+</details>
