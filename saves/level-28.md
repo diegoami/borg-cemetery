@@ -10,3 +10,18 @@
 | --- | --- | ---: | --- | --- | --- |
 | Borg | Human Blackguard | 7 | alive | [fadd91459fc0a014178e740e23f07088c6a894914860b1d93f1e19734e768eb3.save.gz](../characters/saves/fadd91459fc0a014178e740e23f07088c6a894914860b1d93f1e19734e768eb3.save.gz?raw=true) | [characters](../characters/README.md) |
 | Borg | Human Warrior | 0 | alive | [f40ed3773d1a154627eb90643184133b93f54307fda5d53daede138b18db0622.save.gz](../characters/saves/f40ed3773d1a154627eb90643184133b93f54307fda5d53daede138b18db0622.save.gz?raw=true) | [characters](../characters/README.md) |
+
+## Archived saves
+
+### 2026-11-29-watch-dunadan-blackguard-spare-diggers / borg-blackguard-three-diggers.tar.gz
+
+[Download archive](../incidents/2026-11-29-watch-dunadan-blackguard-spare-diggers/borg-blackguard-three-diggers.tar.gz?raw=true) · [incidents/2026-11-29-watch-dunadan-blackguard-spare-diggers](../incidents/2026-11-29-watch-dunadan-blackguard-spare-diggers/README.md)
+
+<details>
+<summary>Show 1 archive members</summary>
+
+| Character | Race and class | Depth | State | Archive member |
+| --- | --- | ---: | --- | --- |
+| Borg261128234019 | Dunadan Blackguard | 20 | alive | `./Borg261128234019-latest.save` |
+
+</details>
