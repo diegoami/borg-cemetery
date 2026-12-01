@@ -39,3 +39,16 @@
 | Borg261130030010 | Elf Ranger | 0 | alive | `./checkpoint.save` |
 
 </details>
+
+### 2026-11-30-watch-paladin-vault-granite-3831176 / paladin-vault-granite-evidence.tar.gz
+
+[Download archive](../incidents/2026-11-30-watch-paladin-vault-granite-3831176/paladin-vault-granite-evidence.tar.gz?raw=true) · [incidents/2026-11-30-watch-paladin-vault-granite-3831176](../incidents/2026-11-30-watch-paladin-vault-granite-3831176/README.md)
+
+<details>
+<summary>Show 1 archive members</summary>
+
+| Character | Race and class | Depth | State | Archive member |
+| --- | --- | ---: | --- | --- |
+| Borg261130121455 | High-Elf Paladin | 18 | alive | `./checkpoint.save` |
+
+</details>
