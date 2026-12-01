@@ -2,7 +2,7 @@
 
 # Saved characters
 
-Browse 5,648 distinct save files by current character level. Each level page links to individual downloads, archived checkpoints and their source evidence.
+Browse 5,649 distinct save files by current character level. Each level page links to individual downloads, archived checkpoints and their source evidence.
 
 | Character level | Alive | Dead |
 | --- | ---: | ---: |
@@ -21,7 +21,7 @@ Browse 5,648 distinct save files by current character level. Each level page lin
 | [Level 13](level-13.md) | 2 | 0 |
 | [Level 14](level-14.md) | 4 | 0 |
 | [Level 15](level-15.md) | 9 | 0 |
-| [Level 16](level-16.md) | 8 | 0 |
+| [Level 16](level-16.md) | 8 | 1 |
 | [Level 17](level-17.md) | 16 | 0 |
 | [Level 18](level-18.md) | 5 | 0 |
 | [Level 19](level-19.md) | 7 | 0 |
