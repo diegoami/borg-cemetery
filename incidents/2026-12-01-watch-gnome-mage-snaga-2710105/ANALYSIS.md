@@ -556,6 +556,40 @@ The results are in [results-phase-surrounded.jsonl](counterfactual/results-phase
 
 **Owner decision (2026-12-01).** The surrounded Phase Door is kept only within an unwinnable fight, as a step of the Recall wait (3 or more adjacent, or no free adjacent square), not as a general rule. The consolidated spec is on [#1678](https://github.com/diegoami/borg-reborn-rs/issues/1678).
 
+## 10. The owner's horde rule: sustained damage against what heals cover (2026-12-01)
+
+**"Why 7?"** Seven is not a threshold in the verdict. The small-group scenario placed 3 snagas, and 4 more from the level joined, so 7 attackers took part.
+
+**The owner's rule.** Count the sustained damage of every opponent that can hit the Borg at the same time and that it cannot kill fast enough. The owner's answers made that precise:
+- **Who counts:** the attackers hitting now plus the queue that steps into each freed side.
+- **Weighting:** each attacker's damage counts only while it lives, fastest kills first, which gives an average damage per turn over the fight.
+- **Lost when:** that damage exceeds what heals cover.
+
+**Two readings of "what heals cover".** The prototype is [counterfactual/hopeless-1678-prototype-v4.patch](counterfactual/hopeless-1678-prototype-v4.patch), switch `HORDE_RULE`.
+- **Literal (one drink per turn):** lost if the fight's average damage per turn exceeds one drink of the strongest cure carried, and the damage exceeds HP. In the horde the average was 31.9 per turn, under Cure Critical Wounds' 60, so it called the recorded horde **won**. A turn spent drinking is a turn without a kill, so this reading fails exactly where it matters. It reached Recall only through later decisions.
+- **Supply-aware (the whole fight):** lost if the damage taken while clearing the attackers exceeds HP plus everything the carried cures can heal, uncapped and with no reserve. In the horde: 2,820–3,690 damage against 1,087, lost. In the small group: 318–444 against 1,087, won.
+
+**Two modelling fixes, on with `HORDE_POOL`.**
+- **Pooled attacks.** The kill rate now pools the Borg's attacks by kind, each kind's uses at its rate, then the best unlimited fallback. Before, a single best attack with limited uses (one Magic Missile cast, 8 sling shots) made the rate 0 and called the fight lost.
+- **No attack this turn means no verdict.** With no line of fire, there is now no verdict, instead of "lost".
+
+**Runs.** These are inside v3b (Recall first, the surrounded Phase Door, the mana reserve), 50 seeds each. Results: [results-horde-rule.jsonl](counterfactual/results-horde-rule.jsonl).
+
+| Scenario | Arm | Died | Reached town | Left by stairs | Still on DL12 | Runs judged lost |
+|---|---|---|---|---|---|---|
+| horde (early) | shipped | 12 | 16 | 3 | 19 | – |
+| horde (early) | capped verdict (v3b + Phase) | 1 | 49 | 0 | 0 | 50 |
+| horde (early) | literal | 0 | 50 | 0 | 0 | 50 (9 on the first decision) |
+| horde (early) | **supply-aware + pooled** | **1** | 48 | 0 | 1 | 49 (49 on the first decision) |
+| small group | shipped | 3 | 17 | 5 | 25 | – |
+| small group | capped verdict | 0 | 50 | 0 | 0 | 50 |
+| small group | literal | 0 | 50 | 0 | 0 | 50 |
+| small group | **supply-aware + pooled** | **0** | 44 | 1 | 5 | 43 |
+
+**What the supply-aware verdict does in the small group.** Its first verdict was **won** in 24 of 50 runs, all with 7 attackers. The 26 first verdicts that said lost came after the level's horde had joined, with 13–15 attackers and 1,146–1,721 damage against 1,087. Later lost verdicts had 8–29 attackers. So the verdict now tells 7 orcs from 13 or more, and in this scenario the "small" fight usually grows into a horde. That is why most runs still end in town.
+
+**Still open.** In the same runs the shipped Borg survives most of these grown fights: 3 deaths in 50, by fleeing and phasing rather than killing. The supply-aware rule leaves as soon as killing them all is out of reach. Whether that costs too many trips is the borg-zoo question.
+
 ## Competing explanations, ranked
 
 1. **Return gated by the level timer, then no healing during the wait
