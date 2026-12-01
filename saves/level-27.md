@@ -8,6 +8,7 @@
 
 | Character | Race and class | Depth | State | Save | Evidence |
 | --- | --- | ---: | --- | --- | --- |
+| Borg261129211603 | Dwarf Blackguard | 5 | alive | [character-slot.save.gz](../incidents/2026-11-29-watch-blackguard-curing-stacks-3442968/character-slot.save.gz?raw=true) | [incidents/2026-11-29-watch-blackguard-curing-stacks-3442968](../incidents/2026-11-29-watch-blackguard-curing-stacks-3442968/README.md) |
 | Borg | Human Warrior | 20 | alive | [55d4070a34b321ddd780e464ef04c05c3d0df2edc9d65a9a4668f5259924852a.save.gz](../characters/saves/55d4070a34b321ddd780e464ef04c05c3d0df2edc9d65a9a4668f5259924852a.save.gz?raw=true) | [characters](../characters/README.md) |
 
 ## Archived saves
