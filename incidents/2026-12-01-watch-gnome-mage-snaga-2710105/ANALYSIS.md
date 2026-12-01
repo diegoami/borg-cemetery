@@ -356,6 +356,49 @@ living save to `$SCRATCH/runs/in.save` and set `ANGBAND_BIN` to the built
 binary, which must sit next to its `lib/`. The binary used here had
 SHA-256 `2bae7567d6947745a741f17e5cc0803cbc34cbb8e8818656827f9f6c6278e4a0`.
 
+## 6. Prototype test: the "hopeless fight" branch ([borg-reborn-rs#1678](https://github.com/diegoami/borg-reborn-rs/issues/1678))
+
+The owner's proposal (2026-12-01): when a fight is hopeless (the Borg will not kill its enemies before they kill it), escape if possible. If not, read Word of Recall at once and stay alive with cure potions until it fires.
+
+**Prototype.** The scratch code is in [counterfactual/hopeless-1678-prototype.patch](counterfactual/hopeless-1678-prototype.patch), behind the environment variable `ARM_HOPELESS`, not a repository change. It is `hopeless_branch` in `borg_caution`, placed right after the standing-on-stairs note, before the healing and escape blocks.
+- **Hopeless** means one of two things:
+  - the #759 race is certified lost;
+  - or the race cannot be certified, danger is at least HP, and three or more awake monsters are within 6 grids.
+- **Latch.** Once judged hopeless, the decision stays until the Borg leaves the level, or until no awake monster is within 10 grids.
+- **Actions, in order:**
+  1. Escape: Teleportation scroll, staff or activation; Teleport Self or Teleport Level at most 40% failure.
+  2. Otherwise read Word of Recall.
+  3. Then cure, strongest potion first, once 30% of HP is lost or HP is at most twice the expected reply.
+  4. Then `buy_time_for_recall`'s Phase Door with its landing check.
+  5. Otherwise fall through to the ordinary rules.
+
+**Scenario "early".** It starts from the recorded state at 2,709,243, when the staff had just emptied:
+- the living save loaded, staff of Teleportation empty, 15 Phase Doors, Staff of Slow Monsters 6 charges, Wand of Hold Monster 4, Wand of Magic Missile 11, 24 cure potions;
+- HP 67, SP 5, no Recall pending;
+- the Mage at the death grid, with every monster within 30 grids woken;
+- added orcs at a few grids' distance. The recorded crowd is 8 snagas, 4 cave orcs, 2 orc trackers and 2 orc shamans. The heavy crowd is 14 snagas, 6 cave orcs, 2 trackers and 2 shamans.
+
+Each run lasts 3,000 game turns, about 240 actions and three times the recorded fight. Each crowd was run with seeds 1–50, a fresh Borg each time.
+
+| Arm (100 runs each) | Died | Reached town by Recall | Left by stairs | Still fighting on DL12 at the end |
+|---|---|---|---|---|
+| A: shipped Borg | **23** | 28 | 8 | 41 |
+| H: hopeless-fight prototype | **0** | **100** | 0 | 0 |
+
+The deaths per crowd were 9 (recorded) and 14 (heavy) for the shipped Borg, and 0 and 0 for the prototype. The results, runner and seed-1 logs are in `counterfactual/` (`results-hopeless-1678.jsonl`, `two.sh`). The binary's SHA-256 was `eaf1b86c7e2dbc0ff66d9d1f4b11ed02bb751a66c26b8198ba5430708f7eeac9`.
+
+**What the runs show.**
+- **The shipped Borg** read Recall in only 16 of 100 runs, at a median of about 1,300–1,600 game turns into the fight. Its 23 deaths came 282–2,360 game turns in. The 41 still fighting when the horizon ended had not resolved anything, which is the recorded game's position: it died 862 game turns after this state.
+- **The prototype** judged the fight hopeless on its first decision in every run. The trigger was the second test (the race could not be certified) in 104 notes, and a certified lost race in 1. With no teleport available, it read Recall at once in all 100 runs.
+- While waiting, the prototype cast **Teleport Self in 90 runs**, once its SP reached 6 again. The shipped Borg spends that mana on Magic Missile. It needed a median of 1 Phase Door and 1 cure, against 3 and 1–3 for the shipped Borg.
+- 43 of the 100 runs reached town and then recalled back down to DL12 within the horizon. That is normal play, counted here as reaching town.
+
+**Limits.**
+- This is a constructed scenario with a fresh Borg, 50 seeds per crowd. These are samples of one encounter, not independent lives.
+- The hopeless test is the prototype's own, uncalibrated choice. It costs a trip whenever it fires, so how often it fires in ordinary fights, and what that costs in depth and time, needs a borg-zoo measurement.
+- One run tried the empty Staff of Teleportation once (prototype bug: it does not check the charges).
+- The prototype has no mana reserve and no stairs-first step.
+
 ## Competing explanations, ranked
 
 1. **Return gated by the level timer, then no healing during the wait
