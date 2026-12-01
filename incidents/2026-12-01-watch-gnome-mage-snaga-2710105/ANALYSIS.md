@@ -456,6 +456,65 @@ Deaths per crowd (recorded / heavy): A 9/14, R 0/1, S 9/11, M 4/7, F1 9/14, F2 0
 - A scenario with a reachable staircase.
 - These are constructed scenarios with a fresh Borg: one encounter, not independent lives.
 
+## 8. Prototype v3: the horde verdict (owner decisions, 2026-12-01)
+
+The owner's point: a horde is hopeless when it can't be channelled. In a big room the Borg is surrounded, Magic Missile is too slow, and only teleport works. The owner then answered four design questions:
+- **Exposure** counts the open floor squares around the Borg. Only that many attackers hit in melee at once; the others queue.
+- **Attackers** are those that reach the Borg within about 10 of its turns, plus archers in view.
+- **Cure potions count**, capped: a drink counts only for what it heals beyond that turn's damage, and two Cure Critical Wounds are kept for the Recall wait.
+- **The last-resort Recall overrides** #758's forecast.
+
+**The verdict.**
+- Incoming damage is the strongest attackers that fit the open sides, plus a tenth of the archers' damage.
+- The Borg kills one attacker at a time, weakest first, at its sustained rate: limited charges and mana first, then its fallback attack.
+- Because the queue refills the open sides, incoming damage drops only once fewer attackers remain than open sides.
+- The fight is lost if the damage taken while clearing the attackers exceeds HP plus the capped cure budget.
+
+**The actions.**
+1. **Channel:** fight from a square with at most 2 open sides within 6 steps, if the Borg gets there before any attacker and the verdict is won there.
+2. Otherwise **teleport**.
+3. Once no longer threatened, **leave**:
+   - **v3:** a reachable staircase, else Recall.
+   - **v3b:** Recall at once, then walk to a reachable staircase while it counts down.
+4. While Recall is pending: teleport only when threatened; otherwise cures, or Phase Door with the Recall-wait landing check.
+
+The v2 rules stay: status first, the latch, mana kept for Teleport Self. The patch is [counterfactual/hopeless-1678-prototype-v3.patch](counterfactual/hopeless-1678-prototype-v3.patch), the runner [four.sh](counterfactual/four.sh), the results [results-hopeless-1678-v3.jsonl](counterfactual/results-hopeless-1678-v3.jsonl).
+
+**Fixes forced by the first runs.**
+- The kill rate first took a one-cast spell's per-turn damage (36–45 HP a turn). It now uses the sustained rate: 10–13 HP a turn for this Mage against the horde.
+- A reloaded Borg doesn't know the map. The corridor scenario therefore reveals the explored map within 12 squares.
+- Stairs-first first handed the turn back to the other rules. It now walks to the staircase itself.
+
+**Scenarios.** All start from the living save, recorded crowd plus the woken horde, 50 seeds, 3,000 game turns per run, fresh Borg.
+- **arrival:** the Staff of Teleportation still has 5 charges.
+- **corridor:** the Mage 4 steps from the room's south exit into a corridor at (144,26).
+- **small:** 3 snagas placed, a wake radius of 6, others joining.
+- **stairs:** an up staircase 3 steps away. 9 seeds put an orc on the staircase square and failed to start in every arm, leaving 41.
+
+| Scenario | Arm | Runs | Died | Reached town by Recall | Left by stairs | Still on DL12 |
+|---|---|---|---|---|---|---|
+| arrival | shipped | 50 | 0 | 38 | 1 | 11 |
+| arrival | v3 | 50 | 0 | 50 | 0 | 0 |
+| corridor | shipped | 50 | 9 | 18 | 0 | 23 |
+| corridor | v3 | 50 | **0** | 50 | 0 | 0 |
+| small | shipped | 50 | 3 | 17 | 5 | 25 |
+| small | v3 | 50 | 0 | 50 | 0 | 0 |
+| stairs | shipped | 41 | 9 | 14 | 3 | 15 |
+| stairs | v3 (stairs, then Recall) | 41 | **7** | 34 | 0 | 0 |
+| stairs | v3b (Recall, then stairs) | 41 | **2** | 39 | 0 | 0 |
+
+**What the runs show.**
+
+1. **Arrival:** with 5 staff charges, the shipped Borg survives too (0 deaths), but 11 of 50 runs are still fighting at the end. v3 teleports out and leaves in every run. So the recorded death needed the charges to run out first, which matches the recording.
+2. **Corridor:** the channel was found (144,26 in seed 1), but the verdict was lost there too. 26 orcs at the Mage's 10–13 HP a turn is about 70–90 turns of fighting, even 2 at a time, so v3 read Recall instead. That avoided 9 deaths. A corridor saves a Mage against a smaller horde or with more damage, not against this one. No run moved to the channel.
+3. **Small group: false alarms.** About 7 attackers took part in every run, the 3 placed plus others from the level. The verdict called the fight lost in all 50 runs: 33 on the first decision, 17 after an initial "won" as more arrived. v3 left the level each time. The shipped Borg won most of these fights (3 deaths in 50, a median of 4.5 kills, up to 17), so v3 spent a trip home in 47 runs the shipped Borg survived. That is the cost of the verdict as calibrated here, and it needs a margin or better estimates before any zoo run.
+4. **Stairs: the order matters.** v3, walking to the stairs before reading Recall, died 7 of 41 times. In seed 18 it took 21 damage in two steps, was blocked one step from the staircase, switched to Recall, and died on the next turn. v3b reads Recall first and walks to the stairs while it counts down: 2 deaths in 41. No run reached the stairs first in either arm; Recall fired before the walk through the crowd finished.
+
+**Open.**
+- **False alarms:** the small-group scenario says the verdict is too pessimistic around 7 attackers, or the shipped Borg's fighting is better than the model gives it credit for. Options: a margin (lost only when damage exceeds the budget by some factor), counting the cures uncapped for small groups, or calibrating the incoming estimate against the zoo's recorded damage.
+- **Order:** Recall first, then stairs (v3b) beat stairs first. The spec should say so.
+- How often the verdict fires in ordinary play, and what each early trip costs (borg-zoo).
+
 ## Competing explanations, ranked
 
 1. **Return gated by the level timer, then no healing during the wait
