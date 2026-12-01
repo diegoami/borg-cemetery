@@ -11,6 +11,7 @@
 | Borg | Human Blackguard | 1 | alive | [6ade53c99024f4d0b5c588757f79afcfb87caf812d887b0ba5494df4aad0437f.save.gz](../characters/saves/6ade53c99024f4d0b5c588757f79afcfb87caf812d887b0ba5494df4aad0437f.save.gz?raw=true) | [characters](../characters/README.md) |
 | Borg | Human Druid | 0 | alive | [87d662d7de35b7a3a39499f1b1edaea6671af47da19ac3dd06da87fe61f1e782.save.gz](../characters/saves/87d662d7de35b7a3a39499f1b1edaea6671af47da19ac3dd06da87fe61f1e782.save.gz?raw=true) | [characters](../characters/README.md) |
 | Borg | Human Druid | 12 | alive | [189e64f3ce20811c5bdf3178923cfdae33683cc5cff0f1d39b935bbbcbc3cd3a.save.gz](../characters/saves/189e64f3ce20811c5bdf3178923cfdae33683cc5cff0f1d39b935bbbcbc3cd3a.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Rogue | 6 | alive | [3a973dcbb0f8795e315219c61a478865533d133105bace83c76b267416d685ba.save.gz](../characters/saves/3a973dcbb0f8795e315219c61a478865533d133105bace83c76b267416d685ba.save.gz?raw=true) | [characters](../characters/README.md) |
 | Borg | Human Rogue | 9 | alive | [52de7f366c4b7b27366a7186e4d01716551fa6566ded71938f75b052369423d4.save.gz](../characters/saves/52de7f366c4b7b27366a7186e4d01716551fa6566ded71938f75b052369423d4.save.gz?raw=true) | [characters](../characters/README.md) |
 | Borg | Human Warrior | 2 | alive | [45c4e129e9721bb482cfce1a12372fa686d566f8196aeb041a02b532973cd54c.save.gz](../characters/saves/45c4e129e9721bb482cfce1a12372fa686d566f8196aeb041a02b532973cd54c.save.gz?raw=true) | [characters](../characters/README.md) |
 

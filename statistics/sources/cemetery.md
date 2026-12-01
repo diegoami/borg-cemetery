@@ -4,7 +4,7 @@ Curated dossiers retained in this checkout.
 
 Recomputed from `deaths/D*/record.json` and accompanying identity/summary/assessment files in this checkout.
 
-Input inventory SHA-256: `a5d1b3d2a824c60a66fca9db70ce729fe8d18e1ab01933aeabb7554002a38b89`.
+Input inventory SHA-256: `60e7352c5afeb9102182aa77fee62fe7cc9352140c57662818254dda236b892a`.
 
 The companion snapshot for an external source retains normalized statistical fields and per-file hashes, not raw logs, saves or executables. Unknown seeds are not replaced by requested seed values.
 
@@ -44,6 +44,7 @@ The companion snapshot for an external source retains normalized statistical fie
 | a snaga | 2 |
 | a blue worm mass | 2 |
 | a fruit bat | 2 |
+| a tengu | 1 |
 | an umber hulk | 1 |
 | a priest | 1 |
 | a soldier ant | 1 |
@@ -56,6 +57,7 @@ The companion snapshot for an external source retains normalized statistical fie
 | a giant green frog | 1 |
 | a green worm mass | 1 |
 | a mean-looking mercenary | 1 |
+| a blackguard | 1 |
 | a poison pit | 1 |
 | a pseudo-dragon | 1 |
 | a stegocentipede | 1 |
@@ -73,9 +75,9 @@ Among retained death dossiers only; no comparison of survival performance is imp
 
 | Metric | Known records | Minimum | Median | Mean | Maximum |
 | --- | --- | --- | --- | --- | --- |
-| turn | 351 | 160 | 13879 | 48444.28 | 1926215 |
-| depth | 321 | 0 | 1 | 1.43 | 20 |
-| level | 321 | 1 | 2 | 3.05 | 25 |
+| turn | 353 | 160 | 14124 | 53196.76 | 1926215 |
+| depth | 323 | 0 | 1 | 1.49 | 20 |
+| level | 323 | 1 | 2 | 3.14 | 25 |
 
 ## Characters
 
@@ -100,16 +102,17 @@ Among retained death dossiers only; no comparison of survival performance is imp
 | Dunadan Necromancer | 6 |
 | Hobbit Ranger | 6 |
 | Dunadan Ranger | 6 |
+| Human Blackguard | 6 |
 | Hobbit Priest | 5 |
 | Dunadan Mage | 5 |
 | Elf Druid | 5 |
 | Kobold Druid | 5 |
 | Half-Elf Blackguard | 5 |
 | Half-Orc Necromancer | 5 |
-| Human Blackguard | 5 |
 | Dunadan Druid | 5 |
 | Half-Elf Druid | 5 |
 | Dwarf Mage | 4 |
+| Human Warrior | 4 |
 | Kobold Priest | 4 |
 | Half-Elf Ranger | 4 |
 | Elf Warrior | 4 |
@@ -121,7 +124,6 @@ Among retained death dossiers only; no comparison of survival performance is imp
 | Elf Priest | 3 |
 | Human Rogue | 3 |
 | High-Elf Ranger | 3 |
-| Human Warrior | 3 |
 | Kobold Mage | 3 |
 | Kobold Ranger | 3 |
 | Dunadan Blackguard | 3 |
