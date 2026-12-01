@@ -27,6 +27,19 @@
 
 </details>
 
+### 2026-11-30-watch-mage-extra-missiles-4664218 / mage-extra-missiles-evidence.tar.gz
+
+[Download archive](../incidents/2026-11-30-watch-mage-extra-missiles-4664218/mage-extra-missiles-evidence.tar.gz?raw=true) · [incidents/2026-11-30-watch-mage-extra-missiles-4664218](../incidents/2026-11-30-watch-mage-extra-missiles-4664218/README.md)
+
+<details>
+<summary>Show 1 archive members</summary>
+
+| Character | Race and class | Depth | State | Archive member |
+| --- | --- | ---: | --- | --- |
+| Borg261130194216 | Dunadan Mage | 19 | alive | `./checkpoint.save` |
+
+</details>
+
 ### 2026-11-30-watch-ranger-healing-restock-loop-4741034 / ranger-healing-restock-evidence.tar.gz
 
 [Download archive](../incidents/2026-11-30-watch-ranger-healing-restock-loop-4741034/ranger-healing-restock-evidence.tar.gz?raw=true) · [incidents/2026-11-30-watch-ranger-healing-restock-loop-4741034](../incidents/2026-11-30-watch-ranger-healing-restock-loop-4741034/README.md)
