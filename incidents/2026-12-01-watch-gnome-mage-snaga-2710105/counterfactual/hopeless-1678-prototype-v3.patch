@@ -1,0 +1,448 @@
+diff --git a/borg-core/src/borg_caution.rs b/borg-core/src/borg_caution.rs
+index 06f99c12..3cd50bbd 100644
+--- a/borg-core/src/borg_caution.rs
++++ b/borg-core/src/borg_caution.rs
+@@ -4296,6 +4296,11 @@ pub fn borg_caution(st: &mut BorgState) -> bool {
+     // Comment on glyph and stairs
+     let (on_upstair, on_dnstair) = note_standing(st);
+ 
++    // SCRATCH (#1678 prototype, env ARM_HOPELESS): the hopeless-fight branch.
++    if std::env::var_os("ARM_HOPELESS").is_some() && st.borg.tr(BI_CDEPTH) != 0 && hopeless_branch(st, pos_danger) {
++        return true;
++    }
++
+ 
+     // borg-reborn-rs (#1140, `deal_with_poison`): a fight the pending
+     // poison and the poison it adds would finish is lost: leave, and step out
+@@ -9807,3 +9812,241 @@ mod confusion_staff_tests {
+         assert!(at(dev, false) && !at(dev, true), "skill {dev}: usable at rest, declined confused");
+     }
+ }
++
++
++// ---- SCRATCH (#1678 prototype v3: horde verdict; not for the repository) ----
++// Env: ARM_HOPELESS (on), ARM_MANA (Teleport Self reserve, read in
++// borg_fight_attack). Owner decisions 2026-12-01: exposure = open sides;
++// attackers that reach within ~10 turns (+ archers in view); cures counted,
++// capped, with a reserve; the last-resort Recall overrides #758.
++thread_local! {
++    static HOPELESS: std::cell::Cell<Option<(i32, BorgTime)>> = const { std::cell::Cell::new(None) };
++}
++const REACH_TURNS: f64 = 10.0;
++const ARCHER_SHARE: f64 = 0.1; // an archer out of reach fires about one turn in ten (innate-freq 12-15)
++const CCW_RESERVE: i32 = 2;
++
++fn awake_near(st: &BorgState, r: i32) -> i32 {
++    (1..st.kills.nxt.max(0) as usize)
++        .filter(|&i| { let k = st.kills.kills[i]; k.r_idx != 0 && k.awake && engine::distance(st.borg.c, k.pos) <= r })
++        .count() as i32
++}
++
++pub(crate) fn hopeless_latched(st: &BorgState) -> bool {
++    HOPELESS.with(|h| h.get() == Some((st.borg.tr(BI_CDEPTH), st.borg.time.level)))
++}
++
++/// Open sides of a grid: how many monsters can stand next to it.
++fn exposure(st: &BorgState, at: loc) -> i32 {
++    let mut n = 0;
++    for dy in -1..=1 { for dx in -1..=1 {
++        if (dx, dy) != (0, 0) && borg_cave_floor_bold(st, at.y + dy, at.x + dx) { n += 1; }
++    } }
++    n
++}
++
++struct Horde { attackers: usize, exposure: i32, incoming: f64, rate: f64, taken: f64, budget: f64, lost: bool }
++
++/// The horde verdict at grid `at`: attackers that reach `at` within
++/// REACH_TURNS Borg turns or shoot it from view; at most `exposure` hit in
++/// melee at once and the rest queue (incoming stays at the full slot rate
++/// while the queue lasts); the Borg kills one at a time at its best focused
++/// rate; HP plus capped cure healing must outlast the damage taken.
++fn horde_verdict(st: &mut BorgState, at: loc) -> Option<Horde> {
++    let player_energy = f64::from(engine::extract_energy(engine::player_combat_speed().clamp(0, 199) as usize)).max(1.0);
++    let mut melee: Vec<(f64, i32)> = Vec::new(); // (damage per Borg turn, hp)
++    let mut archers = 0.0;
++    let mut plans: Vec<(f64, f64, f64)> = Vec::new(); // (uses, rate, fallback rate)
++    for i in 1..st.kills.nxt.max(0) as usize {
++        let kill = st.kills.kills[i];
++        let r = usize::from(kill.r_idx);
++        if r == 0 || !kill.awake || r >= engine::r_max().saturating_sub(1) { continue; }
++        let d = engine::distance(at, kill.pos);
++        let me = f64::from(engine::extract_energy(forecast_monster_speed(&kill).clamp(0, 199) as usize)).max(1.0);
++        let reach = f64::from((d - 1).max(0)) * player_energy / me;
++        let never_move = engine::race_flag_has(r, RF_NEVER_MOVE);
++        let dmg = fight_incoming(st, i).hp_per_turn;
++        if dmg <= 0.0 { continue; }
++        let hp = crate::borg_fight_attack::observed_kill_hp(&kill).unwrap_or(i32::from(kill.power).max(1));
++        if !never_move && reach <= REACH_TURNS {
++            melee.push((dmg, hp));
++            if let Some(a) = crate::borg_fight_attack::focused_attack(st, i) {
++                if std::env::var_os("HORDE_DEBUG").is_some() {
++                    borg_note(st, &format!("# horde-debug attack kind {} {:.1} HP/turn cost {:?} vs {}", a.kind, f64::from(a.hp_per_turn_milli) / 1000.0, a.cost.map(|c| (c.spell, c.uses, c.fail_pct)), String::from_utf8_lossy(engine::race_name(r))));
++                }
++                let r1 = f64::from(a.hp_per_turn_milli) / 1000.0 * f64::from(100 - a.cost.map_or(0, |c| c.fail_pct)) / 100.0;
++                let uses = a.cost.and_then(|c| c.uses).map_or(f64::INFINITY, |u| f64::from(u.max(0)));
++                plans.push((uses, r1, f64::from(a.fallback.max(0)) / 1000.0));
++            }
++        } else if kill.ranged_attack != 0 && crate::borg_projection::borg_los(st, at.y, at.x, kill.pos.y, kill.pos.x) {
++            archers += dmg * ARCHER_SHARE;
++        }
++    }
++    if melee.len() < 3 { return None; }
++    let total: f64 = melee.iter().map(|m| f64::from(m.1)).sum();
++    // Time for a plan to deal `h` HP: its uses at its rate, then its fallback.
++    let time_for = |p: &(f64, f64, f64), h: f64| -> f64 {
++        let (u, r, f) = *p;
++        if r <= 0.0 { return f64::INFINITY; }
++        let burst = u * r;
++        if h <= burst { h / r } else if f > 0.0 { u + (h - burst) / f } else { f64::INFINITY }
++    };
++    let plan = plans.iter().copied().min_by(|a, b| time_for(a, total).total_cmp(&time_for(b, total)));
++    let rate = plan.map_or(0.0, |p| if time_for(&p, total).is_finite() { total / time_for(&p, total) } else { 0.0 });
++    let e = exposure(st, at).max(1) as usize;
++    let hp = f64::from(st.borg.tr(BI_CURHP));
++    if rate <= 0.0 {
++        return Some(Horde { attackers: melee.len(), exposure: e as i32, incoming: 0.0, rate, taken: f64::INFINITY, budget: hp, lost: true });
++    }
++    // Kill the weakest first; the strongest stand in the slots.
++    melee.sort_by(|a, b| a.1.cmp(&b.1));
++    let slot_incoming = |rest: &[(f64, i32)]| {
++        let mut d: Vec<f64> = rest.iter().map(|m| m.0).collect();
++        d.sort_by(|a, b| b.total_cmp(a));
++        d.iter().take(e).sum::<f64>() + archers
++    };
++    let first = slot_incoming(&melee);
++    let mut taken = 0.0;
++    let plan = plan.expect("rate > 0 has a plan");
++    let mut dealt = 0.0;
++    let mut t_prev = 0.0;
++    for k in 0..melee.len() {
++        dealt += f64::from(melee[k].1);
++        let t = time_for(&plan, dealt);
++        if !t.is_finite() { taken = f64::INFINITY; break; }
++        taken += (t - t_prev) * slot_incoming(&melee[k..]);
++        t_prev = t;
++    }
++    // Cures, capped: each drink is a turn of full incoming without a kill;
++    // keep CCW_RESERVE Cure Critical for the Recall wait.
++    let (clw, csw, ccw) = (st.borg.tr(crate::borg_headers::borg_trait_h::BI_ACLW), st.borg.tr(crate::borg_headers::borg_trait_h::BI_ACSW), (st.borg.tr(BI_ACCW) - CCW_RESERVE).max(0));
++    let net = |heal: f64| (heal - first).max(0.0);
++    let budget = hp + f64::from(clw) * net(20.0) + f64::from(csw) * net(40.0) + f64::from(ccw) * net(60.0);
++    Some(Horde { attackers: melee.len(), exposure: e as i32, incoming: first, rate, taken, budget, lost: taken >= budget })
++}
++
++/// A channel: a grid with at most two open sides within 6 steps that the
++/// Borg reaches before any attacker, where the verdict is won.
++fn find_channel(st: &mut BorgState) -> Option<loc> {
++    let c = st.borg.c;
++    let mut best: Option<(i32, loc)> = None;
++    for dy in -6..=6 { for dx in -6..=6 {
++        let g = loc { x: c.x + dx, y: c.y + dy };
++        if !borg_cave_floor_bold(st, g.y, g.x) || exposure(st, g) > 2 || st.cave.grid(g.x, g.y).kill != 0 { continue; }
++        let steps = engine::distance(c, g);
++        let first_enemy = (1..st.kills.nxt.max(0) as usize).filter(|&i| { let k = st.kills.kills[i]; k.r_idx != 0 && k.awake })
++            .map(|i| engine::distance(st.kills.kills[i].pos, g)).min().unwrap_or(99);
++        if steps >= first_enemy { continue; }
++        if best.is_none_or(|(s, _)| steps < s) { best = Some((steps, g)); }
++    } }
++    if std::env::var_os("HORDE_DEBUG").is_some() {
++        let mut cands = 0;
++        for dy in -6..=6 { for dx in -6..=6 {
++            let g = loc { x: c.x + dx, y: c.y + dy };
++            if borg_cave_floor_bold(st, g.y, g.x) && exposure(st, g) <= 2 { cands += 1; }
++        } }
++        borg_note(st, &format!("# horde-debug channel candidates (open sides <= 2) within 6: {cands}; chosen {:?}", best.map(|(s, g)| (s, g.x, g.y))));
++    }
++    let (_, g) = best?;
++    match horde_verdict(st, g) { Some(h) if h.lost => None, _ => Some(g) }
++}
++
++/// One step toward `g` on a free floor grid.
++fn step_toward(st: &mut BorgState, g: loc) -> bool {
++    let c = st.borg.c;
++    let mut best: Option<(i32, i32, i32)> = None;
++    for dy in -1..=1 { for dx in -1..=1 {
++        if (dx, dy) == (0, 0) { continue; }
++        let n = loc { x: c.x + dx, y: c.y + dy };
++        if !borg_cave_floor_bold(st, n.y, n.x) || st.cave.grid(n.x, n.y).kill != 0 { continue; }
++        let d = engine::distance(n, g);
++        if d < engine::distance(c, g) && best.is_none_or(|(bd, _, _)| d < bd) { best = Some((d, dx, dy)); }
++    } }
++    let Some((_, dx, dy)) = best else { return false };
++    let key = match (dx, dy) { (-1, 1) => b'1', (0, 1) => b'2', (1, 1) => b'3', (-1, 0) => b'4', (1, 0) => b'6', (-1, -1) => b'7', (0, -1) => b'8', _ => b'9' };
++    borg_keypress(st, key as keycode_t);
++    true
++}
++
++fn hopeless_branch(st: &mut BorgState, pos_danger: i32) -> bool {
++    // Review P1: the status rules act first.
++    if [BI_ISCONFUSED, BI_ISBLIND, BI_ISIMAGE, BI_ISCUT, BI_ISPOISONED].iter().any(|&t| st.borg.tr(t) != 0) {
++        return false;
++    }
++    let key = (st.borg.tr(BI_CDEPTH), st.borg.time.level);
++    let latched = hopeless_latched(st);
++    let hp = st.borg.tr(BI_CURHP);
++    let max = st.borg.tr(BI_MAXHP).max(1);
++    let threatened = pos_danger >= hp || awake_near(st, 1) > 0;
++    let c = st.borg.c;
++    let verdict = horde_verdict(st, c);
++    if !latched {
++        let Some(h) = verdict else { return false };
++        borg_note(st, &format!("# Horde verdict: {} attackers, {} open sides, incoming {:.1}/turn, kill rate {:.1}/turn, damage to clear {:.0} vs budget {:.0}: {} (#1678 v3)",
++            h.attackers, h.exposure, h.incoming, h.rate, h.taken, h.budget, if h.lost { "LOST" } else { "won" }));
++        if !h.lost { return false; }
++        // 1. Channel them, if a won channel is reachable first.
++        if let Some(g) = find_channel(st) {
++            if g == c { return false; } // already in it: fight
++            borg_note(st, &format!("# Horde: channel at ({},{}) reachable first and won there: moving (#1678 v3)", g.x, g.y));
++            if step_toward(st, g) { return true; }
++        }
++        HOPELESS.with(|h| h.set(Some(key)));
++        borg_note(st, &format!("# Hopeless fight (horde verdict lost; danger {pos_danger}, HP {hp}): teleport, then leave (#1678 v3)"));
++    }
++    let teleport = |st: &mut BorgState| {
++        borg_read_scroll(st, st.item_val.sv_scroll_teleport)
++            || borg_use_staff_fail(st, st.item_val.sv_staff_teleportation)
++            || borg_activate_item(st, st.act.tele_long)
++            || borg_spell_fail(st, crate::borg_headers::borg_magic_h::TELEPORT_SELF, 40)
++            || borg_read_scroll(st, st.item_val.sv_scroll_teleport_level)
++            || borg_spell_fail(st, TELEPORT_LEVEL, 40)
++    };
++    let recall_first = std::env::var_os("HOPELESS_RECALL_FIRST").is_some();
++    if st.borg.goal.recalling != 0 {
++        // v3b: with Recall counting down, still walk to a reachable staircase.
++        if recall_first && stairs_before_recall(st)
++            && (borg_flow_stair_less(st, GOAL_FLEE, false) || crate::borg_flow_stairs::borg_flow_stair_both(st, GOAL_FLEE, false))
++        {
++            borg_note(st, "# Hopeless, Recall pending: walking to a reachable staircase (#1678 v3b)");
++            return true;
++        }
++        if !threatened { return false; } // wait out the countdown
++        if teleport(st) {
++            borg_note(st, "# Hopeless, Recall pending: threatened, escaping (#1678 v3)");
++            return true;
++        }
++        if (max - hp) * 100 / max >= 30
++            && (borg_quaff_crit(st, true)
++                || borg_quaff_potion(st, st.item_val.sv_potion_cure_serious)
++                || borg_quaff_potion(st, st.item_val.sv_potion_cure_light))
++        {
++            borg_note(st, &format!("# Hopeless, Recall pending: cure at {hp}/{max} (#1678 v3)"));
++            return true;
++        }
++        return buy_time_for_recall(st);
++    }
++    // 2. Teleport while threatened.
++    if threatened && teleport(st) {
++        borg_note(st, "# Hopeless: teleporting out (#1678 v3)");
++        return true;
++    }
++    // 3. Not threatened (after a teleport, or no teleport left): leave the
++    // level now. A reachable staircase first (#539), else Recall, overriding
++    // #758 (owner, 2026-12-01).
++    if std::env::var_os("HORDE_DEBUG").is_some() {
++        let n = st.stairs.less.num;
++        borg_note(st, &format!("# horde-debug known up stairs {n}, threatened {threatened}"));
++    }
++    if !recall_first && stairs_before_recall(st) && (borg_flow_stair_less(st, GOAL_FLEE, false) || crate::borg_flow_stairs::borg_flow_stair_both(st, GOAL_FLEE, false)) {
++        borg_note(st, "# Hopeless: leaving by a reachable staircase (#1678 v3)");
++        return true;
++    }
++    let forecast = flight_recall_survivable(st);
++    if crate::borg_escape::borg_recall(st) {
++        borg_note(st, &format!("# Hopeless: reading Recall (#758 forecast {}) (#1678 v3)",
++            if forecast { "allows" } else { "refuses: overridden" }));
++        return true;
++    }
++    false
++}
+diff --git a/borg-core/src/borg_combat_heal.rs b/borg-core/src/borg_combat_heal.rs
+index e70ba9e5..32261410 100644
+--- a/borg-core/src/borg_combat_heal.rs
++++ b/borg-core/src/borg_combat_heal.rs
+@@ -143,6 +143,15 @@ fn quaff_for_reply(st: &mut BorgState, damage: i32) -> bool {
+             return true;
+         }
+     }
++    // SCRATCH (#1677 counterfactual): nothing covers the reply, Recall is
++    // pending: drink the strongest wound cure anyway.
++    if std::env::var_os("ARM_1677_DRINK").is_some() && st.borg.goal.recalling != 0 {
++        let (s2, s1) = (st.item_val.sv_potion_cure_serious, st.item_val.sv_potion_cure_light);
++        if borg_quaff_crit(st, true) || borg_quaff_potion(st, s2) || borg_quaff_potion(st, s1) {
++            borg_note(st, &format!("# Combat healing (#1677 arm): strongest cure at {hp}/{max}, modelled reply {damage}"));
++            return true;
++        }
++    }
+     false
+ }
+ 
+diff --git a/borg-core/src/borg_fight_attack.rs b/borg-core/src/borg_fight_attack.rs
+index ca3c4e92..129de544 100644
+--- a/borg-core/src/borg_fight_attack.rs
++++ b/borg-core/src/borg_fight_attack.rs
+@@ -3696,6 +3696,17 @@ fn score_attack_spell(
+         return 0;
+     }
+ 
++    // SCRATCH (#1678 v2, ARM_MANA): in a hopeless fight keep Teleport Self's mana.
++    {
++        use crate::borg_headers::borg_magic_h::TELEPORT_SELF;
++        if std::env::var_os("ARM_MANA").is_some() && spell != TELEPORT_SELF
++            && crate::borg_caution::hopeless_latched(st) && borg_spell_legal(st, TELEPORT_SELF)
++            && tr(st, BI_CURSP) - crate::borg_magic::borg_get_spell_power(st, spell) < crate::borg_magic::borg_get_spell_power(st, TELEPORT_SELF)
++        {
++            return 0;
++        }
++    }
++
+     /* Paranoia */
+     if simulating(st)
+         && ((tr(st, BI_CLASS) != CLASS_MAGE && tr(st, BI_CLASS) != CLASS_NECROMANCER)
+diff --git a/engine/frontend/main-borgh.c b/engine/frontend/main-borgh.c
+index 2bd18552..9006dee6 100644
+--- a/engine/frontend/main-borgh.c
++++ b/engine/frontend/main-borgh.c
+@@ -101,6 +101,7 @@
+ #include "obj-util.h"
+ #include "mon-util.h"
+ #include "mon-make.h"
++#include "mon-timed.h"
+ #include "cave.h"
+ #include "object.h"
+ #include "player.h"
+@@ -830,6 +831,121 @@ static void place_start_monsters(const char *spec)
+ 	}
+ }
+ 
++
++/* SCRATCH (borg-reborn-rs#1677 counterfactual, not for the repository):
++ * put the living character into the recorded death situation. */
++static void scenario_1677(void)
++{
++	struct object *obj, *next;
++	int phase = lookup_sval(TV_SCROLL, "Phase Door");
++	int clw = lookup_sval(TV_POTION, "Cure Light Wounds");
++	int tele = lookup_sval(TV_STAFF, "Teleportation");
++	int slow = lookup_sval(TV_STAFF, "Slow Monsters");
++	int hold = lookup_sval(TV_WAND, "Hold Monster");
++	int mm = lookup_sval(TV_WAND, "Magic Missile");
++	int y, x, r = 30;
++	const char *nmon = getenv("SCEN_SNAGAS");
++	char spec[128];
++	bool early = getenv("SCEN_1677") && streq(getenv("SCEN_1677"), "early");
++	for (obj = player->gear; obj; obj = next) {
++		next = obj->next;
++		if (early) {
++			/* The recorded state at 2,709,243: staff just emptied. */
++			int n = -1;
++			if (obj->tval == TV_SCROLL && obj->sval == phase) n = 15;
++			if (n > 0) { obj->number = n; if (obj->known) obj->known->number = n; }
++			if (obj->tval == TV_STAFF && obj->sval == tele) { int ch = getenv("SCEN_STAFF") ? atoi(getenv("SCEN_STAFF")) : 0; obj->pval = ch; if (obj->known) obj->known->pval = ch; }
++			if (obj->tval == TV_STAFF && obj->sval == slow) { obj->pval = 6; if (obj->known) obj->known->pval = 6; }
++			if (obj->tval == TV_WAND && obj->sval == hold) { obj->pval = 4; if (obj->known) obj->known->pval = 4; }
++			if (obj->tval == TV_WAND && obj->sval == mm) { obj->pval = 11; if (obj->known) obj->known->pval = 11; }
++			continue;
++		}
++		if (obj->tval == TV_SCROLL && obj->sval == phase) {
++			bool none_left = false;
++			(void)gear_object_for_use(player, obj, obj->number, false, &none_left);
++			continue;
++		}
++		if (obj->tval == TV_POTION && obj->sval == clw && obj->number > 3) {
++			obj->number = 3; if (obj->known) obj->known->number = 3;
++		}
++		if ((obj->tval == TV_STAFF && (obj->sval == tele || obj->sval == slow)) ||
++			(obj->tval == TV_WAND && obj->sval == hold)) {
++			obj->pval = 0; if (obj->known) obj->known->pval = 0;
++		}
++		if (obj->tval == TV_WAND && obj->sval == mm && obj->pval > 5) {
++			obj->pval = 5; if (obj->known) obj->known->pval = 5;
++		}
++	}
++	/* The recorded death grid (x 146, y 18), in the open room. */
++	{
++		struct loc dg = loc(146, 18), best = loc(0, 0);
++		if (getenv("SCEN_POS")) { int px, py; if (sscanf(getenv("SCEN_POS"), "%d,%d", &px, &py) == 2) dg = loc(px, py); }
++		int d, dy, dx, bestd = 99;
++		for (dy = -6; dy <= 6; dy++) for (dx = -6; dx <= 6; dx++) {
++			struct loc g = loc(dg.x + dx, dg.y + dy);
++			int open = 0, k;
++			if (!square_in_bounds_fully(cave, g) || !square_isempty(cave, g)) continue;
++			for (k = 0; k < 8; k++)
++				if (square_ispassable(cave, loc_sum(g, ddgrid_ddd[k]))) open++;
++			d = MAX(ABS(dx), ABS(dy));
++			if (open == 8 && d < bestd) { bestd = d; best = g; }
++		}
++		if (bestd == 99) quit("borgh: scenario 1677: no open grid near the death grid");
++		fprintf(stderr, "scenario1677: player to (%d,%d)\n", best.x, best.y);
++		monster_swap(player->grid, best);
++	}
++	/* No staircase within reach (the recorded Borg had none it could use). */
++	if (getenv("SCEN_STAIRS") && streq(getenv("SCEN_STAIRS"), "keep")) r = -1;
++	for (y = player->grid.y - r; y <= player->grid.y + r; y++)
++		for (x = player->grid.x - r; x <= player->grid.x + r; x++) {
++			struct loc g = loc(x, y);
++			if (square_in_bounds_fully(cave, g) && square_isstairs(cave, g))
++				square_set_feat(cave, g, FEAT_FLOOR);
++		}
++	if (early) {
++		player->chp = 67;
++		player->csp = 5;
++	} else {
++		player->chp = 47;
++		player->csp = 1;
++		player->word_recall = randint0(20) + 15;
++	}
++	strnfmt(spec, sizeof(spec), "%s", getenv("SCEN_SPEC") ? getenv("SCEN_SPEC") : "snaga:8:1+snaga:2:3+cave_orc:3:2+orc_tracker:1:3"); (void)nmon;
++	place_start_monsters(spec);
++	{
++		int i;
++		for (i = 1; i < cave_monster_max(cave); i++) {
++			struct monster *mon = cave_monster(cave, i);
++			if (mon && mon->race && distance(mon->grid, player->grid) <= (getenv("SCEN_WAKE") ? atoi(getenv("SCEN_WAKE")) : (early ? 30 : 8)))
++				mon_clear_timed(mon, MON_TMD_SLEEP, MON_TMD_FLG_NOMESSAGE);
++		}
++	}
++	if (getenv("SCEN_MAP")) {
++		/* The explored map around the Mage, which a reload's fresh Borg has not seen. */
++		int mr = atoi(getenv("SCEN_MAP")), mx, my;
++		for (my = player->grid.y - mr; my <= player->grid.y + mr; my++)
++			for (mx = player->grid.x - mr; mx <= player->grid.x + mr; mx++) {
++				struct loc mg = loc(mx, my);
++				if (!square_in_bounds_fully(cave, mg)) continue;
++				square_memorize(cave, mg);
++				square_light_spot(cave, mg);
++			}
++	}
++	if (getenv("SCEN_STAIR")) {
++		int sx, sy;
++		if (sscanf(getenv("SCEN_STAIR"), "%d,%d", &sx, &sy) == 2) {
++			struct loc sg = loc(sx, sy);
++			if (!square_in_bounds_fully(cave, sg) || square_monster(cave, sg)) quit("borgh: scenario 1677 stair grid unusable");
++			square_set_feat(cave, sg, FEAT_LESS);
++			square_memorize(cave, sg);
++			fprintf(stderr, "scenario1677: up staircase at (%d,%d)\n", sx, sy);
++		}
++	}
++	player->upkeep->update |= (PU_BONUS | PU_UPDATE_VIEW | PU_MONSTERS);
++	player->upkeep->redraw |= PR_HP | PR_MANA | PR_INVEN;
++	update_stuff(player);
++}
++
+ #ifdef BORGH_TEST_JUNK_CONSUMABLES
+ /* borg-reborn-rs (#1473): BORGH_TEST_STORE_WITHOUT=TVAL:SVAL takes that
+  * kind out of every shop's stock at the start (the Home holds nothing yet),
+@@ -982,6 +1098,13 @@ static void prepare_borg_start(void)
+ 				quit("borgh: -start-monsters needs the loaded character in the dungeon");
+ 			place_start_monsters(opt_start_monsters);
+ 		}
++		if (getenv("SCEN_1677")) {
++			bool am = OPT(player, auto_more);
++			option_set("auto_more", true);
++			scenario_1677();
++			event_signal(EVENT_MESSAGE_FLUSH);
++			option_set("auto_more", am);
++		}
+ 	}
+ 	if (opt_checkpoint_every) {
+ 		checkpoint_next = ((long)turn / opt_checkpoint_every + 1) * opt_checkpoint_every;
