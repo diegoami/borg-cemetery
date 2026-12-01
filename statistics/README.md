@@ -6,7 +6,7 @@ Death-archive statistics, separated by registry and exact retained build. These 
 
 | Registry | Dossiers | Known start families | Missing family | Retained attempts | Explicit repeats | Build groups |
 | --- | --- | --- | --- | --- | --- | --- |
-| [cemetery](sources/cemetery.md) | 351 | 348 | 0 | 367 | 12 | 46 |
+| [cemetery](sources/cemetery.md) | 353 | 350 | 0 | 369 | 12 | 47 |
 | [reborn-historical](sources/reborn-historical.md) | 2378 | 2375 | 0 | 2378 | 0 | 114 |
 
 Shared declared/qualified family keys across registry pairs: **1**. Registry totals are not pooled into an independent-birth count. Different family keys do not prove unrelated births.
@@ -29,9 +29,9 @@ A dossier is one retained case. Start families group declared/qualified starting
 
 | Metric | Known records | Minimum | Median | Mean | Maximum |
 | --- | --- | --- | --- | --- | --- |
-| turn | 351 | 160 | 13879 | 48444.28 | 1926215 |
-| depth | 321 | 0 | 1 | 1.43 | 20 |
-| level | 321 | 1 | 2 | 3.05 | 25 |
+| turn | 353 | 160 | 14124 | 53196.76 | 1926215 |
+| depth | 323 | 0 | 1 | 1.49 | 20 |
+| level | 323 | 1 | 2 | 3.14 | 25 |
 
 ### reborn-historical
 
@@ -82,6 +82,7 @@ A build group uses project, commit, source-input hash, executable hash, implemen
 | [borg-reborn-rs · 24be98732748 · 7a1bcfe29ee1b68f](builds/borg-reborn-rs-24be98732748-7a1bcfe29ee1b68f/README.md) | c-pristine | no | 2 | 2 | 12626.5 | 1.5 |
 | [borg-reborn-rs · 24be98732748 · 7e2132ba8ad4f753](builds/borg-reborn-rs-24be98732748-7e2132ba8ad4f753/README.md) | rust | no | 2 | 2 | 12626.5 | 1.5 |
 | [borg-reborn-rs · 6cd5c8bf8245 · 36c4bcd3e05292c4](builds/borg-reborn-rs-6cd5c8bf8245-36c4bcd3e05292c4/README.md) | rust | no | 2 | 2 | 8567 | 1 |
+| [borg-reborn-rs · 9f319641a3a6 · 910f0ad231fc8536](builds/borg-reborn-rs-9f319641a3a6-910f0ad231fc8536/README.md) | rust | no | 2 | 2 | 887258 | 11 |
 | [borg-reborn-rs · f02cd2940a74 · dd041c611ca31f4a](builds/borg-reborn-rs-f02cd2940a74-dd041c611ca31f4a/README.md) | rust | no | 2 | 2 | 42460.5 | 1 |
 | [better-borg-c · 127483bc4724 · ef65f88fa9a4d50c](builds/better-borg-c-127483bc4724-ef65f88fa9a4d50c/README.md) | Unknown | Unknown | 1 | 1 | 20445 | Unknown |
 | [better-borg-c · 22f817c96843 · 56d66261cfdedc8a](builds/better-borg-c-22f817c96843-56d66261cfdedc8a/README.md) | Unknown | Unknown | 1 | 1 | 179053 | Unknown |
