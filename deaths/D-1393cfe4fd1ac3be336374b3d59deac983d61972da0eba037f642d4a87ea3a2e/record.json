@@ -1,0 +1,64 @@
+{
+  "schema": "borg-reborn-rs/death-record@1",
+  "id": "D-1393cfe4fd1ac3be336374b3d59deac983d61972da0eba037f642d4a87ea3a2e",
+  "run_kind": "harness",
+  "character": "Human Rogue",
+  "raw_cause": "an umber hulk",
+  "terminal": {
+    "cause": "an umber hulk",
+    "dead": true,
+    "depth": 20,
+    "max_depth": 20,
+    "level": 25,
+    "turn": 1926215,
+    "race_idx": 0,
+    "class_idx": 6
+  },
+  "identity": {
+    "impl": "rust",
+    "seed": 1935149248,
+    "flags": "-",
+    "git_rev": "e1ce74903424b381a5d49f08bb1416b036204fb7",
+    "git_dirty": "no",
+    "source_sha256": "28fcbaea9a62ecb2dee3799c03e5c89db5f8dc4cce8af905f8000c7b65f72e43",
+    "binary_sha256": "f5ca7363af191a8ee0b411c03d0acc86df183a7d24aee8f8204ecd2f3c3c3f1d",
+    "borg_txt_sha256": null,
+    "pborg_yaml_sha256": "69f1cdb1b3e59d5302e8a309f589f48e24046b3a60f6901f00a89d83e283734d",
+    "profile_sha256": null,
+    "params_core_sha256": null
+  },
+  "decision_trace": null,
+  "core_decision_trace": {
+    "file": "trace-core-tail.jsonl",
+    "lines": 200,
+    "of": 130096
+  },
+  "attempts": [
+    {
+      "role": "original",
+      "outcome": "death",
+      "raw_directory": "borg-zoo run 46645811340, artifact deaths-4.2.6-reborn-rust-trackp-e1ce7490-0, classes-9-full-3m/4.2.6-reborn-rust-trackp-e1ce7490/reborn-trackp-e1ce7490-save-ship/1935149248 (https://github.com/diegoami/borg-zoo/actions/runs/46645811340, 90-day retention)",
+      "result_sha256": "389b64539cebbba9ea5ef446779722aefc9bc97bc952c4e608a687d361fdcd3d",
+      "raw_sha256": {
+        "keys.log": "389b64539cebbba9ea5ef446779722aefc9bc97bc952c4e608a687d361fdcd3d",
+        "messages.log": "e76ed009c947e6dfb64b3a92df4d920fc6ee16638c1464135d365c5a4708c1e8",
+        "state.log": "8b36dd99f5a86246dfce4fce9569bb44df26a23eff271d8bc9dbcd71b80987e3"
+      },
+      "source_commit": "e1ce74903424b381a5d49f08bb1416b036204fb7",
+      "binary_sha256": "f5ca7363af191a8ee0b411c03d0acc86df183a7d24aee8f8204ecd2f3c3c3f1d"
+    }
+  ],
+  "encounter_family": "start-73a077c4529e1f9323766df3fe3ecb96f3a939dd8d37cdc48a92a759441531c4",
+  "independence_note": "One independent death per encounter family; repeats of the same run are not new cases.",
+  "files_sha256": {
+    "build.json": "ff19242c50b209f8c319c7a0bf5a41a8c116dc9b28678f769ceedb04577771ac",
+    "config.txt": "16d6ea836818dbde018524dbfd8f23d4d7d092becd72f8a7d3f84ce0d2bfecdd",
+    "params-core.json": "cd485d079645df213bdc2cad91fd205edda9ed3db7a4761e67a8f7476978c6e6",
+    "pborg.yaml": "69f1cdb1b3e59d5302e8a309f589f48e24046b3a60f6901f00a89d83e283734d",
+    "scary_list.txt": "f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c",
+    "summary.json": "ff98f17b11c72baf6885fe5ff0ec551e0ef4a43b9bacbcd3eedddcb7dc19f48b",
+    "trace-core-tail.jsonl": "7175ba7cc5f9fcbc753518a2dd46131dd12778bc28fb2cbe121633e166f0f9c6"
+  },
+  "investigation": null,
+  "issue": null
+}

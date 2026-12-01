@@ -4,7 +4,7 @@ Curated dossiers retained in this checkout.
 
 Recomputed from `deaths/D*/record.json` and accompanying identity/summary/assessment files in this checkout.
 
-Input inventory SHA-256: `959d23622961f7682cfedc7f67d09ce76061af480d8cbd9f7cecd0a1cb1bc13f`.
+Input inventory SHA-256: `a5d1b3d2a824c60a66fca9db70ce729fe8d18e1ab01933aeabb7554002a38b89`.
 
 The companion snapshot for an external source retains normalized statistical fields and per-file hashes, not raw logs, saves or executables. Unknown seeds are not replaced by requested seed values.
 
@@ -44,6 +44,7 @@ The companion snapshot for an external source retains normalized statistical fie
 | a snaga | 2 |
 | a blue worm mass | 2 |
 | a fruit bat | 2 |
+| an umber hulk | 1 |
 | a priest | 1 |
 | a soldier ant | 1 |
 | a scout | 1 |
@@ -72,9 +73,9 @@ Among retained death dossiers only; no comparison of survival performance is imp
 
 | Metric | Known records | Minimum | Median | Mean | Maximum |
 | --- | --- | --- | --- | --- | --- |
-| turn | 350 | 160 | 13863 | 43079.22 | 1094860 |
-| depth | 320 | 0 | 1 | 1.37 | 18 |
-| level | 320 | 1 | 2 | 2.98 | 17 |
+| turn | 351 | 160 | 13879 | 48444.28 | 1926215 |
+| depth | 321 | 0 | 1 | 1.43 | 20 |
+| level | 321 | 1 | 2 | 3.05 | 25 |
 
 ## Characters
 
@@ -118,6 +119,7 @@ Among retained death dossiers only; no comparison of survival performance is imp
 | Hobbit Druid | 4 |
 | Elf Mage | 4 |
 | Elf Priest | 3 |
+| Human Rogue | 3 |
 | High-Elf Ranger | 3 |
 | Human Warrior | 3 |
 | Kobold Mage | 3 |
@@ -131,7 +133,6 @@ Among retained death dossiers only; no comparison of survival performance is imp
 | Hobbit Paladin | 3 |
 | Gnome Necromancer | 3 |
 | Human Warrior; default point buy; normal UI birth | 3 |
-| Human Rogue | 2 |
 | Gnome Mage | 2 |
 | High-Elf Necromancer | 2 |
 | Elf Blackguard | 2 |
