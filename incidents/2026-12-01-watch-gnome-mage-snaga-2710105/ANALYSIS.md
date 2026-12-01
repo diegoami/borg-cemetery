@@ -627,6 +627,25 @@ The final spec is implemented as `borg-core/src/borg_hopeless.rs`, with 15 `hope
   - **Horde (early):** 2 deaths, 48 reached town. Shipped: 12 deaths; the prototype: 1.
   - **Small group:** 0 deaths, 50 reached town. The first verdict was won in 23 runs and lost in 27, once the level's horde had joined.
 
+## 13. Reverted; the narrow rule instead (borg-reborn-rs#1690, `caution_recall_horde_wait`)
+
+The hopeless-fight branch of §12 was reverted (borg-reborn-rs#1690, owner 2026-12-01): too invasive. With it on, a smoke run died. A lost race against one kobold made it read Word of Recall in a two-turn fight, in a game where Recall is disabled.
+
+The owner's rule instead: while Recall counts down, with a horde attacking and no group attack, just heal (and Phase Door when surrounded). `buy_time_for_recall` already does that, but #603 keeps it to town and DL1 (§1, point 3). `caution_recall_horde_wait` (borg-reborn-rs commit `fe10ae06`) opens its one call site on DL2 and deeper when:
+- Recall is counting down;
+- at least 7 awake monsters are within 3 grids;
+- the attack `borg_attack` would choose is not an area attack.
+
+**Runs.** The §4 death situation: 47/71 HP, Recall pending, no escape, the recorded crowd. 50 seeds per arm, on `39140540` plus the scenario frontend hook. Runner: [five.sh](counterfactual/five.sh). Results: [results-horde-wait.jsonl](counterfactual/results-horde-wait.jsonl).
+
+| Arm | Deaths | Reached town | Cures drunk |
+|---|---|---|---|
+| Shipped | 50 | 0 | 0 |
+| `caution_recall_wait_as_usual 0`, everywhere | 1 | 49 | 582 |
+| `caution_recall_horde_wait 1`, horde only | 1 | 49 | 577 |
+
+The narrow rule does what the global setting did in §4 (94/100 there), and leaves #603's rules everywhere else. In seed 1 it saw 11–14 awake monsters within 3 grids and drank 9 cures before Recall fired. Smoke with the rule on is identical to `smoke-borg-rs`: it never fires there. Ordinary play is not measured.
+
 ## Competing explanations, ranked
 
 1. **Return gated by the level timer, then no healing during the wait
