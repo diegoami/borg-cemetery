@@ -12,9 +12,13 @@ case $scen in
   corridor) envs+=(SCEN_POS=144,22 SCEN_MAP=12 SCEN_SPEC=$crowd);;
   small) envs+=(SCEN_SPEC=snaga:3:4 SCEN_WAKE=6);;
   stairs) envs+=(SCEN_STAIR=142,21 SCEN_SPEC=$crowd);;
+  early) envs+=(SCEN_SPEC=$crowd);;
 esac
 [ "$arm" = V3 ] && envs+=(ARM_HOPELESS=1 ARM_MANA=1)
 [ "$arm" = V3b ] && envs+=(ARM_HOPELESS=1 ARM_MANA=1 HOPELESS_RECALL_FIRST=1)
+[ "$arm" = P ] && envs+=(PHASE_SURROUNDED=1)
+[ "$arm" = P0 ] && envs+=(PHASE_SURROUNDED=1 PHASE_ALWAYS=1)
+[ "$arm" = V3bP ] && envs+=(ARM_HOPELESS=1 ARM_MANA=1 HOPELESS_RECALL_FIRST=1 PHASE_SURROUNDED=1)
 mkdir -p "$S/exp/runs4"
 [ -e "$out" ] && mv "$out" "$out.old.$$"
 env "${envs[@]}" timeout 900 "$SRC/harness/run.sh" "$out" "$seed" 4 1 2709814 exact -- -load $S/runs/in.save >/dev/null 2>&1
@@ -39,5 +43,7 @@ print(json.dumps({"arm":arm,"scen":scen,"seed":int(seed),"dead":bool(d['dead']),
  "forecast_overridden":sum('refuses: overridden' in m for m in live),"stairs_note":sum('leaving by a reachable staircase' in m for m in live),
  "kills":sum(1 for m in live if t(m)<lim and re.search(r' (dies|is destroyed)\.$',m)),
  "phases":sum('# Reading Scroll' in m and 'Phase Door' in m and t(m)<lim for m in live),
+ "phase_skipped_winnable":sum('judged winnable' in m for m in live),
+ "surround_phases":sum('# Surrounded phase' in m and t(m)<lim for m in live),
  "cures":sum('# Quaffing' in m and 'Cure' in m and t(m)<lim for m in live)}))
 P

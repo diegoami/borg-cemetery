@@ -515,6 +515,45 @@ The v2 rules stay: status first, the latch, mana kept for Teleport Self. The pat
 - **Order:** Recall first, then stairs (v3b) beat stairs first. The spec should say so.
 - How often the verdict fires in ordinary play, and what each early trip costs (borg-zoo).
 
+## 9. Owner proposal: Phase Door when surrounded (2026-12-01)
+
+**The proposal.** Read Phase Door whenever the Borg is completely surrounded, or has at least 3 monsters on adjacent squares, "unless you think you can win the fight anyway".
+
+**The prototype.** It is in [counterfactual/hopeless-1678-prototype-v3-phase.patch](counterfactual/hopeless-1678-prototype-v3-phase.patch), switch `PHASE_SURROUNDED`.
+- **When it fires:** 3 or more awake monsters adjacent, or no free adjacent floor with at least one monster adjacent.
+- **What it does:** reads Phase Door, or casts the spell at a failure rate of 40% or less. It runs before every other caution rule.
+- **The exception:** it skips the Phase Door when the #759 race certifies a win or the horde verdict says "won". Arm P0 is the same rule without the exception.
+
+**Runs.** 50 seeds per arm, a fresh Borg each run, 3,000 game turns per run.
+- **early:** the state when the staff emptied, with 15 Phase Doors, the crowd at 7 squares and the horde woken.
+- **small:** 3 snagas placed, others joining, about 7 attackers.
+
+The results are in [results-phase-surrounded.jsonl](counterfactual/results-phase-surrounded.jsonl).
+
+| Scenario | Arm | Died | Reached town | Left by stairs | Still on DL12 | Surrounded Phase Doors | Skipped: winnable |
+|---|---|---|---|---|---|---|---|
+| early | shipped | 12 | 16 | 3 | 19 | – | – |
+| early | P0, always | 13 | 17 | 4 | 16 | 158 | – |
+| early | P, unless winnable | 11 | 19 | 3 | 17 | 140 | 60 |
+| early | v3b | 0 | 50 | 0 | 0 | – | – |
+| early | v3b + P | 1 | 49 | 0 | 0 | 99 | 5 |
+| small | shipped | 3 | 17 | 5 | 25 | – | – |
+| small | P0, always | 4 | 15 | 5 | 26 | 53 | – |
+| small | P, unless winnable | 6 | 11 | 5 | 28 | 38 | 57 |
+| small | v3b | 0 | 50 | 0 | 0 | – | – |
+| small | v3b + P | 0 | 50 | 0 | 0 | 11 | 13 |
+
+**What the runs show.**
+- **On its own, the surrounded Phase Door does not change the outcome.**
+  - In the horde: 12 deaths shipped, 13 always, 11 unless winnable.
+  - In the small group: 3 shipped, 4 always, 6 unless winnable.
+  - These differences are within what 50 seeds can resolve.
+- **Why:** in the open room every landing within 10 squares is still among the horde, which matches the recorded "100 scary landing grids of 100". The Phase Door buys a turn or two, about 2–3 per run, but ends nothing. The shipped Borg already reads Phase Door in this fight (median 4.5 per run); the rule mostly moves those reads earlier.
+- **Leaving is what saves the Mage.** With early Recall (v3b) the deaths are 0–1 with or without the rule. Inside v3b the rule is redundant: the Recall-wait step already reads Phase Door when threatened.
+- **The exception fires, but its estimates are noisy.** It skipped 60 Phase Doors in the horde and 57 in the small group, without a measurable effect on deaths.
+
+**Reading.** A general "Phase Door when surrounded" rule is cheap but, in this encounter, it neither saves nor costs lives. Its place is as the buy-time step while Recall or a teleport is coming, which v3b already has. It may still matter where a Phase Door lands somewhere safe: a corridor, or a smaller room. Only borg-zoo can show that over ordinary play.
+
 ## Competing explanations, ranked
 
 1. **Return gated by the level timer, then no healing during the wait
