@@ -26,3 +26,16 @@
 | Borg261128234019 | Dunadan Blackguard | 6 | alive | `./Borg261128234019.save` |
 
 </details>
+
+### 2026-11-30-watch-ranger-healing-restock-loop-4741034 / ranger-healing-restock-evidence.tar.gz
+
+[Download archive](../incidents/2026-11-30-watch-ranger-healing-restock-loop-4741034/ranger-healing-restock-evidence.tar.gz?raw=true) · [incidents/2026-11-30-watch-ranger-healing-restock-loop-4741034](../incidents/2026-11-30-watch-ranger-healing-restock-loop-4741034/README.md)
+
+<details>
+<summary>Show 1 archive members</summary>
+
+| Character | Race and class | Depth | State | Archive member |
+| --- | --- | ---: | --- | --- |
+| Borg261130030010 | Elf Ranger | 0 | alive | `./checkpoint.save` |
+
+</details>
