@@ -69,6 +69,14 @@ observed directly) or **hypothesis** (not measured; RULES 14).
    Recall (from 2,709,243 to about 2,709,486) remains a hypothesis
    ([§3](#3-could-healing-or-an-escape-still-have-changed-the-outcome)).
 
+5. **The fix that emerged: a "hopeless fight" branch** ([borg-reborn-rs#1678](https://github.com/diegoami/borg-reborn-rs/issues/1678), §6–§11). The owner proposed it and the review shaped it. In its final form:
+   - **Hopeless test:** a horde verdict. Only as many attackers as there are open squares around the Borg hit at once; the rest queue. The Borg kills one at a time with its pooled attacks. Each cure potion counts only for what it heals beyond the damage taken during that drinking turn.
+   - **Actions:** teleport, else read Recall at once and walk to a reachable staircase while it counts down. While waiting, Phase Door when surrounded, a cure past 30% HP lost, and mana kept for Teleport Self.
+   - **Results in the constructed scenarios** (50 seeds each):
+     - the horde from when the staff emptied: 1 death, against 12 for the shipped Borg;
+     - a 7-orc fight: judged winnable on the first decision whenever 7 attackers were counted, with no deaths.
+   - **Not yet measured:** how often it fires in ordinary play, and what each early trip costs. That is a borg-zoo request ([counterfactual/zoo-request-1678.md](counterfactual/zoo-request-1678.md)).
+
 ## The fight, from the recording
 
 The Mage reached this DL12 level by fleeing down a staircase from DL11
