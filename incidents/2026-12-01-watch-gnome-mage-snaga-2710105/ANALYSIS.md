@@ -554,6 +554,8 @@ The results are in [results-phase-surrounded.jsonl](counterfactual/results-phase
 
 **Reading.** A general "Phase Door when surrounded" rule is cheap but, in this encounter, it neither saves nor costs lives. Its place is as the buy-time step while Recall or a teleport is coming, which v3b already has. It may still matter where a Phase Door lands somewhere safe: a corridor, or a smaller room. Only borg-zoo can show that over ordinary play.
 
+**Owner decision (2026-12-01).** The surrounded Phase Door is kept only within an unwinnable fight, as a step of the Recall wait (3 or more adjacent, or no free adjacent square), not as a general rule. The consolidated spec is on [#1678](https://github.com/diegoami/borg-reborn-rs/issues/1678).
+
 ## Competing explanations, ranked
 
 1. **Return gated by the level timer, then no healing during the wait
