@@ -644,6 +644,16 @@ The owner's rule instead: while Recall counts down, with a horde attacking and n
 | `caution_recall_wait_as_usual 0`, everywhere | 1 | 49 | 582 |
 | `caution_recall_horde_wait 1`, horde only | 1 | 49 | 577 |
 
+**Reruns after each review fix of borg-reborn-rs#1691.** The same scenario, rule arm only, 50 seeds each. Each was built from `39140540` with the reviewed commit's `borg_caution.rs`, `borg_fight_attack.rs` and `params.rs`, the only files in `borg-core/` or `engine/` that #1691 changed after `39140540` (`git diff --stat 39140540 8d643193 -- borg-core engine`):
+
+| Commit | What changed | Deaths | Reached town | Cures drunk | Results |
+|---|---|---|---|---|---|
+| `e54ee5d3` | area attacks by shape, any candidate; RNG restored; cure past the HP limit | 1 | 49 | 582 | [results-horde-wait-e54ee5d3.jsonl](counterfactual/results-horde-wait-e54ee5d3.jsonl) |
+| `13d46e76` | group attack = damages 2 or more horde members; big heals first | 1 | 49 | 582 | [results-horde-wait-13d46e76.jsonl](counterfactual/results-horde-wait-13d46e76.jsonl) |
+| `8d643193` (merged as `81a3deee`) | aim count paired with its score; status effects are not damage; wound floor in the last heal branch | 1 | 49 | 582 | [results-horde-wait-8d643193.jsonl](counterfactual/results-horde-wait-8d643193.jsonl) |
+
+In this scenario the review fixes change nothing: the Mage's best attack hits one orc ("no group attack (best hits 1)"), so the rule fires every time.
+
 The narrow rule does what the global setting did in §4 (94/100 there), and leaves #603's rules everywhere else. In seed 1 it saw 11–14 awake monsters within 3 grids and drank 9 cures before Recall fired. Smoke with the rule on is identical to `smoke-borg-rs`: it never fires there. Ordinary play is not measured.
 
 ## Competing explanations, ranked
