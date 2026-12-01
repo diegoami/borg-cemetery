@@ -590,6 +590,27 @@ The results are in [results-phase-surrounded.jsonl](counterfactual/results-phase
 
 **Still open.** In the same runs the shipped Borg survives most of these grown fights: 3 deaths in 50, by fleeing and phasing rather than killing. The supply-aware rule leaves as soon as killing them all is out of reach. Whether that costs too many trips is the borg-zoo question.
 
+## 11. Correction: a turn spent drinking is a turn without a kill (owner, 2026-12-01)
+
+The owner asked how drinking could ever make the horde winnable: a turn spent drinking is a turn the Borg can't fight back. Both readings in §10 ignored this, so both are wrong:
+- **Literal:** it compared the fight's *average* damage per turn (31.9) with one Cure Critical Wounds (60), as though drinking were free.
+- **Supply-aware:** it counted every carried potion at full value (budget 1,087) without the extra turns spent drinking. This made it too optimistic too; the horde was still called lost only because its damage was so large.
+
+**The correct accounting** is the capped budget the owner chose in §8. Each drink is a full turn of incoming damage with no kill, so a potion is worth `heal − incoming` (never less than 0). Two Cure Critical Wounds stay in reserve for the Recall wait.
+- **Recorded horde:** incoming about 42 a turn, so a Cure Critical nets about 18 and Cure Serious and Cure Light net nothing. The budget is about 265–273, against 2,800–3,700 damage: **lost**.
+- **7 orcs:** incoming about 28 a turn, so a Cure Critical nets about 32 and a Cure Serious about 12. The budget is 405–423, against 318–444 damage: **won**, by a margin of 32–119.
+
+§8's false alarms with this budget came from the broken kill rate: one limited attack gave a rate of 0, and no line of fire was called lost. They did not come from the budget. With the attack kinds pooled (§10), the capped budget works.
+
+**Runs.** The capped budget with pooled attacks, inside v3b (Recall first, the surrounded Phase Door, the mana reserve), 50 seeds each. Results: [results-horde-net.jsonl](counterfactual/results-horde-net.jsonl).
+
+| Scenario | Shipped deaths | Capped + pooled deaths | First verdict |
+|---|---|---|---|
+| Horde (early) | 12 | **1** | lost in 49, no verdict in 1 |
+| Small group | 3 | **0** | **won in all 24 runs where 7 attackers were counted**; lost in the 26 where 13–15 were counted (the level's horde had joined) |
+
+This replaces §10's proposal. **The horde trigger is the capped, net-of-incoming budget with pooled attack kinds.** The supply-aware reading is withdrawn.
+
 ## Competing explanations, ranked
 
 1. **Return gated by the level timer, then no healing during the wait
