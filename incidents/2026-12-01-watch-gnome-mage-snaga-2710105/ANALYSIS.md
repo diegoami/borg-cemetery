@@ -1,0 +1,329 @@
+# Analysis: Gnome Mage surrounded by snagas on DL12 (borg-reborn-rs#1677)
+
+Death report for [borg-reborn-rs#1677](https://github.com/diegoami/borg-reborn-rs/issues/1677).
+The evidence is this case's own files ([README](README.md)): the decision trace
+`final-decisions.jsonl.gz` (66 thinks, turns 2,709,229–2,710,095), the message
+excerpts `messages-excerpts.jsonl.gz`, the final frames and the runtime profile
+in `settings/`. The source is borg-reborn-rs at the recorded build
+`e1ce74903424b381a5d49f08bb1416b036204fb7`. All `borg-core/src/...` references
+below are at that commit. The effective settings are `settings/pborg.yaml`
+(= `settings-resolved.json`), not `settings/borg.txt`: several values differ.
+
+Each statement is labelled as **recorded** (in the trace or messages),
+**source** (read in the code at the pin), **inferred** (follows from both, not
+observed directly) or **hypothesis** (not measured; RULES 14).
+
+## Summary
+
+1. **The last teleport was spent at 2,709,229, but the Borg read Recall
+   only 816 game turns (61 thinks) later, at 2,710,045.** From the very next
+   think the depth check reported `teleports: 0 < 1` (recorded). At thinks
+   2,709,386–2,709,486, borg_caution declined and the think reached
+   `borg_must_return_to_town` (borg_think_dungeon.rs:1104) with
+   HP 65–71/71 and danger 130–270. No return was started. The Borg used
+   staves and wands instead (`borg_attack`). The restock rule that
+   eventually fired is the teleport minimum (`restock_dl10_min_teleports = 1`).
+   That rule was already failing at those thinks. The only gate left that
+   explains the silence is "Always spend time on a level" (borg_prepared.rs:1330):
+   no return until 100 Borg turns after arrival. Recall followed at the first
+   think where that gate could have opened (inferred; the arrival think is
+   not in the excerpt).
+2. **Phase Door was never a restock trigger.** The effective
+   `restock_dl6_min_phase_door` is 0 (pborg.yaml:842). So the 15 scrolls
+   bought time but could not start the return. Every Phase Door was read
+   with "100 scary landing grids of 100" (recorded). In the orc horde it
+   was a stall, not an escape.
+3. **With Recall pending and 11 CCW, 5 CSW and 3 CLW in the pack, no rule
+   could drink.** All the healing rules met the same gate:
+   - The combat-heal policy (`caution_combat_heal = 1`, #1194) drinks only
+     a potion whose restored HP exceeds its modelled monster reply.
+     It also switches off the legacy wound bands and the outmatched-heal
+     rule whenever it is consulted.
+   - With 12–14 monsters around the Borg and 0–1 safe grids, the reply was
+     at least 71, the Borg's maximum HP. No potion can restore beyond 71.
+   - The recall-wait cure (`buy_time_for_recall`, #749) is disabled below
+     DL1 by `caution_recall_wait_as_usual = 1` (#603).
+
+   So every turn fell through to `borg_attack`. The Borg went 48 → 40 → 21 → 8
+   and died during its fourth attack of the wait (source + recorded;
+   the size of the modelled reply is inferred, see below).
+4. **Hypothesis: either change alone plausibly saves the life.**
+   - Recall read at any think from 2,709,243 to ~2,709,486 fires before
+     2,709,830. At that point the original Borg was alive at 59–71 HP with
+     several Phase Doors left.
+   - Alternatively, drinking CCW during the pending Recall: Recall needed
+     7–23 more actions after the death turn, and the Borg held 19 cures
+     against an observed 8–19 damage per action.
+
+   Neither path is measured. A counterfactual needs the original state at
+   2,710,045, which no retained save holds.
+
+## The fight, from the recording
+
+The Mage reached this DL12 level by fleeing down a staircase from DL11
+(Brodda, "Scary guy on level"). The living save at 2,706,814 was written at
+arrival: its stored message history ends "You enter a maze of down
+staircases." (recorded, read from the save by loading it; see
+[Reproduction](#reproduction)). The level holds an orc horde: about
+30 snagas, more than 10 cave orcs, orc trackers and orc shamans (final
+frame, diagnostic state). From 2,709,229 the goals are `leaving` and
+`fleeing` throughout. `fleeing_to_town` is never set.
+
+| Turn | HP | Danger | Think | What happened (recorded) |
+|---|---|---|---|---|
+| 2,709,229 | 67 | 51 | caution | Staff of Teleportation, **last charge**: "You have 0 charges remaining." |
+| 2,709,243 | 67 | 247 | caution | From here on, every think reports `teleports: 0 < 1`. Three Wand of Hold Monster shots at an orc shaman. |
+| 2,709,286 | 68 | 247 | caution | **Casting Teleport Self** with SP 6/33, the spell's full cost (class.txt: 6 SP). SP then stays at 0–1 to the end. |
+| 2,709,300–343 | 69–70 | 1,282–1,738 | caution | Staff of Slow Monsters three times (17–18 snagas slowed), first Phase Door at 2,709,314 (14 left). |
+| 2,709,357 | 70 | 2,000 | caution | Phase Door (13 left). |
+| 2,709,372 | 71 | 110 | caution | Magic Missile at an orc shaman. |
+| **2,709,386–486** | **62–71** | **130–270** | **attack** | **borg_caution declines and the think reaches the return check (line 1104), which does not act.** It uses the last 3 Slow Monsters charges, the last Hold Monster charge and Magic Missile wand shots. No Recall. |
+| 2,709,500–907 | 42–71 | 264–1,966 | caution | Five Cure Light Wounds by the #1194 policy (modelled replies 48–68, each covered by +20). Phase Doors continue. |
+| 2,709,932–2,709,995 | 62–71 | 132–2,000 | caution | "Phase rule: attacked instead of a Phase Door"; Magic Missile fails ("You failed to concentrate hard enough!"); sling, wand. |
+| 2,710,007–2,710,032 | 55–62 | 355–2,000 | caution | Last three Phase Doors. "You have no more Scrolls of Phase Door." |
+| **2,710,045** | **47** | **2,000** | **leave_level** | "Possibility of being surrounded (8/2)". "heading up, not prep for current level: teleports: 0 < 1". "Trip: return via recall (plan 9): restock". **Reads Word of Recall.** |
+| 2,710,057 | 48 | 2,000 | attack | Magic Missile (spell) at a snaga (35 HP), surrounded 11/2. |
+| 2,710,070 | 40 | 2,000 | attack | Wand of Magic Missile, surrounded 13/1. |
+| 2,710,082 | 21 | 2,000 | attack | Throws a Flask of oil and kills a snaga, surrounded 14/0. |
+| 2,710,095 | 8 | 2,000 | attack | Wand of Magic Missile at a snaga with 43 HP, surrounded 12/0. |
+| 2,710,105 | — | — | — | "The snaga hits you. You die." |
+
+Correction to the issue text: the Borg drank **five** Cure Light Wounds on
+this trip's last fight (2,709,500, 529, 586, 695 and 907), not one. The pack's
+`healing_potions` went 24 → 19. It died with 11 CCW, 5 CSW and 3 CLW
+(final frame).
+
+Damage taken per action during the Recall wait: 0, 8, 19, 13, then at least
+8 (lethal). The mean is about 12. The danger estimate stayed at 2,000 on
+every think of the wait.
+
+## 1. When the last reliable escape was spent and when the Borg could have left
+
+**Last reliable escape.** The Staff of Teleportation's last charge went at
+2,709,229 (recorded). Teleport Self was cast once at 2,709,286, at exactly its
+6 SP cost. After that, Magic Missile ('maa', 1 SP) was cast whenever SP
+reached 1 (2,709,372, 2,709,472, 2,709,670, 2,709,757, 2,709,845,
+2,709,932 and 2,710,057). SP therefore never rose back to 6, and the spell stayed
+uncastable for the rest of the fight (recorded). The spell is also not
+counted as a teleport. `borg_trait.rs:2517` counts Teleport Self only when
+its failure is at most 1%, and the trace's `teleports` is 0 from 2,709,243
+(source + recorded). From 2,709,229 on, the Borg's only escapes were Phase
+Door scrolls and Recall.
+
+**First safe opportunity to restock.** At 2,709,243 the depth check already
+failed on teleports, and there was no enemy adjacent (HP 67, danger 247).
+The clearest window is 2,709,386–2,709,486: eight consecutive thinks in
+which borg_caution returned false and the think fell through to
+`borg_attack` (borg_think_dungeon.rs:1140). In that window the Borg was at
+62–71 HP, with danger 130–270 and 13 Phase Doors. Every one of those thinks
+passed `if borg_must_return_to_town(st).is_some() && borg_leave_level(st, false)`
+(line 1104) without acting. Had `borg_leave_level` run, it would have
+written the "heading up, not prep for current level" note it writes at
+2,710,045. No such note appears in the window. So `borg_must_return_to_town`
+returned `None` (inferred).
+
+**Why `None`.** `borg_must_return_to_town` (borg_prepared.rs:1315) has
+three exits before the restock rule:
+- a healing-restock requirement (it returns `Some`);
+- `borg_timer(time.level) < 100` returns `None` ("Always spend time on a
+  level unless 100");
+- a worn mild curse (`Some`).
+
+The restock rule (`restock_static`, borg_prepared.rs:1127) checks, in order:
+light, fuel, food, Phase Door (minimum 0), cures, light radius 2, cures,
+then `restock_dl10_min_teleports` (borg_prepared.rs:1216). The Borg had a
+lantern, 18 Remove Hunger and 24 cures. So the first failing check was the
+teleport minimum: 0 < 1, the exact reason printed at 2,710,045. Nothing that
+check reads changed between 2,709,486 and 2,710,045, apart from the Phase
+Door count, which the minimum of 0 ignores. So the restock rule was failing
+in the window too, and the 100-turn level timer is the only exit that
+returns `None` there (inferred).
+
+`time.level` is set only on a new level (borg_update.rs:1477, 2224). The
+timer counts Borg turns (thinks), not game turns. A rest such as `R&` is one
+think for hundreds of game turns. The fresh-Borg reload of the arrival save
+shows this. It made 26 thinks between 2,706,814 and 2,709,829, three of them
+rests worth 800, 571 and 1,314 game turns (recorded, [Reproduction](#reproduction)).
+For the timer to be under 100 at think 131,808 (2,709,486) and at least 100 at
+think 131,851 (2,710,045), the original arrival must fall between Borg turns
+131,709 and 131,751. That is 39–81 thinks before 2,709,229, over the 2,415
+game turns since the save, which is consistent with a few rests (inferred).
+The original's thinks before 2,709,229 are not in the excerpt, so this
+remains the best explanation, not an observation. The full original trace,
+if it was kept outside Git, settles it: find the `borg_turn` of the first
+DL12 think after 2,706,814.
+
+The coincidence that both triggers fell together at 2,710,045 has a reason.
+The Phase Door stack ran out on the previous think. With no scroll left,
+borg_caution had nothing to take the turn (no escape, no cure that covered
+the reply), so the think reached line 1104 again, now with the timer past
+100 (inferred).
+
+**The flight Recall.** borg_caution also has its own Recall for a fleeing
+Borg (borg_caution.rs:4860). It is gated by `stairs_before_recall` (#539: a
+reachable free staircase comes first), by `ranged_before_recall`, by
+breeders, and by the #758 survivability forecast. The excerpt notes no
+reason, so which gate held in the 2,709,386–486 window is not recorded. On
+every other think of the fight, an earlier branch of borg_caution took the
+turn first (recorded checks).
+
+## 2. Why the pending-Recall turns took the attack path
+
+After the Recall read, the four thinks at 2,710,057, 070, 082 and 095 are
+`borg_attack`. borg_caution returned false each time (recorded). The source
+gives the reasons:
+
+1. **Escapes.** No Phase Door, no teleport, 0–1 SP, so no Phase Door or
+   Teleport Self spell. Only cures could take the turn.
+2. **`borg_heal`** (borg_caution.rs:315; called while fleeing at line 4360).
+   With `caution_combat_heal = 1`, `borg_combat_heal::quaff_in_combat`
+   (borg_combat_heal.rs:97) owns the choice whenever the modelled reply is
+   above 0. It drinks only a potion for which
+   `min(hp + restored, max_hp) > reply` (`covers_reply`, line 87). CLW/CSW/CCW
+   restore 20/40/60 (object.txt: CCW `HEAL_HP` dice 60). If no potion covers
+   the reply, it returns `Some(false)`. That sets `legacy_wound_potions =
+   false` (borg_caution.rs:561), which also disables the legacy wound
+   bands, "Healing Level 5" and "5B".
+3. **`buy_time_for_recall`** (borg_caution.rs:7372) is the block meant for
+   this situation. Its rule (3) drinks CCW, then CSW, then CLW once 30% of max
+   HP is lost (`caution_recall_cure_min_loss_percent = 30`). Its caller is
+   gated by `recall_restricts` (line 4886), which is `recalling && (!as_usual
+   || depth <= 1)` (line 5397). With `caution_recall_wait_as_usual = 1`
+   (#603: "the ordinary escape and attack decisions apply instead"), the
+   block is off at DL12.
+4. **`borg_heal_outmatched`** (#457, line 248; called at line 4900) is "the
+   last stop before borg_attack": a hurt Borg whose danger reaches its HP
+   drinks a cure "even if the potion cannot cover the danger". With combat
+   heal on, it delegates to `borg_combat_heal::quaff` (line 249), the same
+   covering test as step 2. The #457 intent is therefore unreachable while
+   #1194 is on.
+
+**The modelled reply.** At every one of the four thinks, `heal_due` held:
+the reply was above 0, and either HP was below the reply or at least 30% of
+max HP was lost (48/71 is 32% down). `heal_banned` (#842, fast-fragile
+monsters) applies to no monster present: snagas, cave orcs and orc trackers
+are speed +0, and the final frame shows speeds 109–111. Yet no potion was
+drunk. So the CCW cover test failed: `min(hp + 60, 71) <= reply`. At 48, 40
+and 21 HP, `hp + 60` exceeds 71, so the modelled reply was at least 71 at
+each of those thinks, and at least 68 at 8 HP (inferred). If instead the
+reply had been modelled as 0, the legacy path would run, and it fails too:
+every level demands `danger < hp + heal`, or `danger < max_hp` at Level 5,
+and danger was 2,000 (source). Either way, no rule drinks.
+
+The model's view: before the horde closed in, the same policy priced the
+reply at 48–68 with 5–7 monsters near (recorded "modelled reply" notes), and
+drank five CLW. With 11–14 monsters, it exceeds any cure. The engine dealt
+8–19 per action. **The policy is sound when a cure can outpace the reply. It
+has no answer when nothing can, and then it suppresses the older rules
+whose job is exactly that case.**
+
+## 3. Could healing or an escape still have changed the outcome?
+
+**Recall arithmetic** (source: effect-handler-general.c:1145 and
+game-world.c:709–714 at 574b618c). Reading sets `word_recall = 15 +
+randint0(20)`, and the counter drops once per 10 game turns. Read at
+2,710,045, Recall fires between about 2,710,195 and 2,710,385. At death
+(2,710,105), 9–28 decrements remained. At this Mage's pace of about 12.5
+game turns per action, that is 7–23 more actions.
+
+**Earlier Recall (hypothesis).** A Recall read at 2,709,243 fires by about
+2,709,583. Read at 2,709,486, it fires by about 2,709,826. The original
+Borg was alive throughout both windows (HP 42–71, with Phase Doors and five
+CLW drinks to spare). That is strong but indirect evidence that an earlier
+Recall survives. The read costs one action, and later rolls would differ.
+
+**Healing during the wait (hypothesis).** With 11 CCW (+60), 5 CSW (+40) and
+3 CLW (+20), and an observed 8–19 damage per action (12 on average), drinking
+CCW below about 45 HP keeps HP above 40 for more than the 7–23 actions needed.
+The risk is a single round above 71. With 8 adjacent snagas (1d8 each) plus
+arrows, that round is possible (maximum 64 from melee alone) but far from
+typical.
+
+**Phase Door reserve (hypothesis).** The trip's stack was 15, which is
+`town_phase_max = 15` (pborg.yaml), the cap. A larger reserve would not
+have started the return, because the trigger ignores Phase Door. But it
+would have left scrolls in hand at 2,710,045, and the ordinary escape path
+(`caution_recall_wait_as_usual`) reads Phase Door during the wait. The two
+surplus drops the issue cites happened on earlier trips: 27 at turn
+1,725,961 (8 kept) and 18 at 2,201,809 (17 kept). On this trip's last town
+visit, the cap already bounded the stack.
+
+## 4. Supply history and the other inventory observations
+
+- **Staff of Teleportation**: bought at 2,618,069 (8 charges, 2,800 gold).
+  The planner noted it was buying "16 charges". Recorded empty at 2,709,229.
+  It was still in the pack at death (`Teleportation`, 0 charges).
+  The README says it was recharged on the trip. The excerpt does not
+  cover those reads.
+- **Escape devices exhausted in the fight**: Staff of Slow Monsters (6 → 0),
+  Wand of Hold Monster (4 → 0) and Wand of Magic Missile (11 → 3) (recorded).
+- **Not used, and none would have escaped**: Scroll of Deep Descent (none
+  carried); 6 Word of Recall (one read); 4 Door Destruction; 3 Remove
+  Curse; 21 Identify Rune; 2 Clear Mind; 6 Neutralize Poison.
+- **Identify Rune backlog (21), the 12 Detect Evil charges at
+  2,631,139–2,631,563, and the spare-gear disposal** of the Cap of
+  Intelligence and Forasgil at 2,418,870–876: these are recorded in the
+  excerpts, but none bears on the fatal sequence. The Detect Evil uses were
+  on a different level, 78,000 turns earlier. They belong to the inventory
+  review, not to this death.
+
+## Competing explanations, ranked
+
+1. **Return gated by the level timer, then no healing during the wait
+   (preferred).** Recorded checks: the return check in the attack window
+   is silent, and Recall comes at the first think where the timer can have
+   opened. The source shows the only `None` exit. The arrival think is
+   inferred, not observed.
+2. **The return check ran but `borg_leave_level` refused.** This is
+   rejected: `leave_level_choice` writes its "heading up" note before any
+   refusal. That note appears at 2,710,045 but nowhere in 2,709,386–486.
+3. **A cure was drunk but missed.** Rejected: there is no `q` key in the
+   last four thinks (recorded keys `*p65maa5`, `*p65as5`, `*p65ve5`, `*p35as5`).
+4. **Fast-fragile cure ban (#842).** Rejected: no monster present is faster
+   than +1 (final frame).
+
+## What this suggests (hypotheses for Track P; nothing measured)
+
+- **H1, return on a spent teleport.** When the teleport restock minimum
+  fails in a fight the Borg is fleeing, let the return bypass the 100-turn
+  level timer. The timer exists to stop a Borg leaving a level it just
+  entered. Here it held a Borg on a level it had been fleeing since arrival.
+  A narrow version: the timer does not apply when `goal.fleeing` is set and
+  the restock reason is a teleport or escape minimum.
+- **H2, a floor for the covering test.** When no cure covers the modelled
+  reply, `quaff_for_reply` declines. It could instead hand the choice back
+  to the outmatched rule (#457), which drinks the strongest wound cure
+  rather than the weakest, while Recall is pending or HP is under a
+  fraction of max. Alternatively, let `buy_time_for_recall`'s cure rule (3)
+  run under `caution_recall_wait_as_usual` when no escape remains.
+- **H3, mana reserve for Teleport Self.** A Mage with no other teleport
+  could keep 6 SP for Teleport Self rather than spending each point on
+  Magic Missile. The setting `attack_reserve_spell_overexert = 0` and
+  related rules are where to look.
+- **H4, the Phase Door minimum.** `restock_dl6_min_phase_door = 0` means
+  Phase Door never starts a return. Whether 0 is right for a caster whose
+  Phase spell is not counted needs the zoo, not this one case.
+
+Each needs a borg-zoo measurement before it becomes a rule (RULES 14, 20).
+A constructed scenario is the cheaper first check: a Mage at 48/71 HP,
+Recall pending, 12 snagas, 11 CCW, no Phase Door. It is fast to build with
+`-start-depth 12 -start-monsters snaga:12:1`. Such a scenario is
+constructed, not this life, and is labelled so.
+
+## Reproduction
+
+The bounded reload from the case README, rebuilt at the recorded commit
+(`harness/build.sh`, clean tree, `BUILD_ID` source `28fcbaea…`):
+
+```bash
+BORG_SCARY_LIST=incidents/2026-12-01-watch-gnome-mage-snaga-2710105/settings/scary_monsters.txt \
+  harness/run.sh <out> 1 4 1 2710106 exact,keep-load-rng -- -load <private copy of Borg261201093957-predeath.save>
+```
+
+It survives to 2,710,106 at 71/71 HP, as the README records. Its
+`messages.log` begins with the save's stored message history (Brodda on DL11,
+fleeing down the stairs, "You enter a maze of down staircases."). Its
+`trace-core.jsonl` has 26 thinks between 2,706,814 and 2,709,829, three of them
+rests of 800, 571 and 1,314 game turns. That is the evidence for the think rate
+used in §1. The fresh Borg does not meet the horde the way the original did,
+so it gives no counterfactual for the death.
