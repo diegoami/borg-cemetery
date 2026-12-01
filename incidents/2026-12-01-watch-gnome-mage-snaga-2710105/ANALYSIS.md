@@ -619,6 +619,14 @@ The owner asked how drinking could ever make the horde winnable: a turn spent dr
 
 This replaces §10's proposal. **The horde trigger is the capped, net-of-incoming budget with pooled attack kinds.** The supply-aware reading is withdrawn.
 
+## 12. The implementation (borg-reborn-rs#1679)
+
+The final spec is implemented as `borg-core/src/borg_hopeless.rs`, with 15 `hopeless_*` parameters, off by default, in [borg-reborn-rs#1679](https://github.com/diegoami/borg-reborn-rs/pull/1679) on `track-p`.
+- **With the branch off,** the smoke suite is identical to `smoke-borg-rs` (4 of 4 runs).
+- **With it on** (`PBORG_SET=borg_param_hopeless_fight=1`), the same scenarios as §10–§11 ran on the implementation's own build plus this case's scenario frontend hook ([scenario-1677-frontend.patch](counterfactual/scenario-1677-frontend.patch)), 50 seeds each. Results: [results-hopeless-1678-impl.jsonl](counterfactual/results-hopeless-1678-impl.jsonl).
+  - **Horde (early):** 2 deaths, 48 reached town. Shipped: 12 deaths; the prototype: 1.
+  - **Small group:** 0 deaths, 50 reached town. The first verdict was won in 23 runs and lost in 27, once the level's horde had joined.
+
 ## Competing explanations, ranked
 
 1. **Return gated by the level timer, then no healing during the wait

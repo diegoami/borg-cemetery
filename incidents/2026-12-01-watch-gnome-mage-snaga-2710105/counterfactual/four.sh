@@ -18,6 +18,7 @@ esac
 [ "$arm" = V3b ] && envs+=(ARM_HOPELESS=1 ARM_MANA=1 HOPELESS_RECALL_FIRST=1)
 [ "$arm" = P ] && envs+=(PHASE_SURROUNDED=1)
 [ "$arm" = Lit ] && envs+=(ARM_HOPELESS=1 ARM_MANA=1 HOPELESS_RECALL_FIRST=1 PHASE_SURROUNDED=1 HORDE_RULE=literal)
+[ "$arm" = H ] && envs+=(PBORG_SET=borg_param_hopeless_fight=1)
 [ "$arm" = AL ] && envs+=(SCEN_LIGHTEN=1)
 [ "$arm" = NetL ] && envs+=(SCEN_LIGHTEN=1 ARM_HOPELESS=1 ARM_MANA=1 HOPELESS_RECALL_FIRST=1 PHASE_SURROUNDED=1 HORDE_POOL=1)
 [ "$arm" = Net ] && envs+=(ARM_HOPELESS=1 ARM_MANA=1 HOPELESS_RECALL_FIRST=1 PHASE_SURROUNDED=1 HORDE_POOL=1)
@@ -41,7 +42,7 @@ v=[m for m in live if '# Horde verdict' in m]
 print(json.dumps({"arm":arm,"scen":scen,"seed":int(seed),"dead":bool(d['dead']),"cause":d.get('death_cause',''),"end_depth":d['depth'],
  "recall_read":rec[0] if rec else None,"recalled":up[0] if up else None,
  "left_by_stairs":(lvl[0] if lvl and (not up or lvl[0]<up[0]) else None),
- "first_verdict":(('LOST' if 'LOST' in v[0] else 'won') if v else None),"verdicts_lost":sum('LOST' in m for m in v),"verdicts_won":sum(': won' in m for m in v),
+ "first_verdict":(('LOST' if ('LOST' in v[0] or ': lost' in v[0]) else 'won') if v else None),"verdicts_lost":sum(('LOST' in m or ': lost' in m) for m in v),"verdicts_won":sum(': won' in m for m in v),
  "verdict_text":(v[0].split('# ',1)[1] if v else None),
  "channel_moves":sum('channel at' in m for m in live),"hopeless":sum('# Hopeless fight (' in m for m in live),
  "teleports":sum(('# Using Staff of Teleportation' in m or '# Casting Teleport Self' in m) and t(m)<lim for m in live),
