@@ -1,0 +1,5 @@
+# Blackguard retains short-fuel spares after a brighter torch upgrade
+
+In the watched Track P run `Borg261129211603` at revision `5269df446c0643206d57a7032a24359b0699efdd`, PBorg equipped a Wooden Torch of Brightness with 5,000 turns of fuel and put away a plain Wooden Torch with 4,028 turns. It happened on game turn 1,202,534 at DL2. The equivalent pack snapshot at the later pause on turn 1,210,765 shows that plain torch still at 4,028, two other partly used torches, four full torches, and a torch at 4,177. The recording shows the equipped Torch of Brightness burning down. [Source issue #1546](https://github.com/diegoami/borg-reborn-rs/issues/1546)
+
+The [game messages](torch-messages.jsonl), [wear decision](torch-wear-decision.jsonl), and [gear snapshot](torch-gear-observation.json) document the observed sequence. The snapshot identifies base kind and fuel; the wield message identifies the ego and the displaced torch. The [character-slot save](character-slot.save.gz) was copied after the pause. Its internal turn and behavior on reload were not tested. The full recorder files remain on the originating machine.

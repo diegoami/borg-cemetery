@@ -8,6 +8,7 @@
 
 | Character | Race and class | Depth | State | Save | Evidence |
 | --- | --- | ---: | --- | --- | --- |
+| Borg261129211603 | Dwarf Blackguard | 5 | alive | [character-slot.save.gz](../incidents/2026-11-29-watch-torch-brightness-spares-1210765/character-slot.save.gz?raw=true) | [incidents/2026-11-29-watch-torch-brightness-spares-1210765](../incidents/2026-11-29-watch-torch-brightness-spares-1210765/README.md) |
 | Borg | Human Blackguard | 4 | alive | [dfa890135c4aafc880d0434f4e257f60e7bcf4ee571b0b559e543843ac59f769.save.gz](../characters/saves/dfa890135c4aafc880d0434f4e257f60e7bcf4ee571b0b559e543843ac59f769.save.gz?raw=true) | [characters](../characters/README.md) |
 | Borg | Human Mage | 5 | alive | [797257069f98a55688cdb97cd7b72fa9a0b9df00d16b478c1e25f98405feb2de.save.gz](../characters/saves/797257069f98a55688cdb97cd7b72fa9a0b9df00d16b478c1e25f98405feb2de.save.gz?raw=true) | [characters](../characters/README.md) |
 | Borg | Human Paladin | 13 | alive | [6b24fe483acdae12893cb68a9a6678c0e5dcfa99b245bd552938e846e8297fbe.save.gz](../characters/saves/6b24fe483acdae12893cb68a9a6678c0e5dcfa99b245bd552938e846e8297fbe.save.gz?raw=true) | [characters](../characters/README.md) |
