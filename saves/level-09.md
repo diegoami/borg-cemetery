@@ -9,6 +9,7 @@
 | Character | Race and class | Depth | State | Save | Evidence |
 | --- | --- | ---: | --- | --- | --- |
 | RustBorg | Gnome Mage | 13 | alive | [RustBorg.save](../incidents/2026-11-16-watch-gnome-mage-lemure/RustBorg.save?raw=true) | [incidents/2026-11-16-watch-gnome-mage-lemure](../incidents/2026-11-16-watch-gnome-mage-lemure/README.md) |
+| Borg261201003013 | Half-Elf Priest | 1 | alive | [Borg261201003013.save](../incidents/2026-12-01-watch-half-elf-priest-weight-cleanup-532580/Borg261201003013.save?raw=true) | [incidents/2026-12-01-watch-half-elf-priest-weight-cleanup-532580](../incidents/2026-12-01-watch-half-elf-priest-weight-cleanup-532580/README.md) |
 
 ## Archived saves
 
