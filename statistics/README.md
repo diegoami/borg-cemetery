@@ -6,7 +6,7 @@ Death-archive statistics, separated by registry and exact retained build. These 
 
 | Registry | Dossiers | Known start families | Missing family | Retained attempts | Explicit repeats | Build groups |
 | --- | --- | --- | --- | --- | --- | --- |
-| [cemetery](sources/cemetery.md) | 350 | 347 | 0 | 366 | 12 | 45 |
+| [cemetery](sources/cemetery.md) | 351 | 348 | 0 | 367 | 12 | 46 |
 | [reborn-historical](sources/reborn-historical.md) | 2378 | 2375 | 0 | 2378 | 0 | 114 |
 
 Shared declared/qualified family keys across registry pairs: **1**. Registry totals are not pooled into an independent-birth count. Different family keys do not prove unrelated births.
@@ -29,9 +29,9 @@ A dossier is one retained case. Start families group declared/qualified starting
 
 | Metric | Known records | Minimum | Median | Mean | Maximum |
 | --- | --- | --- | --- | --- | --- |
-| turn | 350 | 160 | 13863 | 43079.22 | 1094860 |
-| depth | 320 | 0 | 1 | 1.37 | 18 |
-| level | 320 | 1 | 2 | 2.98 | 17 |
+| turn | 351 | 160 | 13879 | 48444.28 | 1926215 |
+| depth | 321 | 0 | 1 | 1.43 | 20 |
+| level | 321 | 1 | 2 | 3.05 | 25 |
 
 ### reborn-historical
 
@@ -99,6 +99,7 @@ A build group uses project, commit, source-input hash, executable hash, implemen
 | [borg-reborn-rs · c7ea18dff9f1 · 56f2830db3f69485](builds/borg-reborn-rs-c7ea18dff9f1-56f2830db3f69485/README.md) | rust | no | 1 | 1 | 174601 | 2 |
 | [borg-reborn-rs · cfd011a6b2ff · 2b9ae8beec943964](builds/borg-reborn-rs-cfd011a6b2ff-2b9ae8beec943964/README.md) | rust | no | 1 | 1 | 11412 | 1 |
 | [borg-reborn-rs · d8b55d647ec9 · ea2900d6330878e8](builds/borg-reborn-rs-d8b55d647ec9-ea2900d6330878e8/README.md) | rust | no | 1 | 1 | 77923 | 1 |
+| [borg-reborn-rs · e1ce74903424 · f4a2a2cb2adfd2a5](builds/borg-reborn-rs-e1ce74903424-f4a2a2cb2adfd2a5/README.md) | rust | no | 1 | 1 | 1.92622e+06 | 20 |
 | [borg-reborn-rs · e9a6a521f3ac · 4cc9e5cf7c6e07ad](builds/borg-reborn-rs-e9a6a521f3ac-4cc9e5cf7c6e07ad/README.md) | rust | no | 1 | 1 | 3640 | 1 |
 | [borg-rs · 9881301ceaad · 1948f6a957e27770](builds/borg-rs-9881301ceaad-1948f6a957e27770/README.md) | rust | no | 1 | 1 | 36289 | 1 |
 | [borg-rs · aa4ad6cfeea2 · 24bf8fb260989224](builds/borg-rs-aa4ad6cfeea2-24bf8fb260989224/README.md) | rust | no | 1 | 1 | 22841 | 1 |
