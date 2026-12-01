@@ -25,3 +25,16 @@
 | Borg | Half-Troll Warrior | 3 | alive | `synthetic/balanced-999-incidents/generated/cases/c0-r7-s1000096-i000/start.save.gz` |
 
 </details>
+
+### 2026-11-29-watch-high-elf-paladin-weapon-swap-1390272 / narthanc-war-hammer-evidence-213ba7a8.tar.gz
+
+[Download archive](../incidents/2026-11-29-watch-high-elf-paladin-weapon-swap-1390272/narthanc-war-hammer-evidence-213ba7a8.tar.gz?raw=true) · [incidents/2026-11-29-watch-high-elf-paladin-weapon-swap-1390272](../incidents/2026-11-29-watch-high-elf-paladin-weapon-swap-1390272/README.md)
+
+<details>
+<summary>Show 1 archive members</summary>
+
+| Character | Race and class | Depth | State | Archive member |
+| --- | --- | ---: | --- | --- |
+| Borg261129160817 | High-Elf Paladin | 1 | alive | `./checkpoint.save` |
+
+</details>
