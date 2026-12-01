@@ -1,0 +1,27 @@
+<div class="two">
+<section>
+  <h2>What happened</h2>
+  <ul class="find">
+    <li>The Staff of Teleportation used its <b>last charge at 2,709,229</b>. From the next decision on, the Borg reported <code>teleports: 0 &lt; 1</code>. It read Recall only at 2,710,045, 61 decisions later.</li>
+    <li>In between, it read <b>all 15 Phase Door scrolls</b>, each time onto a landing it rated scary, and drank 5 Cure Light Wounds. At 62–71 HP, the "must return to town" check ran eight times and returned nothing. Most likely cause: the rule that keeps the Borg on a level for 100 of its own decisions after arrival.</li>
+    <li>While waiting for Recall, it attacked four times: <b>48 → 40 → 21 → 8 HP</b>, then dead. The combat-healing rule (#1194) only drinks a potion if the healed HP would beat the damage it predicts. Surrounded, it predicted more than the Mage's 71 max HP, so no potion qualified. That rule also turns off the older healing rules, and the heal-while-waiting-for-Recall rule is off below DL1.</li>
+  </ul>
+  <p class="note">Full analysis with source references: <a href="https://github.com/diegoami/borg-cemetery/blob/claude/gallant-darwin-0y5cjy/incidents/2026-12-01-watch-gnome-mage-snaga-2710105/ANALYSIS.md">ANALYSIS.md</a>.</p>
+</section>
+<section>
+  <h2>Would drinking have saved it?</h2>
+  <p class="note" style="margin-top:4px">A constructed scenario rebuilt the death situation from the living save at 2,706,814 on the same build: 47/71 HP, Recall pending, no Phase Door or teleport, about 11–15 orcs around the recorded death grid. Each version ran 100 times (2 crowd sizes × 50 seeds), each with a new Borg that has no memory of the game.</p>
+  <div class="tbl arms"><table>
+    <thead><tr><th>Version</th><th>Reached town</th><th></th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>A · shipped Borg</td><td class="big">0/100</td><td class="barcell"><div class="bars"><i class="now" style="width:0.5%"></i></div></td></tr>
+      <tr><td>B · drinks the strongest cure when no potion would outheal the predicted damage</td><td class="big">76/100</td><td class="barcell"><div class="bars"><i class="now" style="width:76%"></i></div></td></tr>
+      <tr><td>C · <code>caution_recall_wait_as_usual=0</code> (drinks once 30% of HP is lost)</td><td class="big">94/100</td><td class="barcell"><div class="bars"><i class="now" style="width:94%"></i></div></td></tr>
+    </tbody></table></div>
+  <ul class="find">
+    <li>A died the way the recording did. It reported "surrounded (15/0)" and danger 2000, attacked, never drank, and was dead within 2–7 actions.</li>
+    <li>In this situation the Borg predicted 180–248 damage for the next round, against 71 max HP.</li>
+    <li>B died only after drinking its 19th and last potion. C holds potions back until HP falls and runs out less often.</li>
+  </ul>
+</section>
+</div>
