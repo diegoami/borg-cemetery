@@ -41,3 +41,16 @@
 | Borg261128174030 | Hobbit Druid | 7 | alive | `./Borg261128174030-3511372.save` |
 
 </details>
+
+### 2026-11-28-watch-kobold-necromancer-dl10-readiness / borg-necromancer-dl10-readiness.tar.gz
+
+[Download archive](../incidents/2026-11-28-watch-kobold-necromancer-dl10-readiness/borg-necromancer-dl10-readiness.tar.gz?raw=true) · [incidents/2026-11-28-watch-kobold-necromancer-dl10-readiness](../incidents/2026-11-28-watch-kobold-necromancer-dl10-readiness/README.md)
+
+<details>
+<summary>Show 1 archive members</summary>
+
+| Character | Race and class | Depth | State | Archive member |
+| --- | --- | ---: | --- | --- |
+| Borg261128204027 | Kobold Necromancer | 4 | alive | `./Borg261128204027.save` |
+
+</details>
