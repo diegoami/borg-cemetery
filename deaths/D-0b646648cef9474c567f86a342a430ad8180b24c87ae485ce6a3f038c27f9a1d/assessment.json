@@ -1,8 +1,36 @@
 {
-  "classification": "unassessed",
-  "confidence": "none",
-  "cause_category": null,
-  "findings": [],
+  "classification": "out-of-depth homunculus paralysis after repeated teleport-to; owner-assessed bad luck; no Borg defect established",
+  "confidence": "native zoo keys/messages/state logs read; mechanism source-checked; no counterfactual run",
+  "cause_category": "paralysis then monster melee",
+  "findings": [
+    {
+      "status": "observed",
+      "summary": "DL5 arrival at 424530 read 'This seems a quiet, peaceful place.' A homunculus (depth 15) was on the level with a tengu (depth 10, speed +20, BLINK|TELE_TO) and lemures (depth 8)."
+    },
+    {
+      "status": "observed",
+      "summary": "Last Borg think 26739 at turn 427121, HP 107/136, 52 healing potions (44 CLW) and 65 Phase Door; it aimed a Wand of Confuse Monster at an unseen tengu. 'Something commands you to return' then moved it three times (427126-427129) next to a homunculus the Borg had never tracked."
+    },
+    {
+      "status": "observed",
+      "summary": "427130 'The homunculus hits you. You are paralysed!'; no 'You can move again' before death at 427206. The final ~50 keys are all space (-more-), with no Borg decisions; HP fell 106 to -1 under tengu, homunculus and lemure blows."
+    },
+    {
+      "status": "verified",
+      "summary": "Engine 574b618c: homunculus blow HIT:PARALYZE 1d2 (lib/gamedata/monster.txt); duration 3+randint1(rlev) (src/mon-blows.c:1023); PARALYZED is NONSTACKING, prevented only by FREE_ACT (lib/gamedata/player_timed.txt). A CL11 Warrior had no Free Action."
+    },
+    {
+      "status": "observed",
+      "summary": "Before paralysis the fight choice (melee, 'fight is not lost', no Phase Door) was reasonable at 100-111 HP; Phase Door would not defeat a speed +20 TELE_TO caster. The two ranged actions at an unseen tengu were weak but did not cause the death."
+    }
+  ],
   "actions": [],
-  "feedback": []
+  "feedback": [
+    {
+      "origin": "owner",
+      "comment": "chat, 2026-12-02",
+      "summary": "\"I do not see mistakes here, A freaky homunculus on lvl 5?\" Owner asked to record it as such.",
+      "status": "recorded; no action"
+    }
+  ]
 }

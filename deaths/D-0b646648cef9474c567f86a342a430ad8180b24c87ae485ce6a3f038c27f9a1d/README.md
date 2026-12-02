@@ -30,6 +30,7 @@ Core decision trace: the last 200 of 26739 thinks in `trace-core-tail.jsonl`, wi
 
 - [Original written report](report.md)
 - [Recording download and replay instructions](REPLAY.md)
+- [Detailed written assessment](overall-assessment.md)
 
 A complete recorder recording is not retained for this case. The replay instructions distinguish a seed rerun from playback of an original recording.
 
