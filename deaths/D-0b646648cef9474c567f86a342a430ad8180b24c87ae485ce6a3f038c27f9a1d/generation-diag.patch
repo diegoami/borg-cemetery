@@ -1,0 +1,88 @@
+--- a/src/mon-make.c
++++ b/src/mon-make.c
+@@ -221,6 +221,8 @@
+  * Note that if no monsters are appropriate, then this function will
+  * fail, and return zero, but this should *almost* never happen.
+  */
++const char *diag_ctx = "-";
++int diag_ood_from = -1, diag_ood_to = -1;
+ struct monster_race *get_mon_num(int generated_level, int current_level)
+ {
+ 	int i, p;
+@@ -237,9 +239,12 @@
+ 	date = localtime(&cur_time);
+ 
+ 	/* Occasionally produce a nastier monster in the dungeon */
+-	if (generated_level > 0 && one_in_(z_info->ood_monster_chance))
++	diag_ood_from = generated_level; diag_ood_to = -1;
++	if (generated_level > 0 && one_in_(z_info->ood_monster_chance)) {
+ 		generated_level += MIN(generated_level / 4 + 2,
+ 			z_info->ood_monster_amount);
++		diag_ood_to = generated_level;
++	}
+ 
+ 	total = 0L;
+ 
+@@ -1096,6 +1101,9 @@
+ 
+ 	assert(square_in_bounds(c, grid));
+ 	assert(race && race->name);
++	fprintf(stderr, "DIAGMON turn=%ld depth=%d ctx=%s race=%s rlev=%d at=(%d,%d) last_pick_level=%d ood_to=%d in_dungeon=%d\n",
++		(long)turn, c->depth, diag_ctx, race->name, race->level, grid.x, grid.y,
++		diag_ood_from, diag_ood_to, character_dungeon ? 1 : 0);
+ 
+ 	/* Not where monsters already are */
+ 	if (square_monster(c, grid)) return false;
+@@ -1494,6 +1502,7 @@
+ {
+ 	struct loc grid;
+ 	int	attempts_left = 10000;
++	diag_ctx = character_dungeon ? "spawn-in-play" : "level-gen-random";
+ 
+ 	assert(c);
+ 
+--- a/src/gen-room.c
++++ b/src/gen-room.c
+@@ -29,6 +29,9 @@
+  */
+ 
+ #include "angband.h"
++#include "game-world.h"
++extern const char *diag_ctx;
++static const char *diag_ctx_name(void);
+ #include "cave.h"
+ #include "datafile.h"
+ #include "game-event.h"
+@@ -2696,6 +2699,7 @@
+ 	/* Decide on the pit type */
+ 	set_pit_type(c->depth, 2);
+ 	event_signal_string(EVENT_GEN_ROOM_CHOOSE_SUBTYPE, dun->pit_type->name);
++	fprintf(stderr, "DIAGPIT turn=%ld depth=%d room=%s pit_type=%s\n", (long)turn, c->depth, diag_ctx_name(), dun->pit_type->name);
+ 
+ 	/* Chance of objects on the floor */
+ 	alloc_obj = dun->pit_type->obj_rarity;
+@@ -2822,6 +2826,7 @@
+ 	/* Decide on the pit type */
+ 	set_pit_type(c->depth, 1);
+ 	event_signal_string(EVENT_GEN_ROOM_CHOOSE_SUBTYPE, dun->pit_type->name);
++	fprintf(stderr, "DIAGPIT turn=%ld depth=%d room=%s pit_type=%s\n", (long)turn, c->depth, diag_ctx_name(), dun->pit_type->name);
+ 
+ 	/* Chance of objects on the floor */
+ 	alloc_obj = dun->pit_type->obj_rarity;
+@@ -3629,6 +3634,8 @@
+  * Note that we restrict the number of pits/nests to reduce
+  * the chance of overflowing the monster list during level creation.
+  */
++extern const char *diag_ctx;
++static const char *diag_ctx_name(void) { return diag_ctx; }
+ bool room_build(struct chunk *c, int by0, int bx0, struct room_profile profile,
+ 	bool finds_own_space)
+ {
+@@ -3641,6 +3648,7 @@
+ 	struct loc centre;
+ 
+ 	event_signal_string(EVENT_GEN_ROOM_START, profile.name);
++	{ extern const char *diag_ctx; diag_ctx = profile.name; }
+ 	/* Enforce the room profile's minimum depth */
+ 	if (c->depth < profile.level) {
+ 		event_signal_flag(EVENT_GEN_ROOM_END, false);

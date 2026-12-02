@@ -1,11 +1,19 @@
 {
-  "classification": "out-of-depth homunculus paralysis after repeated teleport-to; owner-assessed bad luck; no Borg defect established",
-  "confidence": "native zoo keys/messages/state logs read; mechanism source-checked; no counterfactual run",
+  "classification": "monster pit (Minor demons) on DL5 announced by 'Omens of death haunt this place'; borg-core records the danger feeling but never uses it (inherited from the 4.2 C Borg); Borg explored, opened the pit door and was paralysed by a pit homunculus after teleport-to; owner's earlier 'no mistake' verdict rested on a wrong feeling quote, pending owner review",
+  "confidence": "reproduced: diagnostic rerun of 9f319641 (local gcc 13.3) matches the zoo keys/messages/state hashes; generation logged by a stderr-only engine patch (generation-diag.patch) with identical streams",
   "cause_category": "paralysis then monster melee",
   "findings": [
     {
-      "status": "observed",
-      "summary": "DL5 arrival at 424530 read 'This seems a quiet, peaceful place.' A homunculus (depth 15) was on the level with a tengu (depth 10, speed +20, BLINK|TELE_TO) and lemures (depth 8)."
+      "status": "verified",
+      "summary": "Correction: the fatal level was generated at turn 426371 (Borg powerdiving from DL4). Arrival messages: 'You enter a maze of down staircases. Omens of death haunt this place.' (danger feeling index 1, the most dangerous). The 'quiet, peaceful place' quoted earlier was the previous DL5 level (424530)."
+    },
+    {
+      "status": "verified",
+      "summary": "Instrumented rerun (generation-diag-426371.log): the level has one room 'monster pit' with pit type 'Minor demons' (lib/gamedata/pit.txt), filled from get_mon_num(depth+10=15) (src/gen-room.c build_pit): 30 tengu, 20 lemure, 9 homunculus at x 49-57, y 4-6. No other monster on the level is deeper than 8; the depth+10 pit draw, not the 1-in-25 out-of-depth roll, made the homunculi."
+    },
+    {
+      "status": "verified",
+      "summary": "borg-core parses the feeling (borg_messages.rs PREFIX_FEELING_DANGER, borg_update.rs:1841 sets think_dungeon.feeling_danger) but no code reads feeling_danger; the 4.2 C Borg likewise only assigns borg_feeling_danger (borg-update.c:1682). The Borg stayed ~84 player turns, flowed to dark squares, opened a door at 426914 and fought the pit's lemures, then the tengu and homunculi."
     },
     {
       "status": "observed",
@@ -24,13 +32,20 @@
       "summary": "Before paralysis the fight choice (melee, 'fight is not lost', no Phase Door) was reasonable at 100-111 HP; Phase Door would not defeat a speed +20 TELE_TO caster. The two ranged actions at an unseen tengu were weak but did not cause the death."
     }
   ],
-  "actions": [],
+  "actions": [
+    {
+      "key": "use-danger-feeling",
+      "issue": null,
+      "summary": "Proposal: leave (or refuse to explore) a level whose danger feeling is 'Omens of death' or 'murderous' when the character is weak for the depth; measure in the zoo before adopting",
+      "status": "proposed; no issue filed yet, owner to decide"
+    }
+  ],
   "feedback": [
     {
       "origin": "owner",
       "comment": "chat, 2026-12-02",
       "summary": "\"I do not see mistakes here, A freaky homunculus on lvl 5?\" Owner asked to record it as such.",
-      "status": "recorded; no action"
+      "status": "recorded; superseded facts corrected 2026-12-02 after reproduction, owner review pending"
     }
   ]
 }

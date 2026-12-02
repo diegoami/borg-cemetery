@@ -5,14 +5,41 @@ Human Warrior, CL11, DL5 (max 5), seed 212818316, borg-reborn-rs `9f319641` (Tra
 `reborn-trackp-9f319641-save-ship`. Sources: the run's `messages.log`, `keys.log` and `state.log`
 (hashes as in record.json), the core trace and the engine at `574b618c`.
 
-**Verdict: bad luck from an out-of-depth monster. No Borg defect established.** (Owner, chat,
-2026-12-02: "I do not see mistakes here, A freaky homunculus on lvl 5?")
+**Verdict (revised 2026-12-02 after reproduction): the homunculus came from a Minor-demons monster pit,
+and the game announced it on arrival with "Omens of death haunt this place". borg-core records that
+feeling but never uses it, so the Borg explored the level, opened the pit and died.** The owner's first
+verdict, "I do not see mistakes here, A freaky homunculus on lvl 5?" (chat, 2026-12-02), was given on the first version's
+wrong quote of the level feeling; owner review of the revision is pending.
+
+## Reproduction and generation log
+
+A diagnostic rerun of `9f319641` (local gcc 13.3, so a different binary hash) played the same game:
+`keys.log`, `messages.log` and `state.log` hash identically to the zoo's. A stderr-only engine patch
+([generation-diag.patch](generation-diag.patch), no RNG use, streams still identical) logged every room
+and monster the generator placed. The fatal level ([generation-diag-426371.log](generation-diag-426371.log)):
+
+- generated at turn 426371 while the Borg was powerdiving from DL4; arrival messages "You enter a maze
+  of down staircases. Omens of death haunt this place.";
+- one `monster pit`, pit type **Minor demons**, monsters drawn at `depth + 10` = 15
+  (`src/gen-room.c`, `build_pit`): **30 tengu, 20 lemure, 9 homunculus** at x 49-57, y 4-6;
+- every other monster on the level is depth 8 or less (three got the ordinary 1-in-25 out-of-depth
+  roll, to level 8).
+
+The "quiet, peaceful place" quoted in the first version of this assessment belongs to the previous DL5 level (turn 424530).
+
+## The ignored feeling
+
+`borg-core/src/borg_messages.rs` matches the danger feeling and `borg_update.rs:1841` stores it in
+`think_dungeon.feeling_danger`; nothing reads it. The 4.2 C Borg is the same (`borg-update.c:1682` only
+assigns `borg_feeling_danger`). The Borg stayed about 84 player turns, flowed toward dark squares,
+opened a door at 426914 and met the pit's lemures, then the tengu and the homunculi.
 
 ## Timeline
 
 | Game turn | HP | Fact |
 | --- | --- | --- |
-| 424530 | 136 | Arrives on DL5: "This seems a quiet, peaceful place." |
+| 426371 | 136 | Powerdives to DL5: "You enter a maze of down staircases. Omens of death haunt this place." |
+| 426914 | 136 | Opens a door at the Minor-demons pit while flowing to dark squares. |
 | 426924 | 136 | Melee with a lemure (depth 8, group). |
 | 427062-427104 | 100-111 | A tengu (depth 10, speed +20, BLINK, TELE_TO) blinks around it. "Something commands you to return" repeatedly. The Borg meleed ("fight is not lost: no Phase Door"), quaffed one CLW at 90 HP and decided to leave the level. It carried 65 Phase Door, 44 CLW and no Teleport. |
 | 427111, 427121 | 107 | Throws its last Flask of oil, then aims a Wand of Confuse Monster at the unseen tengu (belief 30%). **This is the last Borg decision** (think 26739). |
@@ -35,6 +62,7 @@ frame can show 106 to 74 HP.
 
 ## What could have been different
 
-Nothing the Borg can reasonably be expected to do at CL11. Phase Door does not escape a speed
-+20 teleport-to caster, the level feeling gave no warning, and Free Action is not available to a
-CL11 Warrior. The two ranged actions at an unseen tengu were weak but immaterial. No issue opened.
+Once the tengu were awake, little: Phase Door does not escape a speed +20 teleport-to caster and a CL11
+Warrior has no Free Action. The avoidable step was earlier: taking the up staircase it arrived on (or
+not exploring) after "Omens of death". Proposed, not filed: use the danger feeling to leave such a
+level when weak for the depth, measured in the zoo before adoption.

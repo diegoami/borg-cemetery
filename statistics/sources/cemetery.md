@@ -4,7 +4,7 @@ Curated dossiers retained in this checkout.
 
 Recomputed from `deaths/D*/record.json` and accompanying identity/summary/assessment files in this checkout.
 
-Input inventory SHA-256: `e23fb8266a98bd199b3f4f97d98f558293d2699a4aa62065e2c3b381e210957a`.
+Input inventory SHA-256: `11486590c0b274755b8596e4bc78e4e8eb6250ddacc828aab2d7c5d78b573b24`.
 
 The companion snapshot for an external source retains normalized statistical fields and per-file hashes, not raw logs, saves or executables. Unknown seeds are not replaced by requested seed values.
 
