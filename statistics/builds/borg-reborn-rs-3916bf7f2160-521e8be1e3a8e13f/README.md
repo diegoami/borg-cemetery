@@ -14,7 +14,7 @@ Exact primary-case build identity. Counts are death dossiers, not mortality rate
 
 | Registry | Dossiers | Known start families | Missing family | Embedded attempts (all builds) | Embedded repeats (all builds) |
 | --- | --- | --- | --- | --- | --- |
-| cemetery | 2 | 2 | 0 | 2 | 0 |
+| cemetery | 4 | 4 | 0 | 4 | 0 |
 
 ## Causes by registry
 
@@ -23,13 +23,15 @@ Exact primary-case build identity. Counts are death dossiers, not mortality rate
 | Cause | Dossiers |
 | --- | --- |
 | a brown mold | 1 |
+| a guardian naga | 1 |
 | poison | 1 |
+| a blacklock mage | 1 |
 
 | Metric | Known records | Minimum | Median | Mean | Maximum |
 | --- | --- | --- | --- | --- | --- |
-| turn | 2 | 73912 | 80651 | 80651.00 | 87390 |
-| depth | 2 | 1 | 1 | 1.00 | 1 |
-| level | 2 | 6 | 7.5 | 7.50 | 9 |
+| turn | 4 | 73912 | 1.22065e+06 | 1315590.50 | 2747145 |
+| depth | 4 | 1 | 3.5 | 6.00 | 16 |
+| level | 4 | 6 | 13.5 | 14.50 | 25 |
 
 ## Settings
 
@@ -37,7 +39,7 @@ Builds can run different cores or profiles. The recorded settings below stay sep
 
 ### Settings cemetery 98cc6261449f
 
-cemetery: 2 dossiers.
+cemetery: 4 dossiers.
 
 | Setting / identity | Recorded value |
 | --- | --- |
@@ -55,6 +57,8 @@ cemetery: 2 dossiers.
 | Registry | Case report | Seed | Seed basis | Character | Cause | Turn | Depth | Level | Settings | Start family |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cemetery | [D-2fc301a6c76b2ad79ab2e3ec715325651a2bd0ca0c21bcc86ed34a7375c8410f](../../../deaths/D-2fc301a6c76b2ad79ab2e3ec715325651a2bd0ca0c21bcc86ed34a7375c8410f/README.md) | 1954553879 | recorded input | Gnome Druid | a brown mold | 73912 | 1 | 6 | [settings](#settings-cemetery-98cc6261449f) | start-ae46347061182055ab1cdb3fdb0419737a6af5ba936708d5ae5cc49cada66054 |
+| cemetery | [D-4f47e6c033a96f62bc0a1a40a6ff2ba2fe5952d66c5306ec9391807de3c5557c](../../../deaths/D-4f47e6c033a96f62bc0a1a40a6ff2ba2fe5952d66c5306ec9391807de3c5557c/README.md) | 1935149248 | recorded input | Human Rogue | a guardian naga | 2747145 | 16 | 25 | [settings](#settings-cemetery-98cc6261449f) | start-9fe3d3a8d8f3324cfb65c5e23d4b47c7b1fe38a4e22ac88da6d2e1af28fc4b29 |
 | cemetery | [D-6ff729a84910d788f9a06cf5e5faf15d61a18923f4756b67652cd86bda77a29f](../../../deaths/D-6ff729a84910d788f9a06cf5e5faf15d61a18923f4756b67652cd86bda77a29f/README.md) | 1917135904 | recorded input | Half-Orc Paladin | poison | 87390 | 1 | 9 | [settings](#settings-cemetery-98cc6261449f) | start-a33c6906acd0cd230fbdef2987994753dae4c6f5eaf35eac56269b3fcdaedc04 |
+| cemetery | [D-82bd31f51281f2b099d8fdf828fa88ca8986a390f65a1a2636a2fe1a2e8244c6](../../../deaths/D-82bd31f51281f2b099d8fdf828fa88ca8986a390f65a1a2636a2fe1a2e8244c6/README.md) | 2110310600 | recorded input | Human Necromancer | a blacklock mage | 2353915 | 6 | 18 | [settings](#settings-cemetery-98cc6261449f) | start-3da5cb70f1c45442fc10cad0896ccbe8799162748822d12c0802df9059b043d3 |
 
 [Statistics index](../../README.md)
