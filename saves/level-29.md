@@ -8,4 +8,6 @@
 
 | Character | Race and class | Depth | State | Save | Evidence |
 | --- | --- | ---: | --- | --- | --- |
+| Borg | Human Mage | 0 | alive | [504250e17b48d70283f71b72cf42b658152d615ed9a018137e38ecbfc1a1f1a3.save.gz](../characters/saves/504250e17b48d70283f71b72cf42b658152d615ed9a018137e38ecbfc1a1f1a3.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Ranger | 5 | alive | [aff8b76353d967f5c05ab1b58988122f7daf0ea6bbdad558abdbe51db3cb024b.save.gz](../characters/saves/aff8b76353d967f5c05ab1b58988122f7daf0ea6bbdad558abdbe51db3cb024b.save.gz?raw=true) | [characters](../characters/README.md) |
 | Borg | Human Warrior | 0 | alive | [4b2dc7722e26c54781c2b38a87859870da5946ef3b5649675ca4e629698a1cae.save.gz](../characters/saves/4b2dc7722e26c54781c2b38a87859870da5946ef3b5649675ca4e629698a1cae.save.gz?raw=true) | [characters](../characters/README.md) |
