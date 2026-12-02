@@ -4,14 +4,14 @@ Curated dossiers retained in this checkout.
 
 Recomputed from `deaths/D*/record.json` and accompanying identity/summary/assessment files in this checkout.
 
-Input inventory SHA-256: `60e7352c5afeb9102182aa77fee62fe7cc9352140c57662818254dda236b892a`.
+Input inventory SHA-256: `e9151124f80552ec2b65c84aacc3397bccefa1d549db8ab9bee294ecff572435`.
 
 The companion snapshot for an external source retains normalized statistical fields and per-file hashes, not raw logs, saves or executables. Unknown seeds are not replaced by requested seed values.
 
 | Cause | Dossiers |
 | --- | --- |
 | a crow | 41 |
-| poison | 33 |
+| poison | 34 |
 | a wild cat | 27 |
 | a grey mushroom patch | 25 |
 | a soldier | 25 |
@@ -38,6 +38,7 @@ The companion snapshot for an external source retains normalized statistical fie
 | a wild dog | 3 |
 | a black naga | 3 |
 | a blue yeek | 3 |
+| a brown mold | 2 |
 | Sméagol | 2 |
 | an ironfist priest | 2 |
 | starvation | 2 |
@@ -65,7 +66,6 @@ The companion snapshot for an external source retains normalized statistical fie
 | a griffon | 1 |
 | a blood falcon | 1 |
 | a giant white ant | 1 |
-| a brown mold | 1 |
 | a baby black dragon | 1 |
 | a radiation eye | 1 |
 
@@ -75,9 +75,9 @@ Among retained death dossiers only; no comparison of survival performance is imp
 
 | Metric | Known records | Minimum | Median | Mean | Maximum |
 | --- | --- | --- | --- | --- | --- |
-| turn | 353 | 160 | 14124 | 53196.76 | 1926215 |
-| depth | 323 | 0 | 1 | 1.49 | 20 |
-| level | 323 | 1 | 2 | 3.14 | 25 |
+| turn | 355 | 160 | 14129 | 53351.44 | 1926215 |
+| depth | 325 | 0 | 1 | 1.48 | 20 |
+| level | 325 | 1 | 2 | 3.16 | 25 |
 
 ## Characters
 
@@ -108,6 +108,7 @@ Among retained death dossiers only; no comparison of survival performance is imp
 | Elf Druid | 5 |
 | Kobold Druid | 5 |
 | Half-Elf Blackguard | 5 |
+| Gnome Druid | 5 |
 | Half-Orc Necromancer | 5 |
 | Dunadan Druid | 5 |
 | Half-Elf Druid | 5 |
@@ -118,7 +119,6 @@ Among retained death dossiers only; no comparison of survival performance is imp
 | Elf Warrior | 4 |
 | Half-Elf Necromancer | 4 |
 | Dunadan Priest | 4 |
-| Gnome Druid | 4 |
 | Hobbit Druid | 4 |
 | Elf Mage | 4 |
 | Elf Priest | 3 |
@@ -155,6 +155,7 @@ Among retained death dossiers only; no comparison of survival performance is imp
 | Hobbit Necromancer | 1 |
 | High-Elf Priest | 1 |
 | Kobold Paladin | 1 |
+| Half-Orc Paladin | 1 |
 | Kobold Blackguard | 1 |
 | Half-Orc Warrior | 1 |
 | Gnome Rogue | 1 |
