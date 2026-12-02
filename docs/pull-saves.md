@@ -42,3 +42,9 @@ save. Read the catalog and artifact at the same commit.
 Stage new save files, archives and evidence metadata, then run
 `python3 scripts/save_catalog.py build` from a full checkout and stage the
 changes under `saves/` with the evidence. CI checks the generated catalog.
+
+An evidence branch created before the catalog may have green checks while
+its merge into current `main` introduces a save the catalog has never seen.
+Check the combined tree with `python3 scripts/save_catalog.py build --check`
+before pushing. If it reports a stale catalog, regenerate it from that
+combined tree and include the update with the merge.

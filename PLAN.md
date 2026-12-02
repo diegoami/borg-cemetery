@@ -1,5 +1,21 @@
 # Milestones
 
+## Open integration work
+
+- [Fight/Recall evidence PR #88](https://github.com/diegoami/borg-cemetery/pull/88)
+  is a draft with merge conflicts. Preserve the published review pin and
+  original evidence when preparing a refreshed integration. The PR calls for
+  owner-directed review before merge. Population measurement is tracked in
+  [Zoo #511](https://github.com/diegoami/borg-zoo/issues/511).
+- [Suite 2 PR #82](https://github.com/diegoami/borg-cemetery/pull/82) is stacked
+  on the conflicted draft [#68](https://github.com/diegoami/borg-cemetery/pull/68).
+  The nine-class yield run completed without harness failures. Its observed
+  yields suggested that Warrior, Paladin and Rogue would exceed the 12-shard
+  cap before reaching 111 usable starts each. The
+  [Zoo #184 hold](https://github.com/diegoami/borg-zoo/issues/184#issuecomment-7141217072)
+  calls for the shard and search cap changes and an owner-selected mechanism
+  before resuming the harvest.
+
 ## Owner acceptance (2026-11-20)
 
 M1 and M2 are **accepted at their frozen review pins**. The owner explicitly

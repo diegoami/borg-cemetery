@@ -12,9 +12,8 @@ reports and CI collection/analysis scripts. Borg-reborn-rs keeps compatibility
 pointers to the shared tools. `angband-recorder` is being extracted from borg-rs
 (borg-rs#62).
 
-M1 is [awaiting owner-run milestone review](https://github.com/diegoami/borg-cemetery/pull/1).
-The [pinned review packet](docs/reviews/M1/README.md) lists scope, evidence and
-limitations. It is not yet an accepted milestone.
+M1 and M2 are [accepted at their frozen review pins](docs/reviews/ACCEPTANCE-20261120.md).
+See [PLAN.md](PLAN.md) for open integration work and milestone boundaries.
 
 ## Proposed redesign
 
