@@ -6,7 +6,7 @@ Death-archive statistics, separated by registry and exact retained build. These 
 
 | Registry | Dossiers | Known start families | Missing family | Retained attempts | Explicit repeats | Build groups |
 | --- | --- | --- | --- | --- | --- | --- |
-| [cemetery](sources/cemetery.md) | 355 | 352 | 0 | 371 | 12 | 48 |
+| [cemetery](sources/cemetery.md) | 357 | 354 | 0 | 373 | 12 | 49 |
 | [reborn-historical](sources/reborn-historical.md) | 2378 | 2375 | 0 | 2378 | 0 | 114 |
 
 Shared declared/qualified family keys across registry pairs: **1**. Registry totals are not pooled into an independent-birth count. Different family keys do not prove unrelated births.
@@ -22,16 +22,16 @@ A dossier is one retained case. Start families group declared/qualified starting
 | Cause | Dossiers |
 | --- | --- |
 | a crow | 41 |
-| poison | 34 |
+| poison | 35 |
 | a wild cat | 27 |
 | a grey mushroom patch | 25 |
 | a soldier | 25 |
 
 | Metric | Known records | Minimum | Median | Mean | Maximum |
 | --- | --- | --- | --- | --- | --- |
-| turn | 355 | 160 | 14129 | 53351.44 | 1926215 |
-| depth | 325 | 0 | 1 | 1.48 | 20 |
-| level | 325 | 1 | 2 | 3.16 | 25 |
+| turn | 357 | 160 | 14317 | 53440.15 | 1926215 |
+| depth | 327 | 0 | 1 | 1.48 | 20 |
+| level | 327 | 1 | 2 | 3.18 | 25 |
 
 ### reborn-historical
 
@@ -84,6 +84,7 @@ A build group uses project, commit, source-input hash, executable hash, implemen
 | [borg-reborn-rs · 3916bf7f2160 · 521e8be1e3a8e13f](builds/borg-reborn-rs-3916bf7f2160-521e8be1e3a8e13f/README.md) | rust | no | 2 | 2 | 80651 | 1 |
 | [borg-reborn-rs · 6cd5c8bf8245 · 36c4bcd3e05292c4](builds/borg-reborn-rs-6cd5c8bf8245-36c4bcd3e05292c4/README.md) | rust | no | 2 | 2 | 8567 | 1 |
 | [borg-reborn-rs · 9f319641a3a6 · 910f0ad231fc8536](builds/borg-reborn-rs-9f319641a3a6-910f0ad231fc8536/README.md) | rust | no | 2 | 2 | 887258 | 11 |
+| [borg-reborn-rs · ea2e855d03d5 · 97bb8cf3646699ee](builds/borg-reborn-rs-ea2e855d03d5-97bb8cf3646699ee/README.md) | rust | no | 2 | 2 | 69187 | 1 |
 | [borg-reborn-rs · f02cd2940a74 · dd041c611ca31f4a](builds/borg-reborn-rs-f02cd2940a74-dd041c611ca31f4a/README.md) | rust | no | 2 | 2 | 42460.5 | 1 |
 | [better-borg-c · 127483bc4724 · ef65f88fa9a4d50c](builds/better-borg-c-127483bc4724-ef65f88fa9a4d50c/README.md) | Unknown | Unknown | 1 | 1 | 20445 | Unknown |
 | [better-borg-c · 22f817c96843 · 56d66261cfdedc8a](builds/better-borg-c-22f817c96843-56d66261cfdedc8a/README.md) | Unknown | Unknown | 1 | 1 | 179053 | Unknown |
