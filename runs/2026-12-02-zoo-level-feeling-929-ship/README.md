@@ -1,7 +1,7 @@
 # Shipped-arm deaths in the level-feeling threshold pilot (Zoo #929)
 
 **Report:** [Level-Feeling Ship Deaths](https://claude.ai/artifact/Hfgm7vzkrCRGdokDa7ZCBU)
-has the findings and each death's last 50 recorded screens.
+has the findings and each death's last 100 recorded screens.
 
 ## Source
 
@@ -14,8 +14,10 @@ has the findings and each death's last 50 recorded screens.
   `reborn-level-feeling-1701-threshold-pilot-ship`. The off arm's two deaths
   (seeds 212818316 and 270593607) were not imported here and are not part of
   this case. Arms 1 and 2 had no deaths.
-- Both bundles are `reproduced`. A recorder build of `3916bf7f` replayed each
-  death from birth, and its keys hash to the cell's `play_sha256`.
+- Both bundles are `reproduced`. A recorder build of `3916bf7f`, compiled with
+  rustc 1.100.1 and gcc 13.3.0 (the zoo's compilers, borg-zoo #942), replayed
+  each death from birth with the cell's own `pborg.yaml` and arguments. Both
+  key streams hash to the cells' `play_sha256` (348,482 and 232,436 keys).
 - Run page: [runs/zoo-reborn-level-feeling-1701-threshold-pilot-46873531621](../zoo-reborn-level-feeling-1701-threshold-pilot-46873531621/README.md).
 
 ## Dossiers
@@ -51,11 +53,15 @@ full count table.
   at turn 2,080,457 and never logged zapping it.
 - **Necromancer: out of Cure Critical Wounds 58 game turns before death.** It
   quaffed 10 Cure Critical Wounds, read 1 Phase Door and ate 3 Mushrooms of
-  Fast Recovery against a group of blacklock mages. It refused a flight Recall
+  Fast Recovery against a group of blacklock mages. It had no Cure Serious
+  Wounds because at turn 2,348,266, on the DL6 level before the omens flight,
+  it junked 14 of them with a full pack, right after picking up 2 Potions of
+  Infravision. It refused a flight Recall
   9 times in its last 5 thinks, each time citing 64–65 reachable monsters
   (#758). Its last 4 thinks were melee attacks while confused. On arrival it
   had dropped a Phase Door scroll and 4 Cure Light Wounds potions as junk. It
   logged "Spent too long … on level, leaving" 10 times without leaving. At
-  death it carried 10 Word of Recall and no cure potion.
+  death it carried 10 Word of Recall, 5 Neutralize Poison (while poisoned),
+  2 Wands of Magic Missile (28 charges) and no cure potion.
 
 A replay and its original are one life, not two samples.
