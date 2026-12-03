@@ -1,0 +1,64 @@
+{
+  "schema": "borg-reborn-rs/death-record@1",
+  "id": "D-9f954f62c3a9d5dd1331868a16af05271419964adb8139cf7a3dd58a5342d9f8",
+  "run_kind": "harness",
+  "character": "Half-Troll Rogue",
+  "raw_cause": "a floating eye",
+  "terminal": {
+    "cause": "a floating eye",
+    "dead": true,
+    "depth": 1,
+    "max_depth": 1,
+    "level": 3,
+    "turn": 14659,
+    "race_idx": 7,
+    "class_idx": 6
+  },
+  "identity": {
+    "impl": "rust",
+    "seed": 997402916,
+    "flags": "-",
+    "git_rev": "d6a9412c6c3479e0460109e2b26194fdb0f31618",
+    "git_dirty": "no",
+    "source_sha256": "093e348f04134fb54c754bf23d83aab2e225a2eedf693820fe72120b45405318",
+    "binary_sha256": "d26f76ea808a883f18dcefff6ef5a1b54fc6b7cb97649288a64ec652272744e2",
+    "borg_txt_sha256": null,
+    "pborg_yaml_sha256": "532369927f8f49432a52569350483420501e1d948430ab99fc0897a7ba76496c",
+    "profile_sha256": null,
+    "params_core_sha256": null
+  },
+  "decision_trace": null,
+  "core_decision_trace": {
+    "file": "trace-core-tail.jsonl",
+    "lines": 200,
+    "of": 2694
+  },
+  "attempts": [
+    {
+      "role": "original",
+      "outcome": "death",
+      "raw_directory": "borg-zoo run 47013395228, artifact deaths-4.2.6-reborn-rust-trackp-d6a9412c-3, classes-900-p8-release-confirmation/4.2.6-reborn-rust-trackp-d6a9412c/reborn-p8-release-gate-pilot-shipped/997402916 (https://github.com/diegoami/borg-zoo/actions/runs/47013395228, 90-day retention)",
+      "result_sha256": "00a2a1bf3342028d5a8cfe62099633e0823d655fcc27e7c3abc67c8c24e6315e",
+      "raw_sha256": {
+        "keys.log": "00a2a1bf3342028d5a8cfe62099633e0823d655fcc27e7c3abc67c8c24e6315e",
+        "messages.log": "41fbb13e966b02a5f8f3fe227baaaf729ddc22a9ee268db6dd5fa6ec60a7b700",
+        "state.log": "b01c2f2e3d42b94cffdf3694fc0e6e6f7e47fd5e4c32e17a243b93eb0da4ff20"
+      },
+      "source_commit": "d6a9412c6c3479e0460109e2b26194fdb0f31618",
+      "binary_sha256": "d26f76ea808a883f18dcefff6ef5a1b54fc6b7cb97649288a64ec652272744e2"
+    }
+  ],
+  "encounter_family": "start-37a72bf7777dfd2c9f73d18a310e97167ee27b25995934b960a0ee5fb5321336",
+  "independence_note": "One independent death per encounter family; repeats of the same run are not new cases.",
+  "files_sha256": {
+    "build.json": "9094b98db29bda7ee9305dd1f452963952519713c97272f6697dac4de6f294f4",
+    "config.txt": "4a71ad88d2becd407253519c15f9670a9936af4d898d6f3365f06e0b8a5815f2",
+    "params-core.json": "3f51eff18108503d90427102d46cc698028fa6d7e43de84484192b93201ed7d1",
+    "pborg.yaml": "532369927f8f49432a52569350483420501e1d948430ab99fc0897a7ba76496c",
+    "scary_list.txt": "64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade",
+    "summary.json": "8326ee02cc77a3a5d196d50f9377bc79f7c310d03b4d74e82267aad827d5c2a4",
+    "trace-core-tail.jsonl": "06ee06a24221a801d24274ab548b91c9b9e293709f28d348da04c636862eedee"
+  },
+  "investigation": null,
+  "issue": null
+}
