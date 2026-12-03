@@ -55,7 +55,7 @@ full count table.
   quaffed 10 Cure Critical Wounds, read 1 Phase Door and ate 3 Mushrooms of
   Fast Recovery against a group of blacklock mages. It had no Cure Serious
   Wounds because at turn 2,348,266, on the DL6 level before the omens flight,
-  it junked 14 of them with a full pack, right after picking up 2 Potions of
+  it junked 14 of them with a full pack, right after picking up a second Potion of
   Infravision. It refused a flight Recall
   9 times in its last 5 thinks, each time citing 64–65 reachable monsters
   (#758). Its last 4 thinks were melee attacks while confused. On arrival it
