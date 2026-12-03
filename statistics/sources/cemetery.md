@@ -4,7 +4,7 @@ Curated dossiers retained in this checkout.
 
 Recomputed from `deaths/D*/record.json` and accompanying identity/summary/assessment files in this checkout.
 
-Input inventory SHA-256: `e9151124f80552ec2b65c84aacc3397bccefa1d549db8ab9bee294ecff572435`.
+Input inventory SHA-256: `b96fd065f4ef6d08c6811940e2ce8f2711b8df0c2523ed994110225c7b419903`.
 
 The companion snapshot for an external source retains normalized statistical fields and per-file hashes, not raw logs, saves or executables. Unknown seeds are not replaced by requested seed values.
 
@@ -19,7 +19,7 @@ The companion snapshot for an external source retains normalized statistical fie
 | a grey mold | 13 |
 | Grip, Farmer Maggot's Dog | 13 |
 | a fatal wound | 13 |
-| a floating eye | 11 |
+| a floating eye | 12 |
 | a cutpurse | 9 |
 | a giant white mouse | 9 |
 | a cave spider | 8 |
@@ -54,6 +54,7 @@ The companion snapshot for an external source retains normalized statistical fie
 | an apprentice | 1 |
 | a kobold archer | 1 |
 | a large kobold | 1 |
+| stat drain | 1 |
 | a yellow jelly | 1 |
 | a giant green frog | 1 |
 | a green worm mass | 1 |
@@ -75,9 +76,9 @@ Among retained death dossiers only; no comparison of survival performance is imp
 
 | Metric | Known records | Minimum | Median | Mean | Maximum |
 | --- | --- | --- | --- | --- | --- |
-| turn | 355 | 160 | 14129 | 53351.44 | 1926215 |
-| depth | 325 | 0 | 1 | 1.48 | 20 |
-| level | 325 | 1 | 2 | 3.16 | 25 |
+| turn | 357 | 160 | 14317 | 53179.38 | 1926215 |
+| depth | 327 | 0 | 1 | 1.48 | 20 |
+| level | 327 | 1 | 2 | 3.17 | 25 |
 
 ## Characters
 
@@ -93,12 +94,12 @@ Among retained death dossiers only; no comparison of survival performance is imp
 | Human Paladin | 8 |
 | Half-Troll Necromancer | 7 |
 | Elf Rogue | 7 |
+| Half-Troll Priest | 7 |
 | Human Mage | 7 |
 | Dwarf Necromancer | 7 |
 | Half-Orc Ranger | 7 |
 | Gnome Priest | 6 |
 | Half-Elf Mage | 6 |
-| Half-Troll Priest | 6 |
 | Dunadan Necromancer | 6 |
 | Hobbit Ranger | 6 |
 | Dunadan Ranger | 6 |
@@ -160,6 +161,7 @@ Among retained death dossiers only; no comparison of survival performance is imp
 | Half-Orc Warrior | 1 |
 | Gnome Rogue | 1 |
 | Hobbit Warrior | 1 |
+| Half-Troll Rogue | 1 |
 | High-Elf Rogue | 1 |
 | Dunadan Rogue | 1 |
 | High-Elf Blackguard | 1 |
