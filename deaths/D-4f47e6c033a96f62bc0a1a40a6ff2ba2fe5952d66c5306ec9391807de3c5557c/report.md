@@ -1,0 +1,9 @@
+# D-4f47e6c033a96f62bc0a1a40a6ff2ba2fe5952d66c5306ec9391807de3c5557c: a guardian naga at turn 2747145
+
+Human Rogue, character level 25, depth 16 (max 21), seed 1935149248, implementation `rust`, flags `-`.
+
+Build `3916bf7f2160f04ef361008bfd6b5f4c1d5fad6a` (dirty: no), binary `3169050b789f`. Keys `d9d6501ec68d`; raw logs stay in `borg-zoo run 46873531621, artifact deaths-4.2.6-reborn-rust-trackp-3916bf7f-6, classes-9-full-3m/4.2.6-reborn-rust-trackp-3916bf7f/reborn-level-feeling-1701-threshold-pilot-ship/1935149248 (https://github.com/diegoami/borg-zoo/actions/runs/46873531621, 90-day retention)` (not committed).
+
+Core decision trace: the last 200 of 187749 thinks in `trace-core-tail.jsonl`, with selected check, queued keys and `params-core.json`.
+
+**Unassessed.** Basic dossier written by `tools/export-death.py` at the end of the run (RULES 12). Upgrade it with the full death tooling (T1.6) before investigating.
