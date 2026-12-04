@@ -1,6 +1,6 @@
 # CL18–19 Mage inventory continuation
 
-This is a continuation of the [Cemetery overweight Mage](https://github.com/diegoami/borg-cemetery/tree/0cca725f4f59bd70f91467ba6af6c6fa8604a1e6/scenarios/mage-overweight-cursed-kit-9221204), for [#810](https://github.com/diegoami/borg-reborn-rs/issues/810), [#846](https://github.com/diegoami/borg-reborn-rs/issues/846), and [#1169](https://github.com/diegoami/borg-reborn-rs/issues/1169). The new start is the living end of the earlier 200,000-turn replay, on DL6 at CL18. A fresh Borg resumed with saved engine RNG and the shipped borg-rs core on `c5501d3c5aeac2449fc47ed6ca6efe2fbafdd894`.
+This is a continuation of the [Cemetery overweight Mage](https://github.com/diegoami/borg-cemetery/tree/0cca725f4f59bd70f91467ba6af6c6fa8604a1e6/scenarios/mage-overweight-cursed-kit-9221204), for [#810](https://github.com/diegoami/Parametrized-Borg/issues/810), [#846](https://github.com/diegoami/Parametrized-Borg/issues/846), and [#1169](https://github.com/diegoami/Parametrized-Borg/issues/1169). The new start is the living end of the earlier 200,000-turn replay, on DL6 at CL18. A fresh Borg resumed with saved engine RNG and the shipped borg-rs core on `c5501d3c5aeac2449fc47ed6ca6efe2fbafdd894`.
 
 | Saved state | Turn | CL | DL | Max DL |
 | --- | ---: | ---: | ---: | ---: |

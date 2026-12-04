@@ -219,7 +219,7 @@ def generate(path):
     integer(screen['hp_threshold'], 0, 100)
     runtime = manifest['runtime']
     fields(runtime, ('repository', 'commit'))
-    if runtime['repository'] != 'diegoami/borg-reborn-rs' or not isinstance(runtime['commit'], str) or not COMMIT.fullmatch(runtime['commit']):
+    if runtime['repository'] not in ('diegoami/Parametrized-Borg', 'diegoami/borg-reborn-rs') or not isinstance(runtime['commit'], str) or not COMMIT.fullmatch(runtime['commit']):
         raise ValueError('runtime must name an exact supported repository commit')
     for label, maximum in (('seeds', 2**32 - 1), ('depths', 127)):
         values = manifest[label]
@@ -335,7 +335,7 @@ class RebornAdapter:
                 build.get('git_dirty') != 'no' or build.get('source_sha256') != current or
                 build.get('binary_sha256') != sha(binary)):
             raise ExecutionError('identity_mismatch', 'source inputs or binary do not match the pinned clean build')
-        return dict(repository='diegoami/borg-reborn-rs', commit=head, build=build,
+        return dict(repository='diegoami/Parametrized-Borg', commit=head, build=build,
                     capabilities_sha256=sha(capabilities_path))
 
     def run(self, case, root, output):

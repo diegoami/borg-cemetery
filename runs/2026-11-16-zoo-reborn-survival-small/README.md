@@ -10,10 +10,10 @@ plan-town deaths are D0031–D0068 here.
 
 ## Provenance
 
-- **Source:** borg-reborn-rs `4ecb93d77c625e03d2b838837da597d07bfbabe2`, the merge of #423:
+- **Source:** Parametrized-Borg `4ecb93d77c625e03d2b838837da597d07bfbabe2`, the merge of #423:
   flee healing (#369) and Phase Door stock (#380). Source-hash rust `2317021cfad2c97c…`.
   Zoo specimen `4.2.6-reborn-rust-plans-m13-survival`.
-- **Before:** borg-reborn-rs `8a0b57c8` (source-hash `9a4ea375…`). The fixes change play in
+- **Before:** Parametrized-Borg `8a0b57c8` (source-hash `9a4ea375…`). The fixes change play in
   every arm, so the two runs are different games on the same starts.
 - **Unchanged inputs:** the plan `errands_plan.txt` (`922372ba…`) and `harness/borg.txt`
   (`88296dd1…`).

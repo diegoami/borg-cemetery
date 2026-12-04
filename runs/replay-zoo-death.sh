@@ -8,7 +8,7 @@ set -euo pipefail
 C=$(cd "$1" && pwd); WD=${2:-$PWD/replay-$(basename "$C")}; mkdir -p "$WD"; WD=$(cd "$WD" && pwd)
 REV=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['build']['ref'])" "$C/zoo-death.json")
 SRC=${3:-$WD/src}
-if [ ! -d "$SRC" ]; then git clone -q https://github.com/diegoami/borg-reborn-rs "$SRC"; git -C "$SRC" checkout -q "$REV"; fi
+if [ ! -d "$SRC" ]; then git clone -q https://github.com/diegoami/Parametrized-Borg "$SRC"; git -C "$SRC" checkout -q "$REV"; fi
 SRC=$(cd "$SRC" && pwd)
 [ -x "$SRC/build/rust/game/angband" ] || (cd "$SRC" && BORG_IMPL=rust bash harness/build.sh)   # the zoo build: no X11, recorder off
 eval "$(grep -E '^(race_idx|class_idx|turns)=' "$C/config.txt")"

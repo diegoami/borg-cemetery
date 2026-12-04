@@ -5,7 +5,7 @@ Scripts used for this study. They run from a work directory laid out as follows:
 - `cells.jsonl`: `git show origin/results:results/reborn-bfs-full/45121432449-1/cells.jsonl` from borg-zoo.
 - `D/<seed>_<ctl|bfs0>/`: one link per death bundle. Fetch the bundles with `gh run download 45121432449 -R diegoami/borg-zoo -p 'deaths-*'`.
 - `cfw/<arm>/<profile>-<seed>/`: counterfactual run directories produced with `cf.py --work cfw`. The actual key logs are needed to recalculate the historical divergence times.
-- A recorder build of borg-reborn-rs 1c071812. borg-zoo's `.claude/skills/death-report/scripts/record.py` builds `build/recorder/game/angband`.
+- A recorder build of Parametrized-Borg 1c071812. borg-zoo's `.claude/skills/death-report/scripts/record.py` builds `build/recorder/game/angband`.
 
 | script | what it does |
 |---|---|

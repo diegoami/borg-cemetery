@@ -1,7 +1,7 @@
 # The same start on track-p `e2d8919e`
 
 Owner, 2026-11-22: "have you tested on main or on track-p? Main was many commits behind" and
-"track-p is being merged". These are the study's arms replayed on borg-reborn-rs `origin/track-p`
+"track-p is being merged". These are the study's arms replayed on Parametrized-Borg `origin/track-p`
 **`e2d8919e`** (merge of #937; 105 commits ahead of main `b34196c5`, nothing on main missing),
 plus a `town_hunt`-only arm (H). It is still one start and an anecdote (RULES 14); the zoo's
 `track-p` re-run of #589 is borg-zoo#646 (definitions in borg-zoo#647, the `town-hunt` arm in #653).

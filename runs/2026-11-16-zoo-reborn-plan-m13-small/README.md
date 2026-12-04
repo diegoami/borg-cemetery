@@ -14,7 +14,7 @@ explains the 16 starts that die only with the plan.
 
 ## Provenance
 
-- **Source:** borg-reborn-rs `8a0b57c85700abd48981c2f41a65a0a637f7dc48` (#415), source-hash
+- **Source:** Parametrized-Borg `8a0b57c85700abd48981c2f41a65a0a637f7dc48` (#415), source-hash
   rust `9a4ea3756fb1b566…`, zoo specimen `4.2.6-reborn-rust-plans-m13-fix90`.
 - **Plan:** `errands_plan.txt`, sha256 `922372ba849489c5…`. A copy is kept with each plan dossier.
 - **Settings:** `borg_reborn_core = borg-rs`, `borg_reborn_errand = none`, `borg_town_plan = 1`,
@@ -119,5 +119,5 @@ The 8 starts the plan rescues (town dies, plan-town lives), then the 7 where bot
   single death's immediate cause is partly chance. The evidence is the consistent direction
   across 16 starts: a lower level at death and more time in town.
 - **No new defect:** no frozen-turn stall, key outlier or Home loop appears in these 38 deaths.
-  The ambitious-plan stair livelock (borg-reborn-rs#421) is in a different arm.
+  The ambitious-plan stair livelock (Parametrized-Borg#421) is in a different arm.
 - **Unassessed:** the dossiers are basic native exports with the core decision-trace tail.

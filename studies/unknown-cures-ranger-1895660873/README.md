@@ -1,15 +1,15 @@
-# Ranger 1895660873: poisoned at 0 HP with unknown cures (borg-reborn-rs#985)
+# Ranger 1895660873: poisoned at 0 HP with unknown cures (Parametrized-Borg#985)
 
 Gnome Ranger (`-race 4 -class 7`), seed 1895660873, borg-rs core, the
-zoo's arm `reborn-head-shipped` on borg-reborn-rs track-p. Zoo run
+zoo's arm `reborn-head-shipped` on Parametrized-Borg track-p. Zoo run
 [45028029063](https://github.com/diegoami/borg-zoo/actions/runs/45028029063),
 [report](https://github.com/diegoami/borg-zoo/blob/claude/dazzling-hamilton-ejjpi4/reports/reborn-trackp-9085c266-full-other-deaths/README.md).
 That report names a dossier branch, `runs/2026-11-22-trackp-9085-full-deaths`,
 which is not on this repository's remote as of 2026-11-22, so no dossier is
 linked here. Issue
-[borg-reborn-rs#985](https://github.com/diegoami/borg-reborn-rs/issues/985);
+[Parametrized-Borg#985](https://github.com/diegoami/Parametrized-Borg/issues/985);
 fix and switches in
-[borg-reborn-rs#1003](https://github.com/diegoami/borg-reborn-rs/pull/1003)
+[Parametrized-Borg#1003](https://github.com/diegoami/Parametrized-Borg/pull/1003)
 (`b5b0f5fd`).
 
 **One life, one start.** Every arm replays the same start: it shows what
@@ -65,4 +65,4 @@ aware under `birth_no_selling`). The game plays differently from there.
 
 - Whether either switch changes the death rate: a zoo request.
 - The Ranger sells its own spellbook, Lesser Charms, at turn 221 (CL1,
-  before its first spell at CL3): [borg-reborn-rs#1004](https://github.com/diegoami/borg-reborn-rs/issues/1004).
+  before its first spell at CL3): [Parametrized-Borg#1004](https://github.com/diegoami/Parametrized-Borg/issues/1004).

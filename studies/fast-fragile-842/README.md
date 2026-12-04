@@ -1,17 +1,17 @@
 # Fast-fragile monsters: the 8 crow cases of 3b4924ba, replayed with the #842 switches
 
-Local replays for [borg-reborn-rs#842](https://github.com/diegoami/borg-reborn-rs/issues/842)
+Local replays for [Parametrized-Borg#842](https://github.com/diegoami/Parametrized-Borg/issues/842)
 (owner, 2026-11-21: attack fast, fragile monsters with everything, Phase Door or a
 staircase as the only alternative, no cure against them). The 8 deaths are the
 `runs/2026-11-21-reborn-head-3b4924ba/replay/<SEED>` cases of borg-zoo#566.
 
 **Direction only.** Eight chosen cases, one start each, no confidence interval;
-borg-zoo measures (borg-reborn-rs RULES 14, 20). A case that survives here is a
+borg-zoo measures (Parametrized-Borg RULES 14, 20). A case that survives here is a
 rescued game on this start, not a rate.
 
 ## Build and method
 
-- borg-reborn-rs commit **`ca89e738`** (branch `task/842-fast-fragile`: main `12c4ce7c`
+- Parametrized-Borg commit **`ca89e738`** (branch `task/842-fast-fragile`: main `12c4ce7c`
   plus the policy). Engine built as the zoo builds it (`harness/build.sh`, rust, recorder off).
 - Replay: `runs/replay-zoo-death.sh <case> <workdir> <that checkout>`, 100,000 game turns
   (the zoo's cap), the case's own `user/borg.txt` with the arm's lines appended. `arms.sh`
@@ -69,10 +69,10 @@ ban-only: dead 5/8, to crow/cat 4, heals 7, oil 241, phase 0, stairs 0, ff-notes
 
 ## Check on the merged tree
 
-After merging main (`ed52fec1`, town fuel changes) into the borg-reborn-rs branch (merge commit `536f9336`) the key arms were replayed again on that build: `shipped` 8 dead (7 to crow/cat); policy + `no_heal=1` ("named") 1 dead (the Dunadan Priest); policy + by_stats + `no_heal=1` 1 dead; policy + `no_heal=1` + `escape_percent=75` 0 dead. Same cases, same outcomes as above. The smoke suite at the shipped settings is 3/3 identical to main's re-recorded `smoke-borg-rs`.
+After merging main (`ed52fec1`, town fuel changes) into the Parametrized-Borg branch (merge commit `536f9336`) the key arms were replayed again on that build: `shipped` 8 dead (7 to crow/cat); policy + `no_heal=1` ("named") 1 dead (the Dunadan Priest); policy + by_stats + `no_heal=1` 1 dead; policy + `no_heal=1` + `escape_percent=75` 0 dead. Same cases, same outcomes as above. The smoke suite at the shipped settings is 3/3 identical to main's re-recorded `smoke-borg-rs`.
 
 
-## After the review of borg-reborn-rs#847 (build `70a7caca`)
+## After the review of Parametrized-Borg#847 (build `70a7caca`)
 
 The review found the first version's Phase Door bypassed `phase_door()`. It now goes through it (the #584 adjacent-enemy rule and the anti-summon gate apply). Routed **with** the emergency landing test the policy left **4 of 8** dead (the arm `named-landing`): at HP 3–6 against a crow's danger of 18, every landing grid is scary ("100 scary landing grids of 100 (at most 75)") and the test refused the Phase Door three times where it had saved the Gnome Druid 1311931798, the Necromancer 1705507033 and the Half-Elf Druid 733550937; the #584 rule allowed all of them. The landing test is now behind `fast_fragile_phase_landing` (0 = skipped). All arms replayed again on `70a7caca` (100,000 turns):
 
@@ -98,9 +98,9 @@ stats: dead 1/8, to crow/cat 0, heals 17, oil 410, phase 11, stairs 0, ff-notes 
 stats-ban: dead 1/8, to crow/cat 0, heals 17, oil 410, phase 11, stairs 0, ff-notes 84
 ban-only: dead 5/8, to crow/cat 4, heals 7, oil 241, phase 0, stairs 0, ff-notes 0
 
-## `fast_fragile_no_walk` (borg-reborn-rs#849)
+## `fast_fragile_no_walk` (Parametrized-Borg#849)
 
-No desperate walk to the stairs while a faster fast-fragile monster is awake next to the Borg (the issue's item 4; #747's 50% test covers one branch only). The 8 cases on borg-reborn-rs branch `task/849-fast-fragile-no-walk`, 100,000 turns, lines appended to each case's `borg.txt`:
+No desperate walk to the stairs while a faster fast-fragile monster is awake next to the Borg (the issue's item 4; #747's 50% test covers one branch only). The 8 cases on Parametrized-Borg branch `task/849-fast-fragile-no-walk`, 100,000 turns, lines appended to each case's `borg.txt`:
 
 | arm | dead of 8 | to crow/cat |
 |---|---:|---:|

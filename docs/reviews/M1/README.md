@@ -122,10 +122,10 @@ Native exporter, registry utilities, source-checked rerun and reconciliation
 code plus 35 retained tests moved from reborn 83cf442a (and the concurrent
 #276 registry-template/tests addition) into scripts/native with
 licence/provenance. Canonical registration protects existing records/indexes and
-adds readable pages/catalogue. Reborn [task PR #282](https://github.com/diegoami/borg-reborn-rs/pull/282)
+adds readable pages/catalogue. Reborn [task PR #282](https://github.com/diegoami/Parametrized-Borg/pull/282)
 keeps thin API-1 forwarders and pins this toolkit in CI, preserving temporary
 registries and historical guards. Its integration head is `ca43b3796b1b8464e7aa3f922f0f41be7d862221`, using the
-unchanged toolkit pin `33c375527a8e443cdfcda19e864e4561f0c1c9ef`. Full integration CI is [green](https://github.com/diegoami/borg-reborn-rs/actions/runs/43709250234)
+unchanged toolkit pin `33c375527a8e443cdfcda19e864e4561f0c1c9ef`. Full integration CI is [green](https://github.com/diegoami/Parametrized-Borg/actions/runs/43709250234)
 for that exact head (Rust, engine and recorder), including the full deterministic
 suite, missing-death reconciliation and exact-source rerun. PR #282 merged as
 `811f338a44428bacda79492690e7ac903a8e0c8b`. The primary local consumer checkout
