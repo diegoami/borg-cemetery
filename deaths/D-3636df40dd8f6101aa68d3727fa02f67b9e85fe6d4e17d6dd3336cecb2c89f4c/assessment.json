@@ -1,0 +1,13 @@
+{
+  "actions": [],
+  "cause_category": "cure potion refused (#1194 quaff_for_reply)",
+  "classification": "recorded; blocking rule identified (leads, not measurements)",
+  "confidence": "Replayed from birth with matching keys; instrumented replay (keys matched) read the heal numbers; causal fix unproved",
+  "feedback": [],
+  "findings": [
+    {
+      "key": "quaff-for-reply-veto",
+      "summary": "New death, same blocking rule: at HP 1/15 the #1194 quaff_for_reply refused the Cure Light Wounds (15 vs modelled reply 18). 4 carried, 0 drunk; the heal-band roll did not skip."
+    }
+  ]
+}
