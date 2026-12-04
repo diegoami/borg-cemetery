@@ -4,7 +4,7 @@ Curated dossiers retained in this checkout.
 
 Recomputed from `deaths/D*/record.json` and accompanying identity/summary/assessment files in this checkout.
 
-Input inventory SHA-256: `e9151124f80552ec2b65c84aacc3397bccefa1d549db8ab9bee294ecff572435`.
+Input inventory SHA-256: `fe86482ba48732a1f93f67bde8c69ad5a5398442403df9b8f6f292cfa96f6997`.
 
 The companion snapshot for an external source retains normalized statistical fields and per-file hashes, not raw logs, saves or executables. Unknown seeds are not replaced by requested seed values.
 
@@ -12,7 +12,7 @@ The companion snapshot for an external source retains normalized statistical fie
 | --- | --- |
 | a crow | 41 |
 | poison | 34 |
-| a wild cat | 27 |
+| a wild cat | 29 |
 | a grey mushroom patch | 25 |
 | a soldier | 25 |
 | Fang, Farmer Maggot's Dog | 23 |
@@ -22,9 +22,9 @@ The companion snapshot for an external source retains normalized statistical fie
 | a floating eye | 11 |
 | a cutpurse | 9 |
 | a giant white mouse | 9 |
+| a kobold shaman | 8 |
 | a cave spider | 8 |
 | a small kobold | 8 |
-| a kobold shaman | 7 |
 | a giant white louse | 6 |
 | a giant yellow centipede | 6 |
 | a clear icky thing | 6 |
@@ -51,10 +51,12 @@ The companion snapshot for an external source retains normalized statistical fie
 | a soldier ant | 1 |
 | a scout | 1 |
 | a Quarterstaff | 1 |
+| a blacklock mage | 1 |
 | an apprentice | 1 |
 | a kobold archer | 1 |
 | a large kobold | 1 |
 | a yellow jelly | 1 |
+| Orfax, Son of Boldor | 1 |
 | a giant green frog | 1 |
 | a green worm mass | 1 |
 | a mean-looking mercenary | 1 |
@@ -75,9 +77,9 @@ Among retained death dossiers only; no comparison of survival performance is imp
 
 | Metric | Known records | Minimum | Median | Mean | Maximum |
 | --- | --- | --- | --- | --- | --- |
-| turn | 355 | 160 | 14129 | 53351.44 | 1926215 |
-| depth | 325 | 0 | 1 | 1.48 | 20 |
-| level | 325 | 1 | 2 | 3.16 | 25 |
+| turn | 360 | 160 | 14223 | 55615.25 | 1926215 |
+| depth | 330 | 0 | 1 | 1.52 | 20 |
+| level | 330 | 1 | 2 | 3.23 | 25 |
 
 ## Characters
 
@@ -88,14 +90,14 @@ Among retained death dossiers only; no comparison of survival performance is imp
 | Elf Ranger | 10 |
 | Human Necromancer | 10 |
 | Human Priest | 9 |
+| Gnome Ranger | 9 |
 | Half-Troll Ranger | 9 |
-| Gnome Ranger | 8 |
 | Human Paladin | 8 |
+| Half-Orc Ranger | 8 |
 | Half-Troll Necromancer | 7 |
 | Elf Rogue | 7 |
 | Human Mage | 7 |
 | Dwarf Necromancer | 7 |
-| Half-Orc Ranger | 7 |
 | Gnome Priest | 6 |
 | Half-Elf Mage | 6 |
 | Half-Troll Priest | 6 |
@@ -129,21 +131,22 @@ Among retained death dossiers only; no comparison of survival performance is imp
 | Dunadan Blackguard | 3 |
 | Dwarf Ranger | 3 |
 | Half-Orc Priest | 3 |
+| Elf Blackguard | 3 |
 | Half-Troll Druid | 3 |
 | Half-Elf Priest | 3 |
 | Elf Necromancer | 3 |
 | Hobbit Paladin | 3 |
+| Gnome Blackguard | 3 |
 | Gnome Necromancer | 3 |
 | Human Warrior; default point buy; normal UI birth | 3 |
 | Gnome Mage | 2 |
 | High-Elf Necromancer | 2 |
-| Elf Blackguard | 2 |
 | Half-Elf Paladin | 2 |
 | Half-Elf Rogue | 2 |
 | Elf Paladin | 2 |
 | Dunadan Warrior | 2 |
 | Half-Troll Blackguard | 2 |
-| Gnome Blackguard | 2 |
+| Half-Orc Warrior | 2 |
 | CollectedBorg | 2 |
 | Measure Human Priest | 2 |
 | Measure Half-Troll Necromancer | 2 |
@@ -157,7 +160,6 @@ Among retained death dossiers only; no comparison of survival performance is imp
 | Kobold Paladin | 1 |
 | Half-Orc Paladin | 1 |
 | Kobold Blackguard | 1 |
-| Half-Orc Warrior | 1 |
 | Gnome Rogue | 1 |
 | Hobbit Warrior | 1 |
 | High-Elf Rogue | 1 |
