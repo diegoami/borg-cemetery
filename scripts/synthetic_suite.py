@@ -19,6 +19,8 @@ import sys
 SCHEMA = 'borg-cemetery/synthetic-suite@1'
 RESULT_SCHEMA = 'borg-cemetery/synthetic-results@1'
 CONTRACT = 'borg-reborn-rs/synthetic-start@'
+SOURCE_REPOSITORY = 'diegoami/Parametrized-Borg'
+SOURCE_REPOSITORIES = {SOURCE_REPOSITORY, 'diegoami/borg-reborn-rs'}
 FAILURES = {'harness_failure', 'identity_mismatch', 'timeout', 'unsupported'}
 STATE = re.compile(r'^(\d+) -?\d+,-?\d+ d(\d+)/(\d+) hp(-?\d+)/(\d+) sp(-?\d+)/(\d+)(?: |$)')
 HEX = re.compile(r'[0-9a-f]{64}')
@@ -219,7 +221,7 @@ def generate(path):
     integer(screen['hp_threshold'], 0, 100)
     runtime = manifest['runtime']
     fields(runtime, ('repository', 'commit'))
-    if runtime['repository'] != 'diegoami/borg-reborn-rs' or not isinstance(runtime['commit'], str) or not COMMIT.fullmatch(runtime['commit']):
+    if runtime['repository'] not in SOURCE_REPOSITORIES or not isinstance(runtime['commit'], str) or not COMMIT.fullmatch(runtime['commit']):
         raise ValueError('runtime must name an exact supported repository commit')
     for label, maximum in (('seeds', 2**32 - 1), ('depths', 127)):
         values = manifest[label]
@@ -335,7 +337,7 @@ class RebornAdapter:
                 build.get('git_dirty') != 'no' or build.get('source_sha256') != current or
                 build.get('binary_sha256') != sha(binary)):
             raise ExecutionError('identity_mismatch', 'source inputs or binary do not match the pinned clean build')
-        return dict(repository='diegoami/borg-reborn-rs', commit=head, build=build,
+        return dict(repository=SOURCE_REPOSITORY, commit=head, build=build,
                     capabilities_sha256=sha(capabilities_path))
 
     def run(self, case, root, output):
@@ -593,9 +595,18 @@ def verify_results(actual, expected):
     Paths, process timings and binary hashes are attempt-specific; scenario
     identity and gameplay streams are exact retained expectations.
     """
-    for name in ('schema', 'suite_spec_sha256', 'scenario_count', 'requested_runtime', 'manifest_sha256'):
+    def same_source(left, right):
+        return left == right or (left in SOURCE_REPOSITORIES and right in SOURCE_REPOSITORIES)
+
+    for name in ('schema', 'suite_spec_sha256', 'scenario_count', 'manifest_sha256'):
         if actual.get(name) != expected.get(name):
             raise ValueError(f'retained evidence identity mismatch: {name}')
+    actual_runtime = actual.get('requested_runtime') or {}
+    expected_runtime = expected.get('requested_runtime') or {}
+    if (not same_source(actual_runtime.get('repository'), expected_runtime.get('repository')) or
+            {k: v for k, v in actual_runtime.items() if k != 'repository'} !=
+            {k: v for k, v in expected_runtime.items() if k != 'repository'}):
+        raise ValueError('retained evidence identity mismatch: requested_runtime')
     for document in (actual, expected):
         identity = document.get('build_identity') or {}
         build = identity.get('build') or {}
@@ -604,7 +615,9 @@ def verify_results(actual, expected):
                 build.get('git_dirty') != 'no' or build.get('inputs_dirty') != 'no' or
                 not isinstance(build.get('source_sha256'), str) or not HEX.fullmatch(build['source_sha256'])):
             raise ValueError('retained evidence requires an exact clean source identity')
-    for key in ('repository', 'commit', 'capabilities_sha256'):
+    if not same_source(actual['build_identity'].get('repository'), expected['build_identity'].get('repository')):
+        raise ValueError('retained source identity mismatch: repository')
+    for key in ('commit', 'capabilities_sha256'):
         if actual['build_identity'].get(key) != expected['build_identity'].get(key):
             raise ValueError(f'retained source identity mismatch: {key}')
     if actual['build_identity']['build']['source_sha256'] != expected['build_identity']['build']['source_sha256']:

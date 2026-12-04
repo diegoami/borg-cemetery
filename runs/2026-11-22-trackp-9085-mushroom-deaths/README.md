@@ -1,6 +1,6 @@
 # The 11 grey mushroom patch deaths of trackp 9085c266
 
-Source: borg-zoo#645 (baseline of borg-reborn-rs trackp `9085c266`, shipped settings, classes-1800 full slice, 900 starts, 100,000 turns), run [45028029063](https://github.com/diegoami/borg-zoo/actions/runs/45028029063). All 28 deaths of the run were replayed from birth (keys match the zoo cell's) and are dossiers in [zoo-reborn-trackp-9085c266-full-45028029063](../zoo-reborn-trackp-9085c266-full-45028029063/README.md); this page lists the 11 whose killer is a grey mushroom patch.
+Source: borg-zoo#645 (baseline of Parametrized-Borg trackp `9085c266`, shipped settings, classes-1800 full slice, 900 starts, 100,000 turns), run [45028029063](https://github.com/diegoami/borg-zoo/actions/runs/45028029063). All 28 deaths of the run were replayed from birth (keys match the zoo cell's) and are dossiers in [zoo-reborn-trackp-9085c266-full-45028029063](../zoo-reborn-trackp-9085c266-full-45028029063/README.md); this page lists the 11 whose killer is a grey mushroom patch.
 
 Report with each death's last recorded screens: https://claude.ai/artifact/9guW56gLU9BBnncyo2ShMq
 Play pack: `~/borg-play/trackp9085-full` (`./play.sh`).

@@ -4,12 +4,12 @@ The death [D-32621a9cd11c](../../deaths/D-32621a9cd11c6723f94706b2936a8745441f18
 (imported by borg-cemetery#109) of borg-zoo run
 [44950087466](https://github.com/diegoami/borg-zoo/actions/runs/44950087466), experiment
 `reborn-fast-fragile-big` ([borg-zoo#596](https://github.com/diegoami/borg-zoo/issues/596)), specimen
-`4.2.6-reborn-rust-fast-fragile-7f8c6b80` (borg-reborn-rs `7f8c6b80`), arm `reborn-fastfrag-stats-ban`
+`4.2.6-reborn-rust-fast-fragile-7f8c6b80` (Parametrized-Borg `7f8c6b80`), arm `reborn-fastfrag-stats-ban`
 (`fast_fragile_policy = 1`, `fast_fragile_by_stats = 1`, `fast_fragile_no_heal = 1`). Half-Elf
 Necromancer (race 1, class 4), seed 798380952, killed by "a fatal wound" (a cut) at game turn 93,910,
 CL6, DL2, max HP 41, 10,294 keys. The control arm `reborn-fastfrag-ctl` lives to the 100,000-turn cap.
 
-**One life, one start.** Everything here is a direction, not a rate (borg-reborn-rs RULES 14). The
+**One life, one start.** Everything here is a direction, not a rate (Parametrized-Borg RULES 14). The
 counterfactuals are branches of this one life, not independent games.
 
 ## Summary
@@ -265,22 +265,22 @@ Every alternative saves this life from 93,866 to 93,896. At HP 0 only a cure doe
 is enough, and the arm's own Borg then plays on to the cap (N14). After N14 the policy Borg is the
 same Borg that died. So the death is the single choice at 93,906, made by either #842 switch.
 
-## Defects (borg-reborn-rs; each a lead until the zoo measures it)
+## Defects (Parametrized-Borg; each a lead until the zoo measures it)
 
-- [borg-reborn-rs#926](https://github.com/diegoami/borg-reborn-rs/issues/926): at HP 0 and bleeding,
+- [Parametrized-Borg#926](https://github.com/diegoami/Parametrized-Borg/issues/926): at HP 0 and bleeding,
   Phase Door (`escape_instead`) or the heal ban replaces the cure that saves; "the next turn kills"
   counts neither the cut nor poison. Decisive here.
-- [borg-reborn-rs#927](https://github.com/diegoami/borg-reborn-rs/issues/927): attack on sight
+- [Parametrized-Borg#927](https://github.com/diegoami/Parametrized-Borg/issues/927): attack on sight
   comes before every cure; the #760 gate uses the mean target damage. Both arms.
-- [borg-reborn-rs#929](https://github.com/diegoami/borg-reborn-rs/issues/929): a missed throw is
+- [Parametrized-Borg#929](https://github.com/diegoami/Parametrized-Borg/issues/929): a missed throw is
   read as a shot into an unknown wall, and the guessed wall is the Borg's own grid (as in C). No effect
   on this death established.
 
 Not confirmed: "thrown oil targets the wrong square" (it did not: the engine rolled and missed),
 and "attack on sight repeats a failing attack" (the throw is a 79% kill each turn; its estimate
-includes the miss rate). Compare borg-reborn-rs#870, which concerns how point-blank throws are rated.
+includes the miss rate). Compare Parametrized-Borg#870, which concerns how point-blank throws are rated.
 
-## Repeat on borg-reborn-rs `track-p` (`e2d8919e`, 2026-11-22)
+## Repeat on Parametrized-Borg `track-p` (`e2d8919e`, 2026-11-22)
 
 The analysis above is of the zoo specimen `7f8c6b80`. `track-p` head `e2d8919e` is 242 commits ahead
 of it (main `b34196c5` is 137 ahead), and it ships `fast_fragile_policy = 1`,
@@ -307,4 +307,4 @@ That is not evidence that the defects are fixed. The code behind them is unchang
 
 The fast-fragile Phase Door now goes through the shared `phase_door` decision, with the landing test
 off by default (`fast_fragile_phase_landing = 0`), so at HP 0 it is still read. With the policy and
-the ban now shipped, borg-reborn-rs#926's path is in the default play of `track-p`.
+the ban now shipped, Parametrized-Borg#926's path is in the default play of `track-p`.

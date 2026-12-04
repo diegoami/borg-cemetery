@@ -1,6 +1,6 @@
 # Town winning-fight policy: selected validation
 
-Source task [reborn#788](https://github.com/diegoami/borg-reborn-rs/issues/788). Baseline `d7e58cdf1d9bc47655d4e476ab452816ff418935` includes accepted weighted-flight and Paladin-reserve changes; candidate `5f41b563be3f3e2d10345c255cbd4d208757ac04` adds the shared town policy. Frozen binary/profile identities and per-attempt applied parameters are recorded in [validation.json](validation.json), [control BUILD_ID](control-BUILD_ID) and [candidate BUILD_ID](candidate-BUILD_ID).
+Source task [reborn#788](https://github.com/diegoami/Parametrized-Borg/issues/788). Baseline `d7e58cdf1d9bc47655d4e476ab452816ff418935` includes accepted weighted-flight and Paladin-reserve changes; candidate `5f41b563be3f3e2d10345c255cbd4d208757ac04` adds the shared town policy. Frozen binary/profile identities and per-attempt applied parameters are recorded in [validation.json](validation.json), [control BUILD_ID](control-BUILD_ID) and [candidate BUILD_ID](candidate-BUILD_ID).
 
 Twelve fresh named attempts at100000 engine turns, each under `/tmp/angband-validation.lock`: Warrior101 (race0,class0), Mage102 (2,1), and the previously named Ranger807683971 (0,7). No local population arm. All12 reach the cap alive, with no game/harness failures and no natural deaths to export. Three separate default borg-rs smoke games reach their20000 caps alive and match accepted main keys/states/messages3/3; no smoke reference change.
 

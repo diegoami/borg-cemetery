@@ -1,6 +1,6 @@
 # The poison deaths of breadth-first on and off (trackp 1c071812)
 
-Source: borg-zoo#730, run [45121432449](https://github.com/diegoami/borg-zoo/actions/runs/45121432449): borg-reborn-rs trackp `1c071812`, arms `ctl` (shipped, `explore_breadth_first 1`) and `bfs0` (`explore_breadth_first 0`), classes-1800 full slice, 900 starts each, 100,000 turns. All 25 deaths were replayed from birth (keys match the zoo cells'); the dossiers are in [zoo-reborn-bfs-full-45121432449](../zoo-reborn-bfs-full-45121432449/README.md). This page lists the 7 poison deaths, the leading killer.
+Source: borg-zoo#730, run [45121432449](https://github.com/diegoami/borg-zoo/actions/runs/45121432449): Parametrized-Borg trackp `1c071812`, arms `ctl` (shipped, `explore_breadth_first 1`) and `bfs0` (`explore_breadth_first 0`), classes-1800 full slice, 900 starts each, 100,000 turns. All 25 deaths were replayed from birth (keys match the zoo cells'); the dossiers are in [zoo-reborn-bfs-full-45121432449](../zoo-reborn-bfs-full-45121432449/README.md). This page lists the 7 poison deaths, the leading killer.
 
 Report with each death's last recorded screens: https://claude.ai/artifact/VWWQhyKLZZbvoBxuHUStGm
 Play pack: `~/borg-play/bfs-full` (`./play.sh`).

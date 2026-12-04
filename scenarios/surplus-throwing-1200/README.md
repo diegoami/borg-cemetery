@@ -1,7 +1,7 @@
 # Surplus throwing weapons (#1200)
 
 Constructed encounters on the borg-rs core at
-[`9c8024ea4e7e82d9683609a62bacef43a4cd5a67`](https://github.com/diegoami/borg-reborn-rs/commit/9c8024ea4e7e82d9683609a62bacef43a4cd5a67).
+[`9c8024ea4e7e82d9683609a62bacef43a4cd5a67`](https://github.com/diegoami/Parametrized-Borg/commit/9c8024ea4e7e82d9683609a62bacef43a4cd5a67).
 The [recorded Mage](../mage-overweight-cursed-kit-9221204) and the separate
 [natural Priest checkpoint](../caster-rune-backlog-1169/priest-original.save.gz)
 supply the player state and saved RNG. The author clears existing monsters,

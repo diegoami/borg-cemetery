@@ -43,7 +43,7 @@ def create(dataset,source,runtime,artifact,root=ROOT):
             config.parent.mkdir(exist_ok=True)
             if config.exists() and config.read_text()!=text:raise ValueError('effective borg configuration changed')
             if not config.exists():config.write_text(text)
-            recipe=dict(schema='borg-cemetery/native-death-recipe@1',start='birth',repository='diegoami/borg-reborn-rs',
+            recipe=dict(schema='borg-cemetery/native-death-recipe@1',start='birth',repository='diegoami/Parametrized-Borg',
                 source_commit=identity['git_rev'],source_sha256=identity['source_sha256'],binary_sha256=identity['binary_sha256'],
                 seed=identity['seed'],race_idx=record['terminal']['race_idx'],class_idx=record['terminal']['class_idx'],turn_cap=100000,flags='menu',
                 environment=dict(BORG_CORE='reborn'),record=ref(records[0]),borg_txt=ref(config),profile=ref(shared/'profile.txt'),runtime=ref(runtime_path),

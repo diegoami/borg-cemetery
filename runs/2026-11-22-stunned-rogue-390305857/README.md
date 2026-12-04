@@ -3,15 +3,15 @@
 Investigation of one natural death from borg-zoo run
 [44950087466](https://github.com/diegoami/borg-zoo/actions/runs/44950087466)
 (experiment `reborn-fast-fragile-big`, borg-zoo#596). The arm is `reborn-fastfrag-stats-ban`.
-Specimen `4.2.6-reborn-rust-fast-fragile-7f8c6b80`, borg-reborn-rs
-[`7f8c6b80`](https://github.com/diegoami/borg-reborn-rs/commit/7f8c6b80a617eba3a6f2b83e4ba9d45b7b552b73),
+Specimen `4.2.6-reborn-rust-fast-fragile-7f8c6b80`, Parametrized-Borg
+[`7f8c6b80`](https://github.com/diegoami/Parametrized-Borg/commit/7f8c6b80a617eba3a6f2b83e4ba9d45b7b552b73),
 core `borg-rs` (`borg-core/`). Dossier:
 [D-85f1e458d8e9](../../deaths/D-85f1e458d8e94776e211db55dc21245ca194088014efe6f5734226c431fd9679/README.md)
 (imported by borg-cemetery#109; the link resolves once that PR is merged).
 
 **The game:** Gnome Rogue (race 4, class 6), killed by a blue yeek at game turn 78,878. CL5, DL1 (max DL2), 35 max HP, 10,095 keys. The control arm `reborn-fastfrag-ctl` plays the same key stream, and so does `main-ed52fec1 / reborn-alpha1-shipped`. The fast-fragile policy does not act here.
 
-The engine is upstream Angband `574b618c`. Every game rule below is cited in `engine/angband/` at that commit. Every Borg rule is cited in borg-reborn-rs `borg-core/src/` at `7f8c6b80`, with the line at the track-p head `e2d8919e` where it moved.
+The engine is upstream Angband `574b618c`. Every game rule below is cited in `engine/angband/` at that commit. Every Borg rule is cited in Parametrized-Borg `borg-core/src/` at `7f8c6b80`, with the line at the track-p head `e2d8919e` where it moved.
 
 ## Reproduction
 
@@ -193,11 +193,11 @@ No line mentioning stun changed in those commits. Seed 390305857 on a track-p bu
 
 ## Issues
 
-All four are in borg-reborn-rs, labelled `bug`, with no track (the owner chooses). Every threshold in them is a hypothesis (RULES 14).
-- [diegoami/borg-reborn-rs#949](https://github.com/diegoami/borg-reborn-rs/issues/949): stun is not in `BI_TODAM`/`BI_TOHIT`, and the race has no stun gate (§1, §2).
-- [diegoami/borg-reborn-rs#950](https://github.com/diegoami/borg-reborn-rs/issues/950): "You fail to harm" is not parsed, so 28 zero-damage blows never change the estimate (§2).
-- [diegoami/borg-reborn-rs#951](https://github.com/diegoami/borg-reborn-rs/issues/951): "winning" pre-empts every heal, escape and stun cure until HP is inside one maximum blow (§3, §5). Related to #910.
-- [diegoami/borg-reborn-rs#952](https://github.com/diegoami/borg-reborn-rs/issues/952): #483's rising hold keeps the fleeing Borg on the down staircase. It is #753's loop with no exception for this hold (§4).
+All four are in Parametrized-Borg, labelled `bug`, with no track (the owner chooses). Every threshold in them is a hypothesis (RULES 14).
+- [diegoami/Parametrized-Borg#949](https://github.com/diegoami/Parametrized-Borg/issues/949): stun is not in `BI_TODAM`/`BI_TOHIT`, and the race has no stun gate (§1, §2).
+- [diegoami/Parametrized-Borg#950](https://github.com/diegoami/Parametrized-Borg/issues/950): "You fail to harm" is not parsed, so 28 zero-damage blows never change the estimate (§2).
+- [diegoami/Parametrized-Borg#951](https://github.com/diegoami/Parametrized-Borg/issues/951): "winning" pre-empts every heal, escape and stun cure until HP is inside one maximum blow (§3, §5). Related to #910.
+- [diegoami/Parametrized-Borg#952](https://github.com/diegoami/Parametrized-Borg/issues/952): #483's rising hold keeps the fleeing Borg on the down staircase. It is #753's loop with no exception for this hold (§4).
 
 ## Files
 

@@ -1,7 +1,7 @@
 # Dunadan Priest 399497898: trapped in a worm lattice on DL1, and the "fight your way out" policy
 
 One named case, one life. Every replay below is a branch of the same game, not a sample
-(borg-reborn-rs RULES 12, 14). The owner watched the replay from game turn 65000 and judged:
+(Parametrized-Borg RULES 12, 14). The owner watched the replay from game turn 65000 and judged:
 "its only chance was to go southwest and fight its way out through the worms; instead it went
 north and stayed trapped there until it died". This study checks that reading against the map,
 the Borg's own decisions and the engine, plays the alternative on the exact game, and states
@@ -25,21 +25,21 @@ the owner's policy as a rule.
    81 bites. The policy should therefore be "against slow erratic breeders, never retreat:
    hold, or cut the real path out".
 5. The #758 Recall refusal was moot: the priest **had no Word of Recall** after turn 45022.
-   The forecast does mis-model slow poison-biting breeders (borg-reborn-rs #876, #880).
+   The forecast does mis-model slow poison-biting breeders (Parametrized-Borg #876, #880).
 
-**Issues.** borg-reborn-rs [#882](https://github.com/diegoami/borg-reborn-rs/issues/882)
-(the policy, below), [#881](https://github.com/diegoami/borg-reborn-rs/issues/881) (the flight
-plans through unknown grids), [#883](https://github.com/diegoami/borg-reborn-rs/issues/883)
+**Issues.** Parametrized-Borg [#882](https://github.com/diegoami/Parametrized-Borg/issues/882)
+(the policy, below), [#881](https://github.com/diegoami/Parametrized-Borg/issues/881) (the flight
+plans through unknown grids), [#883](https://github.com/diegoami/Parametrized-Borg/issues/883)
 (Heroism recast below CL20). The Recall forecast is already
-[#876](https://github.com/diegoami/borg-reborn-rs/issues/876) and
-[#880](https://github.com/diegoami/borg-reborn-rs/issues/880).
+[#876](https://github.com/diegoami/Parametrized-Borg/issues/876) and
+[#880](https://github.com/diegoami/Parametrized-Borg/issues/880).
 
 ## The case
 
 | | |
 |---|---|
 | zoo run | [44924461733](https://github.com/diegoami/borg-zoo/actions/runs/44924461733), experiment `reborn-confusion-837-small` (borg-zoo#581), suite `classes-1800-small`, start 76 of `toolkit/originals-20261108/starts.json`. **Not** run 44936494812: that is the medium tier (starts 91–360) and has no seed 399497898 (it holds the CL3 Mage 461220874 cited in question 7). |
-| specimen | `4.2.6-reborn-rust-confusion-da097a76`: borg-reborn-rs `da097a764239c64cdcdd0fb469d5a05577a6823e` (main `12c4ce7c` plus #837's confusion settings), shipped `harness/borg.txt`, scary list `9766d882…` |
+| specimen | `4.2.6-reborn-rust-confusion-da097a76`: Parametrized-Borg `da097a764239c64cdcdd0fb469d5a05577a6823e` (main `12c4ce7c` plus #837's confusion settings), shipped `harness/borg.txt`, scary list `9766d882…` |
 | core | **borg-rs** (`borg-core/`): the profiles set `borg_reborn_core = borg-rs` (borg-zoo `catalogue/profiles.json`, `reborn-confusion-*`); cell `harness_kind: borg-rs`. Not `BORG_CORE=reborn`. |
 | arms that died | `reborn-confusion-clw_walk` and `reborn-confusion-csw`, with the same play hash `dde95ceb…`: one game. `ctl` (`f9374a2b…`) and `stuck` (`a9c8f917…`) reached the cap alive. |
 | character | Dunadan Priest (race 8, class 3), seed 399497898, cap 100,000 game turns, exact turns, menu letters |
@@ -52,7 +52,7 @@ key (`f9374a2b…`, [evidence/hashes.txt](evidence/hashes.txt)). The first diffe
 for the confusion where `ctl` attacks. The death comes 16,000 turns and several dungeon visits
 later. The confusion settings changed which game was played; they are not part of how this one ended.
 
-**Reproduction (verified).** borg-reborn-rs `da097a76` was built here (`harness/build.sh`, clean,
+**Reproduction (verified).** Parametrized-Borg `da097a76` was built here (`harness/build.sh`, clean,
 source hash `cba81bd0…` = the zoo's). The zoo cell's invocation, from birth, gives `keys.log`,
 `messages.log` and `state.log` byte-identical to the zoo artifact `deaths-…-5` (hashes in
 [evidence/hashes.txt](evidence/hashes.txt)). The binary hash differs (rustc 1.97 here, 1.100 in the zoo).
@@ -60,7 +60,7 @@ source hash `cba81bd0…` = the zoo's). The zoo cell's invocation, from birth, g
 ## How the map was read: a diagnostic build
 
 The harness terminal is a fixed 80×24 screen, so a copy of the source got a diagnostic-only patch,
-[tools/diagnostic.patch](tools/diagnostic.patch). It was never committed to borg-reborn-rs and is
+[tools/diagnostic.patch](tools/diagnostic.patch). It was never committed to Parametrized-Borg and is
 never a measured build. It:
 - at the stop (`-keys N`), writes the whole level from the engine (truth) and from the player's
   knowledge (`player->cave`), every monster, the pack with true item kinds, HP, SP and the poison
@@ -226,7 +226,7 @@ monsters; modelled contact exposure 21–442 HP during 34 world ticks".
   more Scrolls of Word of Recall"). The pack dump at 62892 and 66572 has none: true kinds,
   `GEAR` lines of the map dump. The forecast `flight_recall_survivable` runs inside
   `borg_recall_for_flight` before `borg_recall` looks for a scroll (borg_escape.rs:101–107), so
-  every refusal was moot. The parallel study for borg-reborn-rs #876
+  every refusal was moot. The parallel study for Parametrized-Borg #876
   (`studies/recall-breeders-876` on branch `claude/borg-flight-recall-breeder-r5b73d`) found the
   same: forcing the check open replays the same game key for key. The unread scrolls in the pack
   were Light and Treasure Detection, and the unknown potion was Sleep. There was no escape item
@@ -372,7 +372,7 @@ Against the evidence:
   - `caution_breeder_avoid` with `caution_breeder_avoid_fight_through` (layer 4,
     harness/borg.txt:1159, 1168), which played the way out here;
   - `caution_breeder_exit` (layer 5, borg_caution.rs:3779), written for the dead-end worm room of
-    borg-reborn-rs #544;
+    Parametrized-Borg #544;
   - `caution_slow_crowd_exit`.
 
   What they lack: unknown grids are passable in the flight route, retreat and back-up stay
@@ -386,7 +386,7 @@ Against the evidence:
 **In this specimen's runs:**
 - the CL3 Human Mage 461220874 (run 44936494812, csw arm) died to white worm masses' poison at
   turn 18520, after 58 retreats or back-ups and 23 Recall refusals for the same POISON reason.
-  See borg-reborn-rs #878 and #880 and the case on cemetery branch `claude/trusting-turing-puk2no`;
+  See Parametrized-Borg #878 and #880 and the case on cemetery branch `claude/trusting-turing-puk2no`;
 - the Human Ranger 129607500's "poison" (small tier, `stuck` arm) was a **white jelly**, not a
   breeder.
 
@@ -397,7 +397,7 @@ Against the evidence:
   "Retreating to" and 204–478 "Scary guy" notes.
 - `runs/2026-11-19-reborn-614-leave-priest-592068863` (D-5153ba00…) is the same mechanism with
   mice: 172 back-ups undid a 162-round flight.
-- In the historical borg-reborn-rs archive, 177 of 2,378 deaths (7.4%) were breeders: mice 132,
+- In the historical Parametrized-Borg archive, 177 of 2,378 deaths (7.4%) were breeders: mice 132,
   white worms 30, lice 12. 166 of them were on DL1
   (`statistics/sources/reborn-historical.snapshot.json`).
 

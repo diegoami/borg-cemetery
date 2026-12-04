@@ -1,6 +1,6 @@
 # The 22 starts that died on main ab775d48 and not on ed52fec1
 
-Source: borg-zoo#609 (tonight's test of borg-reborn-rs main `ab775d48`, shipped settings, classes-1800, 100,000 turns), runs 44944038357 (medium), 44944061084 (big), 44944083365 (full). Selection: the starts dead on `ab775d48` that reach the cap on `ed52fec1` (borg-zoo#601). Every death replays from birth with keys matching the zoo cell; dossiers exported with `scripts/import_zoo_deaths.py`.
+Source: borg-zoo#609 (tonight's test of Parametrized-Borg main `ab775d48`, shipped settings, classes-1800, 100,000 turns), runs 44944038357 (medium), 44944061084 (big), 44944083365 (full). Selection: the starts dead on `ab775d48` that reach the cap on `ed52fec1` (borg-zoo#601). Every death replays from birth with keys matching the zoo cell; dossiers exported with `scripts/import_zoo_deaths.py`.
 
 Report with each death's last 50 screens: https://claude.ai/artifact/UEdmGqyAecu3M3qGtJR9Yi
 Play pack: `~/borg-play/main-ab775d48-newly-killed` (`./play.sh`).

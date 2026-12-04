@@ -3,8 +3,8 @@
 Investigation of one death of the `reborn-fastfrag-stats-ban` arm of borg-zoo run
 [44950087466](https://github.com/diegoami/borg-zoo/actions/runs/44950087466)
 (experiment `reborn-fast-fragile-big`, [borg-zoo#596](https://github.com/diegoami/borg-zoo/issues/596),
-specimen `4.2.6-reborn-rust-fast-fragile-7f8c6b80`, borg-reborn-rs
-[`7f8c6b80`](https://github.com/diegoami/borg-reborn-rs/commit/7f8c6b80a617eba3a6f2b83e4ba9d45b7b552b73)).
+specimen `4.2.6-reborn-rust-fast-fragile-7f8c6b80`, Parametrized-Borg
+[`7f8c6b80`](https://github.com/diegoami/Parametrized-Borg/commit/7f8c6b80a617eba3a6f2b83e4ba9d45b7b552b73)).
 Dossier: [D-87e4851831ce](../../deaths/D-87e4851831ce1b7c8ac10bf7f6714bf48a1487eda3f1e042c9ad5da080fb799f/README.md);
 run page: [runs/2026-11-22-fastfrag-stats-ban](../../runs/2026-11-22-fastfrag-stats-ban/README.md)
 (both arrive with borg-cemetery#109, on which this study is stacked).
@@ -16,7 +16,7 @@ borg-rs`, `borg-core/` at `7f8c6b80`). Arm settings on top of the shipped `harne
 control arm (`reborn-fastfrag-ctl`) lives to the 100,000-turn cap.
 
 **One life, one start.** Every counterfactual below continues the same game. It shows what
-this game needed, not a rate (RULES 12/14 of borg-reborn-rs). Thresholds named below are
+this game needed, not a rate (RULES 12/14 of Parametrized-Borg). Thresholds named below are
 hypotheses until borg-zoo measures them.
 
 ## In short
@@ -32,7 +32,7 @@ hypotheses until borg-zoo measures them.
 - **The ghost also prices the real way out.** The true route to the only known staircase
   (33 steps, north-west along row 11) passes the ghost's square, where the danger map reads
   79–172. The weighted flight instead takes a 36-step route east past the jelly and on through
-  squares it has never seen. In the true map they are granite (borg-reborn-rs#881's phantom route).
+  squares it has never seen. In the true map they are granite (Parametrized-Borg#881's phantom route).
 - **The jelly was never attacked.** Next to it, `borg_caution` retreats before `borg_attack`
   runs. Two squares away, nothing reaches: no arrows (spent at 79,741), and the Magic Missile
   wand is unidentified, and unknown wands are never aimed (`BF_WAND_UNKNOWN => 0`). Melee kills
@@ -51,7 +51,7 @@ hypotheses until borg-zoo measures them.
   `classes-1800-big/4.2.6-reborn-rust-fast-fragile-7f8c6b80/reborn-fastfrag-stats-ban/829474344`
   (keys, messages and state logs, the full `trace-core.jsonl` of 9,402 thinks, `user/borg.txt`).
   Its log hashes equal the dossier's `record.json`.
-- **Build:** borg-reborn-rs `7f8c6b80`, `BORG_IMPL=rust harness/build.sh` (engine
+- **Build:** Parametrized-Borg `7f8c6b80`, `BORG_IMPL=rust harness/build.sh` (engine
   `574b618c`), with the zoo's own binary from artifact `build-4.2.6-reborn-rust-fast-fragile-7f8c6b80`
   (sha256 `6098359c…`, the dossier's) put in `build/rust/game/angband`. A local rustc 1.97
   build (`a13e411c…`) plays the same three streams.
@@ -77,7 +77,7 @@ hypotheses until borg-zoo measures them.
 - **Control** from birth, the same way: the cap (100,000 turns, CL7, DL3), 19,450 keys,
   keys.log `689e1ca56038…`, the control cell's `play_sha256`.
 - **Counterfactual build:** `tools/cf-hook.patch` on `7f8c6b80` (scratch only, never
-  committed to borg-reborn-rs). With `BORG_CF="TURN:hex keys;…"` it queues the given keys at
+  committed to Parametrized-Borg). With `BORG_CF="TURN:hex keys;…"` it queues the given keys at
   the first think at or after TURN, in place of that think, then lets the Borg go on with its
   memory intact. With `DUMP` it writes the Borg's map, pack, stair lists, flow costs, danger map,
   monster records and, for this analysis only, the engine's true map and monsters. With
@@ -210,8 +210,8 @@ twice per player turn: two touches a turn, as the log shows.
 - **Why through the square next to an immobile monster.** The weighted route does count the
   jelly's reach: every square entered costs its `borg_danger`. But that is only about 2.9
   steps at HP 96, cheaper than the north-west corridor priced by the ghost and cheaper than the
-  98-step known detour. Unknown squares count as floor in a flight (`spread_blocked`, borg-reborn-rs#881),
-  so the route east "through" rock is only 36. The clean-path check (borg-reborn-rs#743/borg-reborn-rs#751, mode 3,
+  98-step known detour. Unknown squares count as floor in a flight (`spread_blocked`, Parametrized-Borg#881),
+  so the route east "through" rock is only 36. The clean-path check (Parametrized-Borg#743/borg-reborn-rs#751, mode 3,
   `weighted_route`, `borg_flow_stairs.rs:181-232`) does not refuse it. A blocker's danger is
   measured **at the Borg's own square** (`dangerous_path_blocker`, `borg_flow_stairs.rs:620-624`).
   The Borg flows only from (13,94) or (14,94), where a `NEVER_MOVE` monster two columns away
@@ -238,8 +238,8 @@ twice per player turn: two touches a turn, as the log shows.
   `attack_fast_monster_distance` 2). But every attack scores 0 (trace at 96,650, all 129
   candidates `nonpositive_return`): melee needs a neighbour, `BF_LAUNCH` has no arrows (the last
   of 289 shots went at 79,741), and the three wands are unidentified (Rusty, Steel, Gold).
-  `BF_ROD_UNKNOWN | BF_WAND_UNKNOWN => 0` (`borg_fight_attack.rs:4511`); since borg-reborn-rs#470 an unaware
-  device is never used (borg-reborn-rs#918). The ranger casts nothing at range at CL8.
+  `BF_ROD_UNKNOWN | BF_WAND_UNKNOWN => 0` (`borg_fight_attack.rs:4511`); since Parametrized-Borg#470 an unaware
+  device is never used (Parametrized-Borg#918). The ranger casts nothing at range at CL8.
 - **Why scary.** The jelly is not scary. A `NEVER_MOVE` monster never is with
   `caution_scary_stand` 1, and it is not on the list. Danger 36 makes it worth stepping away
   from (> HP/3). The flight that brings the Borg back belongs to the ghost soldier.
@@ -316,21 +316,21 @@ at least 10 times in the last 120 thinks. Beyond worm and kobold cases, the hits
 | case | character | killer | the alternation | note |
 |---|---|---|---|---|
 | this one | Half-Troll Ranger 829474344, `7f8c6b80` | poison (white jelly) | `borg_caution` `4` / `borg_flow_stair_both` `6`, 51 in 120 | |
-| [D-5a494c5be113](../../deaths/D-5a494c5be11353382590b2d0af92832c0a8c1bb14175de602d418952b5398fa7/README.md) (and its repeats D-96f16297bf24, D-ecd3c22b08b0) | Half-Troll Ranger 214960633, `e8b3acfd`/`fde8025a` | a grey mold | `borg_caution` `2`/`1` / `borg_flow_dark` `8`/`9`, 51 in 120, at HP 0–3 next to a down staircase | borg-reborn-rs#753 (closed): the rising hold on a down staircase |
+| [D-5a494c5be113](../../deaths/D-5a494c5be11353382590b2d0af92832c0a8c1bb14175de602d418952b5398fa7/README.md) (and its repeats D-96f16297bf24, D-ecd3c22b08b0) | Half-Troll Ranger 214960633, `e8b3acfd`/`fde8025a` | a grey mold | `borg_caution` `2`/`1` / `borg_flow_dark` `8`/`9`, 51 in 120, at HP 0–3 next to a down staircase | Parametrized-Borg#753 (closed): the rising hold on a down staircase |
 | [validation D0007-rust-seed1050](../../validation/borg-reborn-rs/native-controls/deaths/D0000-q13eeaebe421d34585c93b498421b554fc6c8b973281fea66a0c1f5c0cd3e8fdd/report.md) (and its repeats) | Dwarf Paladin 1050, harness full suite | a grey mold | `borg_caution` `9` (danger 16) / `borg_flow_stair_both` `1`, HP 6 | raw logs not retained |
 | [validation D0010-rust-seed1074](../../validation/borg-reborn-rs/native-controls/deaths/D0000-qee65e8edbd3bf8644d1fcfb458398ce992a214938cee66b5bb482b5e24b17fe9/report.md) (and its repeats) | Human Ranger 1074, harness full suite | poison | `borg_caution` `4` (danger 32) / `borg_flow_stair_both` `6`, HP 7 → 0 | the same signature as this case; the monster is not known (raw logs not retained) |
 
 The nearest non-immobile case: Human Ranger 526144893
 ([D-48dad39005b6](../../deaths/D-48dad39005b695e64239bf8f67c748f49e3174628292cb0a576a7b41dd2f4cac/README.md),
 `e8b3acfd`, zoo run 44738419997) dies of poison in a `borg_caution` `4` / `borg_flow_dark` `6`
-loop against white worm masses (breeders that move; compare borg-reborn-rs#876, borg-reborn-rs#882). These
+loop against white worm masses (breeders that move; compare Parametrized-Borg#876, Parametrized-Borg#882). These
 are leads from trace signatures, not a count: repeats of one start are not independent, and
 the seed 1050/1074 monsters are not confirmed.
 
 ## On track-p
 
 Everything above ran on `7f8c6b80`, the build the zoo cell played. `track-p` at
-[`e2d8919e`](https://github.com/diegoami/borg-reborn-rs/commit/e2d8919e8aa314b8a3622b90bf0b1be7958bdfd4)
+[`e2d8919e`](https://github.com/diegoami/Parametrized-Borg/commit/e2d8919e8aa314b8a3622b90bf0b1be7958bdfd4)
 (2026-11-22, 242 commits after `7f8c6b80`; it contains all of `main` at `b34196c5`, which is
 137 commits after it) was built (`BORG_IMPL=rust harness/build.sh`, source sha256
 `453451d4…`) and the start replayed from birth the same way. The borg.txt is `track-p`'s
@@ -364,23 +364,23 @@ Recall forecast, not in the retreat, escape or heal choice. Placing the `track-p
 exact situation would need the 95,170 save loaded into a fresh Borg. That Borg would not carry
 the ghost record, so it was not run.
 
-## Defects filed in borg-reborn-rs
+## Defects filed in Parametrized-Borg
 
 Each issue links back here. The track is left to the owner, and every threshold is a
 hypothesis (RULES 14).
 
-- borg-reborn-rs#930 — a monster that wakes out of view and is seen elsewhere gets a second
+- Parametrized-Borg#930 — a monster that wakes out of view and is seen elsewhere gets a second
   record; the first stays asleep forever (the ghost soldier: scary level and a priced corridor).
-- borg-reborn-rs#931 — the stair flight passes next to an immobile monster: the clean-path
-  check measures a blocker's danger at the Borg's square, not at the path's (see also borg-reborn-rs#881 for
+- Parametrized-Borg#931 — the stair flight passes next to an immobile monster: the clean-path
+  check measures a blocker's danger at the Borg's square, not at the path's (see also Parametrized-Borg#881 for
   the route through unknown rock).
-- borg-reborn-rs#932 — retreat and stair flight undo each other every turn with no breaker
+- Parametrized-Borg#932 — retreat and stair flight undo each other every turn with no breaker
   (132 touches).
-- borg-reborn-rs#933 — no attack on an immobile monster that blocks the route: the retreat
-  pre-empts melee, and an unknown wand is never aimed (see borg-reborn-rs#918).
-- borg-reborn-rs#934 — accumulated poison is never weighed: cures are spent inside the loop,
-  CLW is drunk against poison, and Phase Door is never considered (see borg-reborn-rs#916).
-- borg-reborn-rs#935 — a ranger out of arrows for 17,000 game turns with 2,516 gold, no Recall
+- Parametrized-Borg#933 — no attack on an immobile monster that blocks the route: the retreat
+  pre-empts melee, and an unknown wand is never aimed (see Parametrized-Borg#918).
+- Parametrized-Borg#934 — accumulated poison is never weighed: cures are spent inside the loop,
+  CLW is drunk against poison, and Phase Door is never considered (see Parametrized-Borg#916).
+- Parametrized-Borg#935 — a ranger out of arrows for 17,000 game turns with 2,516 gold, no Recall
   and no way up.
 
 ## Files
@@ -391,7 +391,7 @@ hypothesis (RULES 14).
 | `cf-summary.tsv` | the counterfactuals: `BORG_CF`, first differing line, outcome |
 | `tools/zoorun.sh` | start the game as borg-zoo does (`GAME` = the build's `game/` directory) |
 | `tools/cf.sh` | one counterfactual (`CF_WORK` holds the cell bundle in `d/` and the factual replay in `replay/`) |
-| `tools/cf-hook.patch` | the scratch `BORG_CF` hook on `borg-core/src/borg.rs` at `7f8c6b80` (not for borg-reborn-rs) |
+| `tools/cf-hook.patch` | the scratch `BORG_CF` hook on `borg-core/src/borg.rs` at `7f8c6b80` (not for Parametrized-Borg) |
 | `tools/route.py`, `tools/maps.py` | routes on the dumped maps; the A1 key script |
 | `tools/loop_table.py` | the loop table from a run directory with `trace-core.jsonl` |
 | `tools/osc.py` | the pattern scan of question 7 (run from the repository root) |
@@ -405,4 +405,4 @@ hypothesis (RULES 14).
 Not checked: the five unknown potion flavours were never tried. From the Borg's pickup notes,
 Metallic Red is Berserk Strength and Oily Yellow is Slime Mold Juice; the others are not
 determined. The `danger 72` at 95,170, while the jelly was still asleep, is reported, not
-explained. The ascent that never happened (borg-reborn-rs#935) is described from the notes, not diagnosed.
+explained. The ascent that never happened (Parametrized-Borg#935) is described from the notes, not diagnosed.

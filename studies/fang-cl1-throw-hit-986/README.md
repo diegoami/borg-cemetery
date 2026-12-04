@@ -1,13 +1,13 @@
-# Fang at CL1: the oil's hit chance against the engine's (borg-reborn-rs#986)
+# Fang at CL1: the oil's hit chance against the engine's (Parametrized-Borg#986)
 
-What was asked (borg-reborn-rs [#986](https://github.com/diegoami/borg-reborn-rs/issues/986)):
+What was asked (Parametrized-Borg [#986](https://github.com/diegoami/Parametrized-Borg/issues/986)):
 two deaths against Fang, Farmer Maggot's Dog (speed +20) at CL1, from zoo run
 [45028029063](https://github.com/diegoami/borg-zoo/actions/runs/45028029063). In both the
 fight race said "winning" while the oil missed. Is the hit chance the race uses for thrown oil
 the engine's? Does "2.000 turns to kill" assume every throw hits? Does #929's guessed wall on
 the Borg's own grid change these fights?
 
-**Two starts, one game each.** These are anecdotes, not rates (borg-reborn-rs RULES 14, 20).
+**Two starts, one game each.** These are anecdotes, not rates (Parametrized-Borg RULES 14, 20).
 
 ## Answer
 
@@ -27,7 +27,7 @@ the Borg's own grid change these fights?
 
 ## Builds and reproduction (verified)
 
-- **Build:** borg-reborn-rs track-p `4b2c2fcf913e352ebd7bef5f16a531e8fc50d92a`,
+- **Build:** Parametrized-Borg track-p `4b2c2fcf913e352ebd7bef5f16a531e8fc50d92a`,
   `BORG_IMPL=rust harness/build.sh`, borg-rs core.
 - **Settings:** the shipped `harness/borg.txt` with the zoo arm `reborn-head-shipped`
   (`borg_reborn_core = borg-rs`, `borg_reborn_errand = none`). The zoo's `config_text`
@@ -109,9 +109,9 @@ are right, but for the Druid only one throw was at Fang. The others were at a wh
   - Fang lost 9 HP to the one hit and regenerated about 1 HP.
 - **The Druid** logged 16 fight-race lines against Fang, all "not winning" (3.000 turns at
   HP 9–13). Its one throw at Fang came from another planner. The rest of that fight is the
-  flight and `Refusing flight Recall` (51 times, borg-reborn-rs#758).
+  flight and `Refusing flight Recall` (51 times, Parametrized-Borg#758).
 
-## 3. borg-reborn-rs#929: the guessed wall on the Borg's own grid
+## 3. Parametrized-Borg#929: the guessed wall on the Borg's own grid
 
 - After each miss, `borg_target_unknown_wall` (`borg-core/src/borg_projection.rs`) logged
   `Guessing wall (50,87) near target (51,88)`, with the Borg at (50,87). That is 5 times for the

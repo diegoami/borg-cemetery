@@ -1,15 +1,15 @@
-# Device requirements count devices: switch trials (borg-reborn-rs#1688, #1694)
+# Device requirements count devices: switch trials (Parametrized-Borg#1688, #1694)
 
-Counterfactual replays for two borg-reborn-rs Track P switches. Each arm loads a
+Counterfactual replays for two Parametrized-Borg Track P switches. Each arm loads a
 private copy of a save retained here and plays 90,000 game turns with the save's
 engine RNG (`keep-load-rng`). The arms differ only in one setting. They are
 alternative continuations of the same lives, **not independent samples**, and
-claim no improvement (borg-reborn-rs RULES 14): borg-zoo measures that.
+claim no improvement (Parametrized-Borg RULES 14): borg-zoo measures that.
 
-| PR | Switch | Build (`diegoami/borg-reborn-rs`, clean tree) |
+| PR | Switch | Build (`diegoami/Parametrized-Borg`, clean tree) |
 |---|---|---|
-| [#1692](https://github.com/diegoami/borg-reborn-rs/pull/1692) (#1688) | `town_device_detect_devices`: the detection device row asks for one charged device, not 5 charges | `3e39f0458e916c93eb6d0f8e0ff52f45e2f26ea6` ([1692/BUILD_ID](1692/BUILD_ID)) |
-| [#1695](https://github.com/diegoami/borg-reborn-rs/pull/1695) (#1694) | `town_device_rows_devices`: the attack, escape and control rows do the same | `4ecca494598ab5e3b0085ced9e31f6c9600542a7` ([1695/BUILD_ID](1695/BUILD_ID)) |
+| [#1692](https://github.com/diegoami/Parametrized-Borg/pull/1692) (#1688) | `town_device_detect_devices`: the detection device row asks for one charged device, not 5 charges | `3e39f0458e916c93eb6d0f8e0ff52f45e2f26ea6` ([1692/BUILD_ID](1692/BUILD_ID)) |
+| [#1695](https://github.com/diegoami/Parametrized-Borg/pull/1695) (#1694) | `town_device_rows_devices`: the attack, escape and control rows do the same | `4ecca494598ab5e3b0085ced9e31f6c9600542a7` ([1695/BUILD_ID](1695/BUILD_ID)) |
 
 Both builds include the review fix of #1692: a device row takes what the engine's
 charge split gives a part of a stack, and a rod counts only when ready now.
@@ -21,7 +21,7 @@ charge split gives a part of a stack, and a rod counts only when ready now.
 | `mage.save` | [Gnome Mage, turn 2,706,814](../../incidents/2026-12-01-watch-gnome-mage-snaga-2710105/) (`Borg261201093957-predeath.save`) | `0c1f661d6780644d299fcb38ac8dc859a4098cfdb84f2d32a8efe3263392ce1a` |
 | `priest.save` | [Half-Elf Priest, turn 532,580](../../incidents/2026-12-01-watch-half-elf-priest-weight-cleanup-532580/) (`Borg261201003013.save`) | `71a09c353ed6f0803e3561179f5638c92fd789919157fd174bdce97c9892fd23` |
 
-From a borg-reborn-rs worktree at the build, after
+From a Parametrized-Borg worktree at the build, after
 `BORG_IMPL=rust harness/build.sh`, with the save copied into `$SAVES`:
 
 ```sh

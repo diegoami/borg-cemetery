@@ -32,7 +32,7 @@ jobs:
           PY
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          repository: diegoami/borg-reborn-rs
+          repository: diegoami/Parametrized-Borg
           ref: ${{ steps.target.outputs.commit }}
           path: target-borg
           persist-credentials: false

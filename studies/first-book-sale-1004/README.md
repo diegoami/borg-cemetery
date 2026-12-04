@@ -1,7 +1,7 @@
-# A Ranger and a Rogue sell their first spellbook at CL1 (borg-reborn-rs#1004)
+# A Ranger and a Rogue sell their first spellbook at CL1 (Parametrized-Borg#1004)
 
-Built from borg-reborn-rs `task/1004-ranger-first-book`, commit
-[`7b83dd11`](https://github.com/diegoami/borg-reborn-rs/commit/7b83dd11cffb878dc7a85a05bdcb3cd8fd4a6cad):
+Built from Parametrized-Borg `task/1004-ranger-first-book`, commit
+[`7b83dd11`](https://github.com/diegoami/Parametrized-Borg/commit/7b83dd11cffb878dc7a85a05bdcb3cd8fd4a6cad):
 track-p `6bc4de1d` plus `town_book_lookahead_levels`, compiled and shipped at 0. Core: borg-rs. Settings: the
 shipped `harness/borg.txt` plus the zoo arm `reborn-head-shipped` overrides (`tools/run.sh`). Each
 `arms/*/borg.txt` is the file the run used.
@@ -20,7 +20,7 @@ until borg-zoo measures it.
 
 ## Runs (`summary.tsv`)
 - **def, at 0 (today):**
-  - The named start 1895660873, from borg-reborn-rs#985, sells Lesser Charms at turn 221 and dies of
+  - The named start 1895660873, from Parametrized-Borg#985, sells Lesser Charms at turn 221 and dies of
     poison at 16670. This is the zoo's game, `31c994254ecdb188`.
   - Seeds 11, 22 and 33, Rogue (class 6) and Ranger (class 7): all six sell their first book on the first
     visit, at turns 161–411.
@@ -35,9 +35,9 @@ until borg-zoo measures it.
 - The death rate. The changed game of 1895660873 is one start: the switch keeps the book, which changes
   every later event.
 
-## Added after the review of borg-reborn-rs#1019
+## Added after the review of Parametrized-Borg#1019
 
-The 27 short starts were played on track-p `6bc4de1d`, before the switch existed. The Paladin and Max SP runs were played on borg-reborn-rs
+The 27 short starts were played on track-p `6bc4de1d`, before the switch existed. The Paladin and Max SP runs were played on Parametrized-Borg
 `0de39a27`, which plays the same game as track-p at 0. All are local direction numbers (RULES 20).
 
 - **`classes-short.tsv`:** the 27 short starts behind "Rogues and Rangers 6 of 6, the other seven classes 0 of 21". Each played 3,000
