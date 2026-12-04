@@ -153,6 +153,13 @@ class SuiteTest(unittest.TestCase):
         actual = s.run_suite(self.path, self.root, self.root / 'comparison', adapter=FakeAdapter())
         expected = copy.deepcopy(actual)
         self.assertEqual(s.verify_results(actual, expected), 4)
+        legacy = copy.deepcopy(expected)
+        for field in ('requested_runtime', 'build_identity'):
+            legacy[field]['repository'] = 'diegoami/borg-reborn-rs'
+        self.assertEqual(s.verify_results(actual, legacy), 4)
+        legacy['build_identity']['repository'] = 'diegoami/borg-rs'
+        with self.assertRaisesRegex(ValueError, 'source identity mismatch: repository'):
+            s.verify_results(actual, legacy)
         for mutation in ('keys', 'state', 'messages', 'missing_digest', 'missing_case',
                          'duplicate_case', 'status', 'runtime', 'near_death', 'source',
                          'manifest', 'death_cause', 'minimum_hp'):
