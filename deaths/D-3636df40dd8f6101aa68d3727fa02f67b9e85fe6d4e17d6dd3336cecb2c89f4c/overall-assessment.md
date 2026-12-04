@@ -27,3 +27,5 @@ at 0 (#1732, shipped on, "not measured") the same start diverges at key 136 and 
 
 Case: [runs/2026-12-04-608b-ranger-deaths](../../runs/2026-12-04-608b-ranger-deaths/README.md).
 Report: [https://claude.ai/artifact/8Dq7nexzAE3DtmNUFFKLjK](https://claude.ai/artifact/8Dq7nexzAE3DtmNUFFKLjK).
+
+**One-change replays (local, one fresh Borg, leads):** a forced potion at HP 1 (key 3671) leaves the Borg alive at turn 100,000, CL5; walking to the stairs at first sight (one step, two claws, HP 10 to 6, `<` at turn 7,688; key 3658) leaves it alive, CL6. Ranger slack 0 to 3 and `fast_fragile_policy` 0 replay the death key for key. Filed: [Parametrized-Borg#1745](https://github.com/diegoami/Parametrized-Borg/issues/1745). Details: the case README.

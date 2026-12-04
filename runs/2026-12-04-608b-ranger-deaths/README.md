@@ -80,6 +80,32 @@ local instrumented and counterfactual replays. Not measurements (RULES 14).
   maximum. It shows the death is not forced, not that the setting is the cause. It makes the setting
   the first thing for the zoo to measure on Rangers.
 
+## What would have saved them (added after the first version)
+
+Local replays of the same starts, one fresh Borg per seed, identical to the deaths up to the key shown.
+Single games, not samples, and the "hack" rows use a patched copy of the source (RULES 4: nothing here
+re-runs or rewrites a zoo result). Leads, not measurements (RULES 14).
+
+| Change | 1756050355 (gnome) | 413321922 (half-orc) |
+|---|---|---|
+| Cure Light Wounds forced at HP 1 (hack: the #1194 check passes when the reply is at least max HP) | key 1114 (turn 1,718): drank to 13, took 2 claws (HP 9), one swing killed the cat, CL2; alive at turn 100,000, CL6 | key 3671 (turn 7,688): drank to 15, 3 claws (HP 8), fought on; alive at 100,000, CL5 |
+| Walk to the stairs at first sight (hack: `attack_on_sight` off from that turn) | key 1069 (turn 1,680): 2 steps, `<` at turn 1,700, the cat 2 grids behind, untouched; alive, CL6 | key 3658 (turn 7,678): 1 step onto the stairs, 2 claws (HP 10 to 6), `<` at turn 7,688; alive, CL6 |
+| `attack_on_sight` 0, whole game or Rangers only (`borg_param_attack_on_sight__ranger`, accepted) | as above (diverges at the first sight) | diverges at key 1279 (turn 2,423, the mouse); no cat met; alive, CL6 |
+| `fast_fragile_policy` 0 | key-identical death | key-identical death |
+| `stair_scum_slack_steps__ranger` 2, 1, 0 (shipped 3) | key-identical death | key-identical death |
+
+- **The potion buys one turn, and walking away works too.** After the drink the cat still threatened 87%
+  and 96% of the Borg's HP per modelled turn; both won on the next rolls.
+- **Stair scum did not walk them too far out.** The items were 3 and 1 steps from the stairs. The strict
+  safe walk at 13 to 15 HP is already 3 to 4 steps (4 HP charged per monster action, the monster first seen
+  2 to 3 grids away; at 6 per action it is 2 to 3), so slack changes nothing. The model accepts a walk
+  costing 12 of 13 HP, with no margin, while a cat round does up to 6 and 9 was seen in one player turn.
+  In the half-orc's game the cats were unseen until adjacent.
+- **The real conflict is the fast-fragile rule.** #842 attacks the cat on sight and allows only Phase Door
+  or stairs underfoot, so the retreat stair scum planned for is overridden. Filed as
+  [Parametrized-Borg#1745](https://github.com/diegoami/Parametrized-Borg/issues/1745) (the repository
+  formerly named borg-reborn-rs): at low HP, check whether the stairs can be reached before attacking.
+
 ## Playing them
 
 A play pack (X11 build of `608b670a`, 4 saves per death) was built as `~/borg-play/608b-rangers` on the

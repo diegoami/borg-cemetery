@@ -21,3 +21,5 @@ Wounds were carried and none drunk. Leads, not measurements (RULES 14).
 
 Case: [runs/2026-12-04-608b-ranger-deaths](../../runs/2026-12-04-608b-ranger-deaths/README.md).
 Report: [https://claude.ai/artifact/8Dq7nexzAE3DtmNUFFKLjK](https://claude.ai/artifact/8Dq7nexzAE3DtmNUFFKLjK).
+
+**One-change replays (local, one fresh Borg, leads):** a forced potion at HP 1 (key 1114) and walking to the stairs at first sight, 2 steps with `<` at turn 1,700 (key 1069), both leave the Borg alive at turn 100,000, CL6. Ranger slack 0 to 3 and `fast_fragile_policy` 0 replay the death key for key. Filed: [Parametrized-Borg#1745](https://github.com/diegoami/Parametrized-Borg/issues/1745). Details: the case README.
