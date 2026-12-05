@@ -1,0 +1,63 @@
+{
+  "schema": "borg-reborn-rs/death-record@1",
+  "id": "D-cdbad88547469b9ec52d01433d7a4fb61253afc62f56d09361701e4df06ad56d",
+  "run_kind": "harness",
+  "character": "Hobbit Necromancer",
+  "raw_cause": "a soldier",
+  "terminal": {
+    "cause": "a soldier",
+    "dead": true,
+    "depth": 2,
+    "max_depth": 2,
+    "level": 6,
+    "turn": 89922,
+    "race_idx": 3,
+    "class_idx": 4
+  },
+  "identity": {
+    "impl": "rust",
+    "seed": 1425433569,
+    "flags": "-",
+    "git_rev": "c75c62e6f7dc5275136cfbfb9799795eacf4baec",
+    "git_dirty": "no",
+    "source_sha256": "8172d65cd5973dfbf02c97d73e69390c1586094374d65ffb2286f7bd0f474e0f",
+    "binary_sha256": "7896e7cf4bf4522464fd8e010ba191f15062e42bc190b9b9a1e2ba9067597e9f",
+    "borg_txt_sha256": "b11ff67a39dc4c2b9b623186ca8ac732510cf29555aa84d869b2aca0a94b8729",
+    "pborg_yaml_sha256": null,
+    "profile_sha256": null,
+    "params_core_sha256": null
+  },
+  "decision_trace": null,
+  "core_decision_trace": {
+    "file": "trace-core-tail.jsonl",
+    "lines": 200,
+    "of": 5299
+  },
+  "attempts": [
+    {
+      "role": "original",
+      "outcome": "death",
+      "raw_directory": "borg-zoo run 46960055294, artifact deaths-4.2.6-reborn-rust-main-c75c62e6-3, classes-1800-full/4.2.6-reborn-rust-main-c75c62e6/reborn-p8-release-gate-pilot-shipped/1425433569 (https://github.com/diegoami/borg-zoo/actions/runs/46960055294, 90-day retention)",
+      "result_sha256": "8c8b6756c388df0e2abac6e7581481449b93e0d907b437bcbb54ef55b6d5ed19",
+      "raw_sha256": {
+        "keys.log": "8c8b6756c388df0e2abac6e7581481449b93e0d907b437bcbb54ef55b6d5ed19",
+        "messages.log": "ade475a6c7fbbf4afed9fc285d02956420d5c89feb3fcf1dac796bd97971cd9e",
+        "state.log": "3d603b554539e133083efa4fd59f007e63702386a6c99c7c302b1a623af95c4e"
+      },
+      "source_commit": "c75c62e6f7dc5275136cfbfb9799795eacf4baec",
+      "binary_sha256": "7896e7cf4bf4522464fd8e010ba191f15062e42bc190b9b9a1e2ba9067597e9f"
+    }
+  ],
+  "encounter_family": "start-d005a2948523ca2af6d0a0246db40d4ab96f2d92216fb8d9dbe482baeccc31ca",
+  "independence_note": "One independent death per encounter family; repeats of the same run are not new cases.",
+  "files_sha256": {
+    "build.json": "a7bda704813807aabce32faa3bb088f47926766052dda4620fa18ec762bfd992",
+    "config.txt": "35a5dea919f3b9d9497edd2616289d45fc97967d7d96948d0c5a747d8ec5028d",
+    "params-core.json": "44d9c8cb4c526686cb31173243f09614caf32c9e34b44db2656caae996d54c4f",
+    "scary_list.txt": "b863ac5f18fc49e9ade9ee34b11ba72d693eb7c684498ce6396bc856188bc7bf",
+    "summary.json": "98aafab3e68ac32e6211eaf083cdb7c17a3d21d679e57c2e733e084366b6a78c",
+    "trace-core-tail.jsonl": "45d7f002001de7707b0021182edbd18930ebadbdbc58fb9b7e0e55e2c4239504"
+  },
+  "investigation": null,
+  "issue": null
+}

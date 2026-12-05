@@ -1,0 +1,63 @@
+{
+  "schema": "borg-reborn-rs/death-record@1",
+  "id": "D-4e2c7dde66cc094952139e0ef733cddf7c73416e36e0b66373e4e9779f5093be",
+  "run_kind": "harness",
+  "character": "Dunadan Necromancer",
+  "raw_cause": "Grip, Farmer Maggot's Dog",
+  "terminal": {
+    "cause": "Grip, Farmer Maggot's Dog",
+    "dead": true,
+    "depth": 1,
+    "max_depth": 1,
+    "level": 1,
+    "turn": 3575,
+    "race_idx": 8,
+    "class_idx": 4
+  },
+  "identity": {
+    "impl": "rust",
+    "seed": 1928291203,
+    "flags": "-",
+    "git_rev": "c75c62e6f7dc5275136cfbfb9799795eacf4baec",
+    "git_dirty": "no",
+    "source_sha256": "8172d65cd5973dfbf02c97d73e69390c1586094374d65ffb2286f7bd0f474e0f",
+    "binary_sha256": "7896e7cf4bf4522464fd8e010ba191f15062e42bc190b9b9a1e2ba9067597e9f",
+    "borg_txt_sha256": "4762724b1dca89e47b1cd1119d8576f01ed5192695a6c7e33e351c038e4d510e",
+    "pborg_yaml_sha256": null,
+    "profile_sha256": null,
+    "params_core_sha256": null
+  },
+  "decision_trace": null,
+  "core_decision_trace": {
+    "file": "trace-core-tail.jsonl",
+    "lines": 200,
+    "of": 300
+  },
+  "attempts": [
+    {
+      "role": "original",
+      "outcome": "death",
+      "raw_directory": "borg-zoo run 46960055294, artifact deaths-4.2.6-reborn-rust-main-c75c62e6-0, classes-1800-full/4.2.6-reborn-rust-main-c75c62e6/reborn-p8-release-gate-pilot-shipped/1928291203 (https://github.com/diegoami/borg-zoo/actions/runs/46960055294, 90-day retention)",
+      "result_sha256": "97b98200b0bd06a489226d1a3dc599ac5a796a13f54539bf45b3b6dea872215c",
+      "raw_sha256": {
+        "keys.log": "97b98200b0bd06a489226d1a3dc599ac5a796a13f54539bf45b3b6dea872215c",
+        "messages.log": "7d691ddf8f86529ed96f8cbdf66932e275d083e5d0884ab896520b5793943ea3",
+        "state.log": "e9ac79b98f5dc9103805f3fe5e4c3d7b3ea749c210a32233187265770065a6a9"
+      },
+      "source_commit": "c75c62e6f7dc5275136cfbfb9799795eacf4baec",
+      "binary_sha256": "7896e7cf4bf4522464fd8e010ba191f15062e42bc190b9b9a1e2ba9067597e9f"
+    }
+  ],
+  "encounter_family": "start-749cb09216018ffc4c6d159dc6c0e414aff36bd96578b95d63b394fe12afc118",
+  "independence_note": "One independent death per encounter family; repeats of the same run are not new cases.",
+  "files_sha256": {
+    "build.json": "a7bda704813807aabce32faa3bb088f47926766052dda4620fa18ec762bfd992",
+    "config.txt": "86abc698e3c98d4a182891cad4c2dbd4ee8be154fee6aa5ab7227b8a878f2238",
+    "params-core.json": "44d9c8cb4c526686cb31173243f09614caf32c9e34b44db2656caae996d54c4f",
+    "scary_list.txt": "b863ac5f18fc49e9ade9ee34b11ba72d693eb7c684498ce6396bc856188bc7bf",
+    "summary.json": "77dfe1bed0577bb96a74c1cdbdbc7b436dacc8fcc1059daeae8982cc182f59c5",
+    "trace-core-tail.jsonl": "65f7b0e79cc2e99e6f040c6998cbb277034dabd6aebaba4084fc4933fc171c12"
+  },
+  "investigation": null,
+  "issue": null
+}
