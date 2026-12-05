@@ -10,6 +10,8 @@
 | --- | --- | ---: | --- | --- | --- |
 | RustBorg | Gnome Mage | 13 | alive | [RustBorg.save](../incidents/2026-11-16-watch-gnome-mage-lemure/RustBorg.save?raw=true) | [incidents/2026-11-16-watch-gnome-mage-lemure](../incidents/2026-11-16-watch-gnome-mage-lemure/README.md) |
 | Borg261201003013 | Half-Elf Priest | 1 | alive | [Borg261201003013.save](../incidents/2026-12-01-watch-half-elf-priest-weight-cleanup-532580/Borg261201003013.save?raw=true) | [incidents/2026-12-01-watch-half-elf-priest-weight-cleanup-532580](../incidents/2026-12-01-watch-half-elf-priest-weight-cleanup-532580/README.md) |
+| Borg | Half-Troll Blackguard | 1 | alive | [117ec83f56554595f82dbc47bd0f5cba45d995615e4ca1898f51b73e20469559.save.gz](../characters/saves/117ec83f56554595f82dbc47bd0f5cba45d995615e4ca1898f51b73e20469559.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Druid | 2 | alive | [653d79d88b33bb02a432c7708ee89c48673c984ce42079bc603a2fe9e42d41aa.save.gz](../characters/saves/653d79d88b33bb02a432c7708ee89c48673c984ce42079bc603a2fe9e42d41aa.save.gz?raw=true) | [characters](../characters/README.md) |
 
 ## Archived saves
 

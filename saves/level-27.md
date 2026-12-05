@@ -10,7 +10,10 @@
 | --- | --- | ---: | --- | --- | --- |
 | Borg261129211603 | Dwarf Blackguard | 5 | alive | [character-slot.save.gz](../incidents/2026-11-29-watch-blackguard-curing-stacks-3442968/character-slot.save.gz?raw=true) | [incidents/2026-11-29-watch-blackguard-curing-stacks-3442968](../incidents/2026-11-29-watch-blackguard-curing-stacks-3442968/README.md) |
 | Borg261201214307 | Gnome Priest | 20 | alive | [exit-world-fingerprint.save](../incidents/2026-12-01-watch-gnome-priest-sling-range-4153653/exit-world-fingerprint.save?raw=true) | [incidents/2026-12-01-watch-gnome-priest-sling-range-4153653](../incidents/2026-12-01-watch-gnome-priest-sling-range-4153653/README.md) |
+| Borg | Human Blackguard | 5 | alive | [ff23493177836448838ef947eafdb9f3247cd0fc57a8413bd640400a961d1098.save.gz](../characters/saves/ff23493177836448838ef947eafdb9f3247cd0fc57a8413bd640400a961d1098.save.gz?raw=true) | [characters](../characters/README.md) |
 | Borg | Human Priest | 5 | alive | [e626893c558128a0d5a9d95f60eceb99090b73eb29019d13b03749f4c7d171f2.save.gz](../characters/saves/e626893c558128a0d5a9d95f60eceb99090b73eb29019d13b03749f4c7d171f2.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Rogue | 11 | alive | [aa6e97001653caaca4abef7cdc96adfcb342d85003eb94ade1ec12a24461f84a.save.gz](../characters/saves/aa6e97001653caaca4abef7cdc96adfcb342d85003eb94ade1ec12a24461f84a.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Warrior | 16 | alive | [5f1b1cdce47ba4f9672f7ad8cb6ab124440d05dce6f0351beb5b04c3d52ed899.save.gz](../characters/saves/5f1b1cdce47ba4f9672f7ad8cb6ab124440d05dce6f0351beb5b04c3d52ed899.save.gz?raw=true) | [characters](../characters/README.md) |
 | Borg | Human Warrior | 20 | alive | [55d4070a34b321ddd780e464ef04c05c3d0df2edc9d65a9a4668f5259924852a.save.gz](../characters/saves/55d4070a34b321ddd780e464ef04c05c3d0df2edc9d65a9a4668f5259924852a.save.gz?raw=true) | [characters](../characters/README.md) |
 
 ## Archived saves

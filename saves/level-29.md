@@ -8,6 +8,10 @@
 
 | Character | Race and class | Depth | State | Save | Evidence |
 | --- | --- | ---: | --- | --- | --- |
+| Borg | Human Blackguard | 3 | alive | [2b2ea2c3f34c8c1ef0aef94457c98570b09f32cbe082af74b1371b66907690e7.save.gz](../characters/saves/2b2ea2c3f34c8c1ef0aef94457c98570b09f32cbe082af74b1371b66907690e7.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Blackguard | 6 | alive | [8b520de9794b2504ba40fb279f9589174803cdf5799c69049cc37c18cec38f17.save.gz](../characters/saves/8b520de9794b2504ba40fb279f9589174803cdf5799c69049cc37c18cec38f17.save.gz?raw=true) | [characters](../characters/README.md) |
 | Borg | Human Mage | 0 | alive | [504250e17b48d70283f71b72cf42b658152d615ed9a018137e38ecbfc1a1f1a3.save.gz](../characters/saves/504250e17b48d70283f71b72cf42b658152d615ed9a018137e38ecbfc1a1f1a3.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Ranger | 5 | alive | [3e9bb5d36e24cf41048737f007eec13397e1e23c462104080e28cb7833abf190.save.gz](../characters/saves/3e9bb5d36e24cf41048737f007eec13397e1e23c462104080e28cb7833abf190.save.gz?raw=true) | [characters](../characters/README.md) |
 | Borg | Human Ranger | 5 | alive | [aff8b76353d967f5c05ab1b58988122f7daf0ea6bbdad558abdbe51db3cb024b.save.gz](../characters/saves/aff8b76353d967f5c05ab1b58988122f7daf0ea6bbdad558abdbe51db3cb024b.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Rogue | 17 | alive | [ad400db47f2f2bf7c0146c64564a2a7f3a74251a80ea3c00fe0a659d60895362.save.gz](../characters/saves/ad400db47f2f2bf7c0146c64564a2a7f3a74251a80ea3c00fe0a659d60895362.save.gz?raw=true) | [characters](../characters/README.md) |
 | Borg | Human Warrior | 0 | alive | [4b2dc7722e26c54781c2b38a87859870da5946ef3b5649675ca4e629698a1cae.save.gz](../characters/saves/4b2dc7722e26c54781c2b38a87859870da5946ef3b5649675ca4e629698a1cae.save.gz?raw=true) | [characters](../characters/README.md) |

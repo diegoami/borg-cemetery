@@ -8,6 +8,7 @@
 
 | Character | Race and class | Depth | State | Save | Evidence |
 | --- | --- | ---: | --- | --- | --- |
+| Borg | Dunadan Warrior | 9 | alive | [eef2bfb665d98dc1f3a6cf0e97a293effe6902e67afaeaf5954f69818a4821a0.save.gz](../characters/saves/eef2bfb665d98dc1f3a6cf0e97a293effe6902e67afaeaf5954f69818a4821a0.save.gz?raw=true) | [characters](../characters/README.md) |
 | 9 | Gnome Mage | 1 | alive | [earlier-autosave.save.gz](../scenarios/mage-recovery-shuttle-4078820/earlier-autosave.save.gz?raw=true) | [scenarios/mage-recovery-shuttle-4078820](../scenarios/mage-recovery-shuttle-4078820/scenario.json) |
 | 9 | Gnome Mage | 1 | alive | [start.save.gz](../scenarios/mage-recovery-shuttle-4078820/start.save.gz?raw=true) | [scenarios/mage-recovery-shuttle-4078820](../scenarios/mage-recovery-shuttle-4078820/scenario.json) |
 
