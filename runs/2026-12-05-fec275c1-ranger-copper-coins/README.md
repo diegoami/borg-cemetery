@@ -16,6 +16,14 @@ shipped settings). Same start, alive at the cap on `7d16b6fc`
 | Report | https://claude.ai/artifact/QRgDLx57rUeiMuwjzCjfjC (the last 100 recorded screens, the log findings) |
 | Zoo run page | https://github.com/diegoami/borg-zoo/issues/990 |
 
+## Saves (working saves of the exact game)
+
+[`saves/`](saves/) holds the four saves cut by the play pack from a replay whose keys match the zoo cell
+(`SHA256SUMS` next to them). They are the exact game at game turns 35,250 (CL3, DL1), 37,250 (CL3, DL1),
+37,950 (CL4, DL1, mid-fight with the coins; poison counter about 25) and 38,247 (CL4, town, 0 HP). The coins are
+first touched at turn 37,887. A save restores the game but not the Borg's memory, so a Borg loaded from one plays
+a new game; the exact game is the replay from birth with the keys of the dossier.
+
 ## What the logs show
 
 - Turn 37,887, DL1: the Borg walks onto a "copper" item that is a **creeping copper coins** monster
