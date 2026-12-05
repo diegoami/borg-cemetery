@@ -105,6 +105,19 @@ already in the registry is a repeat. Raw logs stay in the zoo artifact, which
 the dossier's `raw_directory` names. Exact reruns of zoo dossiers use the zoo
 path of `rerun-death.py` (#59).
 
+Import each run once. The run page records `exported` for the deaths a run
+added and `repeat` for those the registry already held, so importing a run a
+second time rewrites its page with every death as a repeat. To redo a run,
+delete its page and the dossiers it exported, then import it once more.
+
+Deaths come from the Zoo `compare` workflow, whose runs carry the
+`deaths-*` artifacts. A run is imported when `runs/zoo-*-<run id>/` exists. A
+run whose artifacts hold no bundles prints `no death bundles` and writes
+nothing. An experiment's arms replay the same seeds, so a later run can hold
+many repeats of an earlier one. A continuation of a saved life (for example
+`reborn-trackp-9f319641-continue-6m`) yields its own dossier, which remains a
+result of the original life and not an independent sample.
+
 ### Animate a zoo death's last turns
 
 `scripts/animate_death.py CASE [--turns N] [--every K]` reruns a zoo dossier the

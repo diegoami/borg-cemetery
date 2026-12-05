@@ -48,3 +48,18 @@ its merge into current `main` introduces a save the catalog has never seen.
 Check the combined tree with `python3 scripts/save_catalog.py build --check`
 before pushing. If it reports a stale catalog, regenerate it from that
 combined tree and include the update with the merge.
+
+## Survivors of short Zoo cells
+
+Short Zoo cells end at a turn cap with the character alive. Their final saves
+are in the run's `raw-*` artifacts and the receipts are in `cells-*`.
+`python3 scripts/import_zoo_survivor_saves.py --run RUN_ID` keeps, for each
+experiment arm (profile) and class, the survivor with the highest level, checks
+the save and configuration bytes against the receipts, and adds it to
+`characters/`. A repeat of a save already catalogued, which happens when arms
+share a life up to the cap, keeps its first provenance. The owner chose this
+representative sample over keeping every survivor, which would be about 600
+saves across the four runs imported on 2026-12-04. Runs that kept only `cells-*` and `deaths-*`
+artifacts, such as the P8 release gate, have no saves to import. Raw archives
+are 226 MB each, so the script fetches only the shards it needs and deletes
+them afterwards.
