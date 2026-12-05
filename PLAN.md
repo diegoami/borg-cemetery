@@ -16,6 +16,15 @@
   calls for the shard and search cap changes and an owner-selected mechanism
   before resuming the harvest.
 
+- Zoo imports of 2026-12-02/04 await merge: [#212](https://github.com/diegoami/borg-cemetery/pull/212)
+  (32 new death dossiers from nine `compare` runs) and
+  [#215](https://github.com/diegoami/borg-cemetery/pull/215) (57 survivor saves
+  from four runs). Both were green and clean on 2026-12-05. Merge #212 first,
+  then run `python3 scripts/save_catalog.py build --check` on #215 against
+  the new `main`. [#209](https://github.com/diegoami/borg-cemetery/pull/209)
+  (the Gnome Necromancer Dispel Life loop) has failing `test` checks that have
+  not been investigated.
+
 ## Owner acceptance (2026-11-20)
 
 M1 and M2 are **accepted at their frozen review pins**. The owner explicitly
