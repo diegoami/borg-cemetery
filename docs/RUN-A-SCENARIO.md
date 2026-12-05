@@ -31,7 +31,7 @@ The runner hash-checks the save and scenario before loading a private copy.
 For the exact original cloud binary, use the paired run's build artifact:
 
 ```sh
-git clone https://github.com/diegoami/borg-reborn-rs.git ../borg-speed30
+git clone https://github.com/diegoami/Parametrized-Borg.git ../borg-speed30
 git -C ../borg-speed30 checkout 193d9076747cd5c52e1fe1f6ea314570d8f3873a
 git clone https://github.com/diegoami/borg-cemetery.git ../tools-speed30
 git -C ../tools-speed30 checkout 09225018dd5f2d4336a16b29478793d902c70dc3

@@ -1,7 +1,7 @@
 # A monster at 0 HP is alive: grey mold (Hobbit Ranger 282602274) and grey mushroom patch (Kobold Ranger 1723941400)
 
-Study for [borg-reborn-rs#975](https://github.com/diegoami/borg-reborn-rs/issues/975), with the fix in
-[borg-reborn-rs#994](https://github.com/diegoami/borg-reborn-rs/pull/994) (`kill_live_zero_hp`, compiled 0, not
+Study for [Parametrized-Borg#975](https://github.com/diegoami/Parametrized-Borg/issues/975), with the fix in
+[Parametrized-Borg#994](https://github.com/diegoami/Parametrized-Borg/pull/994) (`kill_live_zero_hp`, compiled 0, not
 shipped). Both deaths come from zoo run [45028029063](https://github.com/diegoami/borg-zoo/actions/runs/45028029063)
 on the borg-rs core, on track-p `9085c266`. They replay on `4b2c2fcf`
 ([borg-zoo report](https://github.com/diegoami/borg-zoo/blob/claude/dazzling-hamilton-ejjpi4/reports/reborn-trackp-9085c266-full-other-deaths/README.md)).
@@ -11,7 +11,7 @@ Dossiers (branch `runs/2026-11-22-trackp-9085c266-full-deaths`):
 - **Grey mold:** [D-dd6cbab2a37e](https://github.com/diegoami/borg-cemetery/blob/runs/2026-11-22-trackp-9085c266-full-deaths/deaths/D-dd6cbab2a37e0eba82088bb1ef5ada66f1e97213b5214a1e1cd5974f2b7761ed/README.md), Hobbit Ranger 282602274.
 - **Grey mushroom patch:** [D-c2d9dcbfcfa4](https://github.com/diegoami/borg-cemetery/blob/runs/2026-11-22-trackp-9085c266-full-deaths/deaths/D-c2d9dcbfcfa4d172a20d648260cdc42d24d39599220a2c7ff25cb06a86eab544/README.md), Kobold Ranger 1723941400.
 
-**One start each, so these are leads, not measurements** (borg-reborn-rs RULES 14). The flag-1 arms are
+**One start each, so these are leads, not measurements** (Parametrized-Borg RULES 14). The flag-1 arms are
 alternative continuations of the same lives, not independent games.
 
 ## Summary
@@ -33,7 +33,7 @@ alternative continuations of the same lives, not independent games.
 - **Grey mushroom patch, 1723941400** (3 HP; a Main Gauche hit for 3): flag 0 and flag 1 play the same keys
   (`eca7a249ca7c64b4`), dying at 1314. The estimate reads "0 HP" with the flag off and "1 HP" with it on.
   Kill-on-sight melees the patch either way while the Ranger is confused, so this death belongs to
-  borg-reborn-rs#969, not to this fix.
+  Parametrized-Borg#969, not to this fix.
 
 ## Arms
 
@@ -53,7 +53,7 @@ Each `arms/<arm>/` holds:
 
 | what | value |
 |---|---|
-| build | borg-reborn-rs `1f4e9e89` (track-p `4b2c2fcf` plus the parameter), `BORG_IMPL=rust harness/build.sh`. With the flag at 0 it plays as `4b2c2fcf`: smoke-borg-rs is 3/3 identical, and `mold-0` matches the zoo's hash |
+| build | Parametrized-Borg `1f4e9e89` (track-p `4b2c2fcf` plus the parameter), `BORG_IMPL=rust harness/build.sh`. With the flag at 0 it plays as `4b2c2fcf`: smoke-borg-rs is 3/3 identical, and `mold-0` matches the zoo's hash |
 | configuration | `arms/<arm>/borg.txt`, built by [`tools/replay.sh`](tools/replay.sh) from the shipped `harness/borg.txt` |
 | command | the zoo report's: `angband -mborgh … -- -seed S -race R -class C -turns 100000 -menu-letters -exact-turns`, BORG_* cleared, from birth, no save loaded |
 | check | `sha256sum keys.log` equals `arms/<arm>/keys.sha256` |

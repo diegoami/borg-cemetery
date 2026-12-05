@@ -4,12 +4,12 @@ The death [D-87e4851831ce](../../deaths/D-87e4851831ce1b7c8ac10bf7f6714bf48a1487
 (imported by borg-cemetery#109) of borg-zoo run
 [44950087466](https://github.com/diegoami/borg-zoo/actions/runs/44950087466), experiment
 `reborn-fast-fragile-big` ([borg-zoo#596](https://github.com/diegoami/borg-zoo/issues/596)), specimen
-`4.2.6-reborn-rust-fast-fragile-7f8c6b80` (borg-reborn-rs `7f8c6b80`), arm `reborn-fastfrag-stats-ban`
+`4.2.6-reborn-rust-fast-fragile-7f8c6b80` (Parametrized-Borg `7f8c6b80`), arm `reborn-fastfrag-stats-ban`
 (`fast_fragile_policy = 1`, `fast_fragile_by_stats = 1`, `fast_fragile_no_heal = 1`). Half-Troll
 Ranger (race 7, class 7), seed 829474344, killed by poison at game turn 96,820, CL8, DL2 (max DL4),
 max HP 96, 16,652 keys. The control arm `reborn-fastfrag-ctl` lives to the 100,000-turn cap.
 
-**One life, one start.** A direction, not a rate (borg-reborn-rs RULES 14). Tools, method and the
+**One life, one start.** A direction, not a rate (Parametrized-Borg RULES 14). Tools, method and the
 engine rules shared with the other case of this run are in
 [fastfrag-stats-ban-necromancer-798380952](../fastfrag-stats-ban-necromancer-798380952/README.md).
 
@@ -208,15 +208,15 @@ The jelly dies in two melee rounds from any start. The Ranger lives when it kill
 turn 96,100, while the poison counter is below about 260 (261 at 96,050 lives, 303 at 96,150 dies). After that the carried poison outlasts its
 cures.
 
-## Defects (borg-reborn-rs; each a lead until the zoo measures it)
+## Defects (Parametrized-Borg; each a lead until the zoo measures it)
 
-- [borg-reborn-rs#928](https://github.com/diegoami/borg-reborn-rs/issues/928): the strategic
+- [Parametrized-Borg#928](https://github.com/diegoami/Parametrized-Borg/issues/928): the strategic
   retreat and the threat-weighted stair flight (#765) undo each other beside a monster that never
   moves. Decisive here, and in the control's code.
-- [borg-reborn-rs#926](https://github.com/diegoami/borg-reborn-rs/issues/926): the Borg's own damage
+- [Parametrized-Borg#926](https://github.com/diegoami/Parametrized-Borg/issues/926): the Borg's own damage
   over time (the cut there, the poison here) is not in its escape and contact decisions.
 
-## Repeat on borg-reborn-rs `track-p` (`e2d8919e`, 2026-11-22)
+## Repeat on Parametrized-Borg `track-p` (`e2d8919e`, 2026-11-22)
 
 The analysis above is of the zoo specimen `7f8c6b80`. `track-p` head `e2d8919e` is 242 commits ahead
 of it (main `b34196c5` is 137 ahead), and it ships `fast_fragile_policy = 1`,
@@ -243,4 +243,4 @@ That is not evidence that the defects are fixed. The code behind them is unchang
 
 The fast-fragile Phase Door now goes through the shared `phase_door` decision, with the landing test
 off by default (`fast_fragile_phase_landing = 0`), so at HP 0 it is still read. With the policy and
-the ban now shipped, borg-reborn-rs#926's path is in the default play of `track-p`.
+the ban now shipped, Parametrized-Borg#926's path is in the default play of `track-p`.

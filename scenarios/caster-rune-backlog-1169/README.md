@@ -1,7 +1,7 @@
 # Caster rune backlog (#1169)
 
 These named replays use the shipped borg-rs core at
-[`e34d04b788a5f6a9b600268231cfe6c4e260e820`](https://github.com/diegoami/borg-reborn-rs/commit/e34d04b788a5f6a9b600268231cfe6c4e260e820).
+[`e34d04b788a5f6a9b600268231cfe6c4e260e820`](https://github.com/diegoami/Parametrized-Borg/commit/e34d04b788a5f6a9b600268231cfe6c4e260e820).
 They start with fresh Borg memory and saved engine RNG. The original Mage input
 is the unchanged [published CL17 save](../mage-overweight-cursed-kit-9221204/start.save.gz).
 The control reproduces the prior replay's keys, messages, state and town plan

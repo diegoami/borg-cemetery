@@ -5,10 +5,10 @@ This is a counterfactual trial of one recorded death,
 (borg-cemetery#141). The Borg was a Half-Elf Necromancer, CL3, 29 HP. On DL1 a floating eye's paralysis lock killed it at turn 77,923.
 
 The arms play the four switches of
-[borg-reborn-rs#1125](https://github.com/diegoami/borg-reborn-rs/issues/1125)
-(PR [borg-reborn-rs#1129](https://github.com/diegoami/borg-reborn-rs/pull/1129)), one by one and in pairs. Owner: "from paralyzing monsters it is necessary to walk away".
+[Parametrized-Borg#1125](https://github.com/diegoami/Parametrized-Borg/issues/1125)
+(PR [Parametrized-Borg#1129](https://github.com/diegoami/Parametrized-Borg/pull/1129)), one by one and in pairs. Owner: "from paralyzing monsters it is necessary to walk away".
 
-**One life, one start.** Every arm is the same birth played again with other settings. That makes the arms continuations of one life, not independent samples. They show what this game needed, not a rate (borg-reborn-rs RULES 12, 14). The population measure is [borg-zoo#735](https://github.com/diegoami/borg-zoo/issues/735).
+**One life, one start.** Every arm is the same birth played again with other settings. That makes the arms continuations of one life, not independent samples. They show what this game needed, not a rate (Parametrized-Borg RULES 12, 14). The population measure is [borg-zoo#735](https://github.com/diegoami/borg-zoo/issues/735).
 
 ## The switches
 All four are compiled and shipped 0 in #1129, and each acts only without Free Action:
@@ -18,9 +18,9 @@ All four are compiled and shipped 0 in #1129, and each acts only without Free Ac
 4. `caution_remember_never_move`: a `NEVER_MOVE` record survives the anti-bounce reset and the 2000-turn expiry.
 
 ## Reproduction
-- **Build.** borg-reborn-rs [`d8b55d64`](https://github.com/diegoami/borg-reborn-rs/commit/d8b55d647ec941676ac2449ad97a786ecf8f235f) (the case's build) plus `tools/1125-on-d8b55d64.patch`. The patch is #1129's code on that base, with its params entries placed by hand; it was never committed to borg-reborn-rs. Build with `BORG_IMPL=rust harness/build.sh`, using GCC 13.3, rtl argument order and rustc 1.97. The binary's sha256 is `1c0d856bc6c8…`.
+- **Build.** Parametrized-Borg [`d8b55d64`](https://github.com/diegoami/Parametrized-Borg/commit/d8b55d647ec941676ac2449ad97a786ecf8f235f) (the case's build) plus `tools/1125-on-d8b55d64.patch`. The patch is #1129's code on that base, with its params entries placed by hand; it was never committed to Parametrized-Borg. Build with `BORG_IMPL=rust harness/build.sh`, using GCC 13.3, rtl argument order and rustc 1.97. The binary's sha256 is `1c0d856bc6c8…`.
 - **Command.** `tools/run-arm.sh OUTDIR "<overrides>"`: seed 453254028, menu letters race 1 class 4, 100,000 turns, exact turns, played from birth.
-- **The review fixes of borg-reborn-rs `01055045` change no arm.** The patch now carries them: no flow destination in a paralyser's reach, and no early fight beside an awake paralyser. Every arm replayed with them plays the same keys as before.
+- **The review fixes of Parametrized-Borg `01055045` change no arm.** The patch now carries them: no flow destination in a paralyser's reach, and no early fight beside an awake paralyser. Every arm replayed with them plays the same keys as before.
 - **The off arm is the case.** Its `keys.log` is `9fb2a2318e93…`, the dossier's `result_sha256`. Its messages and state logs equal the dossier's as well. The switches at 0 change nothing.
 
 ## Arms

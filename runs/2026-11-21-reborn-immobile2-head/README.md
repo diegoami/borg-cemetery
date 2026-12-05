@@ -33,7 +33,7 @@
   - **Mage 1770630957 and Ranger 116037261 (grey mushroom patch):** the confusion cure is held while adjacent, then a confused "Desperate for Stairs" walk.
   - **Necromancer 1203232169 and Mage 13040847 (grey mold):** a step away undone by the next flow back into reach.
   - **Ranger 1241679603:** an unseen floating eye.
-- The fixes asked for are in borg-reborn-rs#837 and #838.
+- The fixes asked for are in Parametrized-Borg#837 and #838.
 
 ## Replay
 `replay/<SEED>-<ARM>/` replays each death exactly without the zoo artifacts: `runs/replay-zoo-death.sh runs/2026-11-21-reborn-immobile2-head/replay/<SEED>-<ARM>`. See `replay/README.md`.

@@ -1,11 +1,11 @@
-# Rests at danger 0: an unseen archer and a crow out of view (borg-reborn-rs #981, #982)
+# Rests at danger 0: an unseen archer and a crow out of view (Parametrized-Borg #981, #982)
 
 A study of two deaths from borg-zoo run 45028029063 (track-p `9085c266`, full tier), replayed on track-p `4b2c2fcf` and on the fix branches. The Borg rests because the attacker's danger is 0, and no rule drinks a potion at danger 0. Both runs use the borg-rs core (the default).
 
 | start | dossier | issue | fix PR |
 |---|---|---|---|
-| Elf Warrior 1312323730 (`-race 2 -class 0`) | [D-6a839b1e](../../deaths/D-6a839b1e5c716242230f684e6b2206174544302289422dcd8b76e7c4474a8b6b/) | [#981](https://github.com/diegoami/borg-reborn-rs/issues/981) | [#998](https://github.com/diegoami/borg-reborn-rs/pull/998) |
-| Half-Troll Necromancer 2125189042 (`-race 7 -class 4`) | [D-a61ab469](../../deaths/D-a61ab469b8a6a61bcd46066b2498d0d74bb79e9c158e36ac70a43f5c110858d9/) | [#982](https://github.com/diegoami/borg-reborn-rs/issues/982) | [#999](https://github.com/diegoami/borg-reborn-rs/pull/999) (stacked on #998) |
+| Elf Warrior 1312323730 (`-race 2 -class 0`) | [D-6a839b1e](../../deaths/D-6a839b1e5c716242230f684e6b2206174544302289422dcd8b76e7c4474a8b6b/) | [#981](https://github.com/diegoami/Parametrized-Borg/issues/981) | [#998](https://github.com/diegoami/Parametrized-Borg/pull/998) |
+| Half-Troll Necromancer 2125189042 (`-race 7 -class 4`) | [D-a61ab469](../../deaths/D-a61ab469b8a6a61bcd46066b2498d0d74bb79e9c158e36ac70a43f5c110858d9/) | [#982](https://github.com/diegoami/Parametrized-Borg/issues/982) | [#999](https://github.com/diegoami/Parametrized-Borg/pull/999) (stacked on #998) |
 
 The dossiers are imported with the whole run in the Cemetery PR that adds `runs/zoo-reborn-trackp-9085c266-full-45028029063/`.
 

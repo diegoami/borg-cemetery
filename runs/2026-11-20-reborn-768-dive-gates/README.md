@@ -59,4 +59,4 @@ and state streams at the two caps. Each pair represents one distinct start.
 | 17 | Half-Elf | Ranger | 6/2 | 6/3 | 7/2 | 7/3 |
 | 18 | Half-Elf | Blackguard | 5/2 | 5/3 | 9/4 | 9/5 |
 
-[Source PR](https://github.com/diegoami/borg-reborn-rs/pull/772)
+[Source PR](https://github.com/diegoami/Parametrized-Borg/pull/772)

@@ -1,6 +1,6 @@
 # Seed 102 — one selected Elf Mage run
 
-The original run used borg-reborn-rs commit
+The original run used Parametrized-Borg commit
 `e9a6a521f3ac2fc631aed2c2e3d6c595dde9ab71`, a fresh Elf Mage birth,
 and a cap of 100000 engine turns. Fang killed the character at turn 3640.
 This run was selected for testing collection; it is not a survival-rate cohort.

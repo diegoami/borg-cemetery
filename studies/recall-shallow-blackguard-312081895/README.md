@@ -1,15 +1,15 @@
-# Blackguard 312081895: pulled back to DL2 with no Word of Recall (borg-reborn-rs#984)
+# Blackguard 312081895: pulled back to DL2 with no Word of Recall (Parametrized-Borg#984)
 
 Half-Troll Blackguard (`-race 7 -class 8`), seed 312081895, borg-rs core.
-This is the zoo's arm `reborn-head-shipped` on borg-reborn-rs track-p. Zoo
+This is the zoo's arm `reborn-head-shipped` on Parametrized-Borg track-p. Zoo
 run [45028029063](https://github.com/diegoami/borg-zoo/actions/runs/45028029063),
 [report](https://github.com/diegoami/borg-zoo/blob/claude/dazzling-hamilton-ejjpi4/reports/reborn-trackp-9085c266-full-other-deaths/README.md).
 The death's dossier is
 `deaths/D-6fb7bf106e604e3c6e4fc07700e7c609aa2e4e71195737f8efa50eb32ee96ad6`
 on branch `runs/2026-11-22-trackp-9085c266-full-deaths`
 ([#129](https://github.com/diegoami/borg-cemetery/pull/129), open).
-The issue is [borg-reborn-rs#984](https://github.com/diegoami/borg-reborn-rs/issues/984).
-The switches are in [borg-reborn-rs#997](https://github.com/diegoami/borg-reborn-rs/pull/997),
+The issue is [Parametrized-Borg#984](https://github.com/diegoami/Parametrized-Borg/issues/984).
+The switches are in [Parametrized-Borg#997](https://github.com/diegoami/Parametrized-Borg/pull/997),
 and the zoo request is [borg-zoo#688](https://github.com/diegoami/borg-zoo/issues/688).
 
 **One life, one start.** Every arm replays the same start, so the arms
@@ -57,8 +57,8 @@ In `messages.log` the third column is not the depth. Read the depth in
    world ticks from the reading (`effect-handler-general.c:1145`). The
    visit lasted 42 game turns.
 5. It stays on DL2 until its death at 39700, on a scary level with no up
-   staircase found (borg-reborn-rs#935). The end is the jelly two-step of
-   borg-reborn-rs#932.
+   staircase found (Parametrized-Borg#935). The end is the jelly two-step of
+   Parametrized-Borg#932.
 
 ## Why no scroll was bought (`evidence/plan-records-visit9-*.jsonl`)
 
@@ -93,4 +93,4 @@ Recall", 40 in stock, price 125).
 - **Whether either switch changes the death rate** or costs deaths on DL1
   with a Recall pending: [borg-zoo#688](https://github.com/diegoami/borg-zoo/issues/688).
 - **The DL2 stranding** (29,000 turns, "no up stairs found"):
-  [borg-reborn-rs#935](https://github.com/diegoami/borg-reborn-rs/issues/935).
+  [Parametrized-Borg#935](https://github.com/diegoami/Parametrized-Borg/issues/935).

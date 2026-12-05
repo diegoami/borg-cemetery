@@ -1,8 +1,8 @@
 # First healing potion and Phase Door on Elf Ranger 681096527
 
-The original Ranger died to a crow at turn 9,024, CL2, DL1. The [Cemetery dossier](../../deaths/D-c2a30d1b13526ec6b227c09e5b575626568d5b13e370f2952e162dc59a7cdc80/README.md) retains the natural death from Zoo run 45028029063 at borg-reborn-rs `9085c266`. The three builds below are separate birth replays of that same seed. They all use the borg-rs core.
+The original Ranger died to a crow at turn 9,024, CL2, DL1. The [Cemetery dossier](../../deaths/D-c2a30d1b13526ec6b227c09e5b575626568d5b13e370f2952e162dc59a7cdc80/README.md) retains the natural death from Zoo run 45028029063 at Parametrized-Borg `9085c266`. The three builds below are separate birth replays of that same seed. They all use the borg-rs core.
 
-[borg-reborn-rs #1007](https://github.com/diegoami/borg-reborn-rs/issues/1007) records the original #996 experiments. The early build reproduces the original key, state, and message streams with its first-cure setting at zero. On the later #996 build, the one-copy arm dies and the zero-copy arm survives. On the shipped Track P pin, the one- and two-copy arms both reach the cap. One start with an outcome that changes across builds gives no estimate of the policy's survival effect.
+[Parametrized-Borg #1007](https://github.com/diegoami/Parametrized-Borg/issues/1007) records the original #996 experiments. The early build reproduces the original key, state, and message streams with its first-cure setting at zero. On the later #996 build, the one-copy arm dies and the zero-copy arm survives. On the shipped Track P pin, the one- and two-copy arms both reach the cap. One start with an outcome that changes across builds gives no estimate of the policy's survival effect.
 
 ## Shopping
 

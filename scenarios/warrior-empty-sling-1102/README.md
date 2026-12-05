@@ -1,8 +1,8 @@
 # Town checkout with an empty sling (#1102)
 
 A constructed Human Warrior case tests the shopping path from
-[#1188](https://github.com/diegoami/borg-reborn-rs/pull/1188) on shipped borg-rs
-[`e34d04b788a5f6a9b600268231cfe6c4e260e820`](https://github.com/diegoami/borg-reborn-rs/commit/e34d04b788a5f6a9b600268231cfe6c4e260e820).
+[#1188](https://github.com/diegoami/Parametrized-Borg/pull/1188) on shipped borg-rs
+[`e34d04b788a5f6a9b600268231cfe6c4e260e820`](https://github.com/diegoami/Parametrized-Borg/commit/e34d04b788a5f6a9b600268231cfe6c4e260e820).
 The parent checkpoint is the ordinary seed 1184 town at turn 11.
 The author advances the character to CL22, sets max DL7, equips a sling
 with (+15,+6), and gives it 12 Phase Door scrolls and eight Cure Serious

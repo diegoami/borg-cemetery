@@ -1,7 +1,7 @@
-# Human Mage 461220874: poisoned by one white worm mass it retreated from instead of killing, borg-reborn-rs da097a76
+# Human Mage 461220874: poisoned by one white worm mass it retreated from instead of killing, Parametrized-Borg da097a76
 
 - **Source:** borg-zoo `reborn-confusion-837-medium`, run 44936494812, suite `classes-1800-medium`,
-  specimen `4.2.6-reborn-rust-confusion-da097a76` (borg-reborn-rs `da097a76`, main 12c4ce7c plus #837).
+  specimen `4.2.6-reborn-rust-confusion-da097a76` (Parametrized-Borg `da097a76`, main 12c4ce7c plus #837).
 - **Core:** the vendored **borg-rs core** (`borg-core/`): the cell's `requested_profile_settings` say
   `borg_reborn_core: borg-rs` (not `BORG_CORE=reborn`).
 - **Arm:** `reborn-confusion-csw` (`caution_confused_clw_cure 1`, `town_confusion_cure_reserve 1`). The same start
@@ -186,7 +186,7 @@ question for the zoo, not for this one case (RULES 14, 20).
 - Across every reborn cell on the zoo's results branch, 1,478 of 20,203 deaths (7.3%) have the cause "a white worm
   mass" or "poison". In the recent runs (flight-fixes, head, immobile2-head, tonight, confusion) it is 10 of 136.
   These are descriptive counts over different builds and suites, not a rate comparison.
-- Earlier cases: D-4c54abc984 (Human Priest 809881907, CL6, flight-fixes), borg-reborn-rs#675 (Blackguard in a
+- Earlier cases: D-4c54abc984 (Human Priest 809881907, CL6, flight-fixes), Parametrized-Borg#675 (Blackguard in a
   yellow worm mass colony), #503/#544/#556 (breeder stand and exit rules).
 
 ## The rule this case suggests (hypothesis, RULES 14)
@@ -238,7 +238,7 @@ Fix 4 is a perception fix that every core build shares.
 
 ## Issues
 
-- borg-reborn-rs#877: the perception defect, light radius one too large (question 4).
-- borg-reborn-rs#878: attack on sight for a caster; the Phase rule and the reserve spell decided on damage, not fear (questions 1–3, 5).
-- borg-reborn-rs#879: shoot along a corridor at a believed monster position (the owner's idea).
-- borg-reborn-rs#880: the flight-Recall forecast vetoes Recall for any POISON blow.
+- Parametrized-Borg#877: the perception defect, light radius one too large (question 4).
+- Parametrized-Borg#878: attack on sight for a caster; the Phase rule and the reserve spell decided on damage, not fear (questions 1–3, 5).
+- Parametrized-Borg#879: shoot along a corridor at a believed monster position (the owner's idea).
+- Parametrized-Borg#880: the flight-Recall forecast vetoes Recall for any POISON blow.

@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def inputs(recipe, root):
     if recipe.get('schema') != 'borg-cemetery/native-death-recipe@1' or recipe.get('start') != 'birth':
         raise ValueError('only explicit native birth recipes are supported')
-    if recipe.get('repository') != 'diegoami/borg-reborn-rs':
+    if recipe.get('repository') not in ('diegoami/Parametrized-Borg', 'diegoami/borg-reborn-rs'):
         raise ValueError('unsupported source repository')
     if not COMMIT.fullmatch(recipe.get('source_commit', '')):
         raise ValueError('exact source commit required')

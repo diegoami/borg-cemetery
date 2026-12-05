@@ -1,7 +1,7 @@
 # Mage stalled at passable rubble
 
-[Targeting issue #979](https://github.com/diegoami/borg-reborn-rs/issues/979) ·
-[Restore Life Levels issue #978](https://github.com/diegoami/borg-reborn-rs/issues/978)
+[Targeting issue #979](https://github.com/diegoami/Parametrized-Borg/issues/979) ·
+[Restore Life Levels issue #978](https://github.com/diegoami/Parametrized-Borg/issues/978)
 
 The owner used Ctrl+S at turn 10,815,143 after stopping the Borg and
 before moving. The saved CL37 Gnome Mage is at (133,56) on DL1 with

@@ -1,6 +1,6 @@
 # Native death tools moved to borg-cemetery
 
-Original source: **diegoami/borg-reborn-rs**, commit
+Original source: **diegoami/Parametrized-Borg**, commit
 `83cf442a6bc6c1dec768cab2a1f22530c9caac1e` (2026-11-15).
 Original file hashes are retained in `PROVENANCE.json`; its GPL-2.0 licence
 is retained as `LICENSE`. Existing source comments describe earlier origins.

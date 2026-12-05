@@ -82,7 +82,7 @@ the analysis must not discard a useful finding because no tuning knob exists.
 
 ## CI stages
 
-1. **Run**: choose `borg-rs` or `borg-reborn-rs`, a source ref, explicit seeds,
+1. **Run**: choose `borg-rs` or `Parametrized-Borg`, a source ref, explicit seeds,
    birth menu indices and a turn cap. Resolve the source once, build once, verify
    `BUILD_ID`, run each seed once. Record the requested seeds before fetching.
    Natural deaths, turn caps, early stops, timeouts and harness failures stay
