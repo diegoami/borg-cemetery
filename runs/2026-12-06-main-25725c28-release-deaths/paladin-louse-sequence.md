@@ -56,3 +56,27 @@ The Paladin's max HP rises 51 to 114 in this stretch (CL3 to CL10 on louse kills
 - The Paladin sees the first louse on turn 8,418, 530 turns after arriving, and every rule that matters for the stay is already visible within 1,000 turns of that: `leaving` is set three times (8,821 by #1740, 9,241 by #1770, 9,327 by #1740), and none of them gets the Borg onto the staircase it stood on at 7,888.
 - The Borg never had to be in danger to stay: for 14,000 turns it was healthy, levelling, and the leave goals were set. Why the up-stair flow did not arrive from 9,330 on is **not established**: the notes name the flow ("Flowing toward up-stairs at cost N") and, 206 times, "Bored but unable to flow to up stairs", but not what blocked it (lice in the corridor is a guess, not checked).
 - Not established: whether a Recall read at full HP, before 22,418, would have completed (#758 refused it by a modelled 87 to 348 HP contact exposure; the model was never tested against a real read).
+
+## Replays with the two switches under trial (descriptive; not a measurement)
+
+Source: Parametrized-Borg branch `claude/peaceful-lovelace-h8acyf` (no PR), commits `bd6e167f` / `7e147553` / `0f857370` (`caution_breeder_push`, first named `caution_surround_push`) and `607a8da0` (`caution_breeder_trail`), both shipped at 0. Each replay is one start (Half-Troll Paladin 1647850739), from birth, with the setting given as `BORG_PARAM_<NAME>=1`.
+
+**Switches at 0.** The keys are byte-identical to the zoo cell (7,577 keys, `8183e7a4af94bd78`), dying to the giant white louse at 23,927. The other three non-Druid starts (Blackguard 312081895, Rogue 917392404, Human Blackguard 1348005521) are also identical with the switches at 0 and at 1 on the push build: the push never fired in them. The two Druid starts differ from the zoo by design (the branch carries `stair_scum_max_hp__druid: 30`).
+
+**`caution_breeder_push` = 1** (a departing Borg among breeders only, danger under 50% of HP and a free staircase within 8 grids does not retreat or back away). The first different key is at game turn 9,703. The Borg fights through and leaves by the up stairs at 9,810 (16 lice killed from 9,690 to 9,900, no retreat note in that window). Alive at game turn 100,000, CL5, DL1 (stair-cycling, 6,716 of 10,134 player turns resting); not diagnosed.
+
+**`caution_breeder_trail` = 1** (after a breeder kill with none in view, search on from where it died for 60 Borg turns). From birth it fires on a white worm mass kill at 3,634, the game takes another path and never meets the lice, so the lice case cannot be reproduced that way. Run on a scratch build that ignores breeder kills before game turn 8,400 (not the committed code, not in the repository): the first different key is at 8,428, the first think after the first kill (control steps west, trail steps east).
+
+| game turn | trail-on replay (scratch build) |
+|---|---|
+| 8,418 | first louse at (45,63) killed with a flask of oil |
+| 8,428 | "Breeder trail: searching on from the last breeder kill at 45,63 (7 grids to search)": east |
+| 8,438-8,448 | second louse at (45,64), next to the first kill; one flask misses, one kills it |
+| 8,458-8,540 | the trail goes on east (6 grids to search); rock lizards met, one killed |
+| 8,859 | "Breeder trail: nothing unexplored left near the last kill"; the trail ends |
+| 9,159 | exploration finished, leaves by the up stairs |
+
+Two lice killed and none seen after 8,448; the control killed about 13 by 8,844. The game's random sequence diverges at 8,428, so this does not show that the trail eradicated the colony or that it finds lice in general. Alive at 100,000, CL5, DL1. With `caution_breeder_push` also on, the push never fired (same keys as the trail alone).
+
+Nothing here is a claim of improvement (RULES 14): one start per arm, no prespecified endpoint.
+
