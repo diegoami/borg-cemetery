@@ -29,6 +29,8 @@ on a DL1 level and fighting a growing breeder colony until it dies. Evidence fro
   472,561). No "Breeders:" note in the whole game; no poison.
 - Both games arrived on the level at full HP and stayed on it until the death; the Borg fought the breeders it met, one at a time, as the colony grew.
 
+Issue: [Parametrized-Borg#1770](https://github.com/diegoami/Parametrized-Borg/issues/1770). Zoo reads: [main-head block](https://github.com/diegoami/borg-zoo/issues/756#issuecomment-7450110784), [500k run](https://github.com/diegoami/borg-zoo/issues/756#issuecomment-7450161838).
+
 ## Not established
 
 - How the colony built up and the first decision where the game could still have left the level (no replay).
