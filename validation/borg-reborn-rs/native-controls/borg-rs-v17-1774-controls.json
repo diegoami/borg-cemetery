@@ -1,0 +1,26 @@
+{
+  "schema": "borg-cemetery/native-validation-controls@1",
+  "purpose": "CI identity and export checks, not zoo comparison",
+  "source": {
+    "repository": "diegoami/Parametrized-Borg",
+    "change": "PR #1774: borg-core refreshed to borg-rs track-p 597f39e8 (patched-borg-c v17, units 0151-0154) on engine 57ec343de. The core's key stream changes (unit 0152, no repeat on device commands: item_use_no_repeat), so the CI core death control, seed 1021, plays the same death (a soldier, turn 4243, DL1) with another key stream; the earlier game stays retained as D-8d84193b (borg-rs-v16-1585-controls.json)",
+    "git_rev": "e52efde6a6e8aa53ea32d21e521c860b5fdbfbfe",
+    "pr_head": "dd338d5607f42de35ee0006e18695d67f5839532",
+    "note": "git_rev is the merge commit CI built (PR head merged with track-p); the dossier is CI's own export from that run (artifact ci-core-death-registry)",
+    "source_sha256": "4aed588f4358eb5adf842aad03225b6360d1cba2414f127d80e9526ce8212521"
+  },
+  "runs": [
+    {
+      "run": "core",
+      "case": "D-3a54ba8bedb0aae64b902927c5d2952e363a76d2ba4d49324df9254ea6783b26",
+      "command": "BORG_CORE=borg-rs BORG_CORE_OVERRIDES=off harness/run.sh OUT 1021 2 1 100000 menu",
+      "seed": 1021,
+      "race": "Elf",
+      "class": "Mage",
+      "death_cause": "a soldier",
+      "game_turns": 4243,
+      "depth": 1,
+      "keys_sha256": "a0d3fbcc801758d0de54785c4ccfc01103937886d512a8bc804b4fc3e63c5c3a"
+    }
+  ]
+}
