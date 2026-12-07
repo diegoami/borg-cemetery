@@ -9,7 +9,7 @@ Every confirmed natural death gets an immutable source/build/input identity, ori
 > validation evidence. See [POINTER.md](POINTER.md) for the seam
 > (`BORG_DEATH_RECORDS_DIR`) and storage ownership.
 
-Dossiers: 161; distinct starting conditions: 160; retained process attempts: 160 (including repeats). This registry is not a survival-rate estimate.
+Dossiers: 162; distinct starting conditions: 161; retained process attempts: 161 (including repeats). This registry is not a survival-rate estimate.
 
 | Case | Discussion | Actual source | Seed | Raw cause | Death turn | Diagnosis |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,6 +18,7 @@ Dossiers: 161; distinct starting conditions: 160; retained process attempts: 160
 | [D-13cd52e8f4b1762114a98a3c2d31e1c24b969adaac9833752d05e75dd94d83df](D-13cd52e8f4b1762114a98a3c2d31e1c24b969adaac9833752d05e75dd94d83df/report.md) | unassigned | `e6446749f1e5` | 1021 | Grip, Farmer Maggot's Dog | 3139 | unassessed |
 | [D-170652b5c20ab11efaba78134a6e014824e9192d12387bb8354792fb6e47d178](D-170652b5c20ab11efaba78134a6e014824e9192d12387bb8354792fb6e47d178/report.md) | unassigned | `4a7a851902b0` | 102 | Fang, Farmer Maggot's Dog | 3640 | unassessed |
 | [D-1c770144e34fb4444d5591e899e38ce7e97fcee8884bbff25b42a5d3b475d24a](D-1c770144e34fb4444d5591e899e38ce7e97fcee8884bbff25b42a5d3b475d24a/report.md) | unassigned | `e6446749f1e5` | 1042 | a cutpurse | 23577 | unassessed |
+| [D-3a54ba8bedb0aae64b902927c5d2952e363a76d2ba4d49324df9254ea6783b26](D-3a54ba8bedb0aae64b902927c5d2952e363a76d2ba4d49324df9254ea6783b26/report.md) | unassigned | `e52efde6a6e8` | 1021 | a soldier | 4243 | unassessed |
 | [D-4989529c3003e8072b815f9c21fb9c6db8f4b9f23292011f7eea342a8d3c45eb](D-4989529c3003e8072b815f9c21fb9c6db8f4b9f23292011f7eea342a8d3c45eb/report.md) | unassigned | `68e39b7e8480` | 1010 | Fang, Farmer Maggot's Dog | 9650 | unassessed |
 | [D-768af75b51b219f9f7474ef65e31a9b6b63b1d3559c255cc8537598d846c829a](D-768af75b51b219f9f7474ef65e31a9b6b63b1d3559c255cc8537598d846c829a/report.md) | unassigned | `e6446749f1e5` | 1031 | a crow | 3785 | unassessed |
 | [D-77c9b934e3953ff89e932b3f3930c932aa519fc4feebda141eb261e459711b72](D-77c9b934e3953ff89e932b3f3930c932aa519fc4feebda141eb261e459711b72/report.md) | unassigned | `e6446749f1e5` | 1020 | a kobold | 45752 | unassessed |
