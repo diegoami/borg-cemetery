@@ -10,7 +10,7 @@ Published alias: `D-591137f770a31f446cfa1868bd164bc8b4f882477e8e054b2feb275f0c85
 | --- | --- |
 | Cause | a blacklock mage |
 | Death turn | 496042 |
-| Program version | [608b670aefd1e4e2fe7825ed0af4cbc778a58616](https://github.com/diegoami/borg-reborn-rs/commit/608b670aefd1e4e2fe7825ed0af4cbc778a58616) |
+| Program version | [608b670aefd1e4e2fe7825ed0af4cbc778a58616](https://github.com/diegoami/Parametrized-Borg/commit/608b670aefd1e4e2fe7825ed0af4cbc778a58616) |
 
 ## Build, watch or play
 

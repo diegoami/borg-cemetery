@@ -33,7 +33,7 @@ The first displays an actual recorded frame; the second reexecutes and verifies 
 Install Git, Rust/Cargo, a C compiler, Make, CMake and the X11 development headers. Run from the cemetery checkout; use new output directories.
 
 ```bash
-git clone https://github.com/diegoami/borg-reborn-rs.git /tmp/cemetery-D-cd6452071f63f4192515975e41413eaddc8fe6e92fb59f97b0f3a1fdd8be3c5a-608b670a
+git clone https://github.com/diegoami/Parametrized-Borg.git /tmp/cemetery-D-cd6452071f63f4192515975e41413eaddc8fe6e92fb59f97b0f3a1fdd8be3c5a-608b670a
 git -C /tmp/cemetery-D-cd6452071f63f4192515975e41413eaddc8fe6e92fb59f97b0f3a1fdd8be3c5a-608b670a checkout 608b670aefd1e4e2fe7825ed0af4cbc778a58616
 BORG_IMPL=rust bash /tmp/cemetery-D-cd6452071f63f4192515975e41413eaddc8fe6e92fb59f97b0f3a1fdd8be3c5a-608b670a/harness/build.sh
 ```

@@ -10,7 +10,7 @@ Published alias: `D-cd6452071f63f4192515975e41413eaddc8fe6e92fb59f97b0f3a1fdd8be
 | --- | --- |
 | Cause | a kobold shaman |
 | Death turn | 327447 |
-| Program version | [608b670aefd1e4e2fe7825ed0af4cbc778a58616](https://github.com/diegoami/borg-reborn-rs/commit/608b670aefd1e4e2fe7825ed0af4cbc778a58616) |
+| Program version | [608b670aefd1e4e2fe7825ed0af4cbc778a58616](https://github.com/diegoami/Parametrized-Borg/commit/608b670aefd1e4e2fe7825ed0af4cbc778a58616) |
 
 ## Build, watch or play
 

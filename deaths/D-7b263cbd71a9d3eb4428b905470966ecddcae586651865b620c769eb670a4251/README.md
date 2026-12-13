@@ -10,7 +10,7 @@ Published alias: `D-7b263cbd71a9d3eb4428b905470966ecddcae586651865b620c769eb670a
 | --- | --- |
 | Cause | Orfax, Son of Boldor |
 | Death turn | 248817 |
-| Program version | [608b670aefd1e4e2fe7825ed0af4cbc778a58616](https://github.com/diegoami/borg-reborn-rs/commit/608b670aefd1e4e2fe7825ed0af4cbc778a58616) |
+| Program version | [608b670aefd1e4e2fe7825ed0af4cbc778a58616](https://github.com/diegoami/Parametrized-Borg/commit/608b670aefd1e4e2fe7825ed0af4cbc778a58616) |
 
 ## Build, watch or play
 
