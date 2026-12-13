@@ -8,9 +8,14 @@
 
 | Character | Race and class | Depth | State | Save | Evidence |
 | --- | --- | ---: | --- | --- | --- |
+| Borg | Human Druid | 6 | alive | [47812dbd8b5483b59dd6e9f213f76b8c6f1aa1693c3e962330083076d6b6da2e.save.gz](../characters/saves/47812dbd8b5483b59dd6e9f213f76b8c6f1aa1693c3e962330083076d6b6da2e.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Druid | 6 | alive | [71dfbc09cf01ac270fef2eec326b8af50b8f372b6ffabb703189a3ffaee98faf.save.gz](../characters/saves/71dfbc09cf01ac270fef2eec326b8af50b8f372b6ffabb703189a3ffaee98faf.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Mage | 2 | alive | [4126592bb99df24f215cb89eefb505f672ddd07d5509c917c5a72d318a7550bc.save.gz](../characters/saves/4126592bb99df24f215cb89eefb505f672ddd07d5509c917c5a72d318a7550bc.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Mage | 19 | alive | [f5ea312545c44351a8e6e551ca688df1ca433653b16823f9dc8ebeba985693db.save.gz](../characters/saves/f5ea312545c44351a8e6e551ca688df1ca433653b16823f9dc8ebeba985693db.save.gz?raw=true) | [characters](../characters/README.md) |
 | Borg261129191654 | Human Necromancer | 0 | alive | [character-slot.save.gz](../incidents/2026-11-29-watch-necromancer-lantern-brightness-3303615/character-slot.save.gz?raw=true) | [incidents/2026-11-29-watch-necromancer-lantern-brightness-3303615](../incidents/2026-11-29-watch-necromancer-lantern-brightness-3303615/README.md) |
 | Borg | Human Priest | 0 | alive | [22b66b03f17c9b1acfa74b887a7afd48ec3e51b64f9e003170306cd00052d07f.save.gz](../characters/saves/22b66b03f17c9b1acfa74b887a7afd48ec3e51b64f9e003170306cd00052d07f.save.gz?raw=true) | [characters](../characters/README.md) |
 | Borg | Human Ranger | 3 | alive | [4d43a6a462684619a5815f2114240ec7b08414edbef3ff4ec729829f22cafa6e.save.gz](../characters/saves/4d43a6a462684619a5815f2114240ec7b08414edbef3ff4ec729829f22cafa6e.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Human Ranger | 15 | alive | [33920262e5534d21f4e1dcd9f9b186e949f96ba841d254923d836b4c3e5c9621.save.gz](../characters/saves/33920262e5534d21f4e1dcd9f9b186e949f96ba841d254923d836b4c3e5c9621.save.gz?raw=true) | [characters](../characters/README.md) |
 | Borg | Human Warrior | 11 | alive | [79f31c76514afda0f13af2a35ccf3dd7b7f59a943fc964d0d2cedcb342b3562a.save.gz](../characters/saves/79f31c76514afda0f13af2a35ccf3dd7b7f59a943fc964d0d2cedcb342b3562a.save.gz?raw=true) | [characters](../characters/README.md) |
 
 ## Archived saves

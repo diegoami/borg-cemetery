@@ -1,10 +1,10 @@
 # The kit leash on one start: the Kobold Druid of borg-zoo run 44950087466
 
-An experiment on **one start**, for [borg-reborn-rs#840](https://github.com/diegoami/borg-reborn-rs/issues/840)
+An experiment on **one start**, for [Parametrized-Borg#840](https://github.com/diegoami/Parametrized-Borg/issues/840)
 (owner, 2026-11-22: "does the kit leash (the smaller the kit, the smaller the leash) change this
 game, and how?"). **One start is an anecdote.** Nothing here measures the kit leash; every
 general statement below is a hypothesis for [borg-zoo#589](https://github.com/diegoami/borg-zoo/issues/589)
-(borg-reborn-rs RULES 14, 20).
+(Parametrized-Borg RULES 14, 20).
 
 The start: seed 402790494, race 10 (Kobold), class 2 (Druid), suite classes-1800-big,
 100,000 game turns, exact boundary. On specimen `4.2.6-reborn-rust-fast-fragile-7f8c6b80`
@@ -22,7 +22,7 @@ Played on main `47b9bbb6`. The same arms on track-p `e2d8919e`, with a `town_hun
    It is a different game from the zoo's from **game turn 3,140**, before any kit setting can
    act: in the Alchemist, main buys 5 Phase Door and 1 Detect Invisible (75 + 15 gold) where the
    specimen bought 6 Phase Door (90). Bisected over main's merges: the change is
-   borg-reborn-rs#836 (#830/#831, "buy Detect Invisible with spare gold"), merged into the
+   Parametrized-Borg#836 (#830/#831, "buy Detect Invisible with spare gold"), merged into the
    specimen's line by #847's merge `5987e1fe` (`b9ea1b82` plays the specimen's key, `0a3889db`
    main's). One different key changes the next level and the rest of the game (gold found at
    5,670, CL2 at 8,231, CL5 at 23,093 against CL2 for life in the specimen). That is the RNG,
@@ -54,7 +54,7 @@ Played on main `47b9bbb6`. The same arms on track-p `e2d8919e`, with a `town_hun
 
 ## Build and method
 
-- borg-reborn-rs `origin/main` **`47b9bbb6`** (merge of #866), built with
+- Parametrized-Borg `origin/main` **`47b9bbb6`** (merge of #866), built with
   `BORG_IMPL=rust flock /tmp/angband-validation.lock harness/build.sh` (GCC 13.3, x86-64,
   `arg_order=rtl`, binary sha256 `03a35be7…afd1`). Default core: borg-rs (`borg_core=borg-rs`).
 - Each arm: `harness/run.sh OUT 402790494 10 2 100000 menu,exact` under the lock, settings as

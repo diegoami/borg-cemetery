@@ -2,7 +2,7 @@
 
 Source: borg-zoo run [44950087466](https://github.com/diegoami/borg-zoo/actions/runs/44950087466),
 experiment `reborn-fast-fragile-big`, specimen `4.2.6-reborn-rust-fast-fragile-7f8c6b80`
-(borg-reborn-rs `7f8c6b80`, PR #847, issue #842). Selection: every death of the arm
+(Parametrized-Borg `7f8c6b80`, PR #847, issue #842). Selection: every death of the arm
 `reborn-fastfrag-stats-ban` (`fast_fragile_policy = 1`, `fast_fragile_by_stats = 1`,
 `fast_fragile_no_heal = 1`) over classes-1800 starts 361-900, 100,000 game turns. The
 import page is [zoo-reborn-fast-fragile-big-44950087466](../zoo-reborn-fast-fragile-big-44950087466/README.md).
@@ -46,6 +46,6 @@ the small, medium and big tiers.
 - 390305857, Gnome Rogue (same play as the control): stunned by a blue yeek at 78,756.
   All 28 later hits "fail to harm" while the fight race says "1 turn to kill ... winning".
 - 1512540769, Human Priest (same play): retreats and backs up from white worm masses
-  ("32 > 1") until dead; compare borg-reborn-rs #876.
+  ("32 > 1") until dead; compare Parametrized-Borg #876.
 
 These are observations from the logs, not a diagnosis.

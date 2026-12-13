@@ -1,9 +1,9 @@
 # Flight Recall among white worm masses: the CL6 priest of borg-zoo run 44924461733
 
-Investigation for [borg-reborn-rs#876](https://github.com/diegoami/borg-reborn-rs/issues/876)
+Investigation for [Parametrized-Borg#876](https://github.com/diegoami/Parametrized-Borg/issues/876)
 ("don't refuse flight Recall when the attacking monsters are breeders"). One named
 case, one life: the replays below are branches of the same game, not samples
-(borg-reborn-rs RULES 12, 14).
+(Parametrized-Borg RULES 12, 14).
 
 **Result: the issue's premise does not hold for this game.** From game turn 45022
 until its death the priest had **no Word of Recall to read**. Every "Refusing flight
@@ -16,7 +16,7 @@ key and ends in the same death. Recall was never the way out of the worm pocket.
 | | |
 |---|---|
 | zoo run | [44924461733](https://github.com/diegoami/borg-zoo/actions/runs/44924461733) (`reborn-confusion-837-small`, suite `classes-1800-small`, start 76 of `toolkit/originals-20261108/starts.json`) |
-| specimen | `4.2.6-reborn-rust-confusion-da097a76`, borg-reborn-rs `da097a764239c64cdcdd0fb469d5a05577a6823e`, borg-rs core |
+| specimen | `4.2.6-reborn-rust-confusion-da097a76`, Parametrized-Borg `da097a764239c64cdcdd0fb469d5a05577a6823e`, borg-rs core |
 | arms that died | `reborn-confusion-csw` and `reborn-confusion-clw_walk`: same play hash, same game. `ctl` and `stuck` reached the turn cap alive |
 | character | Dunadan Priest, seed 399497898, race 8, class 3, menu letters, cap 100,000 game turns, exact turns |
 | arm settings | `borg_param_caution_confused_clw_cure=1`, `borg_param_town_confusion_cure_reserve=1` (csw; `evidence/zoo-config.txt`) |
@@ -45,7 +45,7 @@ another machine and toolchain path. The streams are what we compare.
 
 ## Step 1: why the check refuses (verified)
 
-Code: borg-reborn-rs `borg-core/src/borg_caution.rs`, same lines at da097a76 and at
+Code: Parametrized-Borg `borg-core/src/borg_caution.rs`, same lines at da097a76 and at
 `track-p` c432b786.
 
 - Every white worm mass counts as an "unmodelled spell/status risk" **because of its
@@ -143,7 +143,7 @@ contain. That is a constructed scenario, not this death, and was not run.
 2. **On DL1 it knew no up stair** (the stair to town). From 63000 on: 82 × "Looking
    for any stair", 40 × "Looking for Up Stair", 10 × "no up stairs found, exploring
    for them (rising)", 31 × "Flowing toward down-stairs", 5 × "no up stairs found,
-   going down", but it never takes a stair. borg-reborn-rs #862 (422246f5) and #871
+   going down", but it never takes a stair. Parametrized-Borg #862 (422246f5) and #871
    (bc12891d), both on `main`, change stair flight. Neither is in da097a76 or in
    `track-p` c432b786.
 3. It meleed worms from 64022 to its death (68 killed; 73 since 63000) while they
@@ -155,7 +155,7 @@ contain. That is a constructed scenario, not this death, and was not run.
 - `reproduce.sh`: build, the original replay, the diagnostic branches; checks
   `forecasts.txt`;
 - `diagnostic.patch`: the scratch patch on da097a76 (stderr diagnostics, the
-  forced allow). It was never pushed to any borg-reborn-rs branch;
+  forced allow). It was never pushed to any Parametrized-Borg branch;
 - `evidence/forecasts.txt`: all 147 forecasts (turn, HP, `recall_sources` =
   `BI_RECALL`, exposure, unknown, reachable, position);
 - `evidence/monsters-at-issue-turns.txt`: each monster's terms at 64022, 64932 and 66582;

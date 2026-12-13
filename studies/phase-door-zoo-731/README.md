@@ -1,6 +1,6 @@
 # Phase Door refusals in Zoo #731
 
-This case study follows [borg-reborn-rs #1073](https://github.com/diegoami/borg-reborn-rs/issues/1073)
+This case study follows [Parametrized-Borg #1073](https://github.com/diegoami/Parametrized-Borg/issues/1073)
 and the [four-arm Zoo run](https://github.com/diegoami/borg-zoo/actions/runs/45125828988).
 The [original Cemetery study](../lvl1-deaths-trackp-206cf4e7/README.md)
 covers the earlier fatal Priest and Blackguard starts. The two starts
@@ -42,7 +42,7 @@ survival effect across starts.
 
 ## Replay
 
-Use borg-reborn-rs `6cd5c8bf82459dc60328d1eb426eb9614385a19c`,
+Use Parametrized-Borg `6cd5c8bf82459dc60328d1eb426eb9614385a19c`,
 GCC with right-to-left call argument evaluation, the shipped borg-rs core
 and normal world. Use `harness/run.sh OUT SEED RACE CLASS 100000 menu,exact`.
 Set the two parameters in `BORG_TXT_SET` as recorded in

@@ -12,6 +12,7 @@ import re
 import statistics
 import subprocess
 from native.death_identity import canonical_id
+from replay_instructions import source_repository
 
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ('program', 'commit', 'source_sha256', 'binary_sha256', 'impl', 'inputs_dirty', 'git_dirty')
@@ -74,7 +75,7 @@ def normalize(directory, registry, program=None, revision=None):
     hashes = {name: hashlib.sha256((directory / name).read_bytes()).hexdigest()
               for name in ('record.json', 'build.json', 'assessment.json', 'summary.json', 'config.txt')
               if (directory / name).exists()}
-    report = (f'https://github.com/diegoami/{program}/blob/{revision}/docs/deaths/{directory.name}/report.md'
+    report = (f'https://github.com/diegoami/{source_repository(program)}/blob/{revision}/docs/deaths/{directory.name}/report.md'
               if revision else f'deaths/{directory.name}/README.md')
     return dict(registry=registry, case=directory.name, id=canonical_id(directory, record), build=build_identity,
                 family=family, seed=None if saved else seed,
@@ -110,7 +111,7 @@ def import_external(checkout, revision):
                 raise ValueError(f'Untracked metadata cannot be attributed to the pinned revision: {relative}')
     rows = [normalize((checkout / p).parent, 'reborn-historical', 'borg-reborn-rs', revision) for p in records]
     return dict(name='reborn-historical', description='Historical borg-reborn-rs archive; dossiers remain in that repository',
-                repository='diegoami/borg-reborn-rs', revision=revision, records=rows)
+                repository='diegoami/Parametrized-Borg', revision=revision, records=rows)
 
 
 def build_id(row):
