@@ -8,7 +8,12 @@
 
 | Character | Race and class | Depth | State | Save | Evidence |
 | --- | --- | ---: | --- | --- | --- |
+| Borg | Dwarf Mage | 1 | alive | [4fb980f989eddf0eb0f62e00bfcb794a4df8e8a7fff6af9f06c7adedf78977c0.save.gz](../characters/saves/4fb980f989eddf0eb0f62e00bfcb794a4df8e8a7fff6af9f06c7adedf78977c0.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Elf Ranger | 1 | alive | [05345649bae7035e1614f39782be2dadc2f728848a2b99fe30af4824cfb7b3ab.save.gz](../characters/saves/05345649bae7035e1614f39782be2dadc2f728848a2b99fe30af4824cfb7b3ab.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Half-Elf Druid | 1 | alive | [1e3eb2072159f4ff5a5fc9b491a3f563e7e46951f2734fc7c4d073873542387e.save.gz](../characters/saves/1e3eb2072159f4ff5a5fc9b491a3f563e7e46951f2734fc7c4d073873542387e.save.gz?raw=true) | [characters](../characters/README.md) |
 | Borg | Half-Elf Warrior | 3 | alive | [Borg](../validation/borg-reborn-rs/p6-final-reconciliation-814/runs/named-default/save/Borg?raw=true) | [validation/borg-reborn-rs/p6-final-reconciliation-814](../validation/borg-reborn-rs/p6-final-reconciliation-814/README.md) |
+| Borg | Half-Troll Paladin | 1 | alive | [7bc6721acad03e93d16fb84941af3ccad1e6817f10049549761b9e0aa18e8ebd.save.gz](../characters/saves/7bc6721acad03e93d16fb84941af3ccad1e6817f10049549761b9e0aa18e8ebd.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Kobold Necromancer | 1 | alive | [b632536f21f1a66d169b7010e8c63027fad345424d8cf1d214c545d0daf79fbd.save.gz](../characters/saves/b632536f21f1a66d169b7010e8c63027fad345424d8cf1d214c545d0daf79fbd.save.gz?raw=true) | [characters](../characters/README.md) |
 
 ## Archived saves
 
