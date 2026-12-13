@@ -1,9 +1,9 @@
-# Human Druid 102023799: death in a giant white mouse colony after judging it unstoppable (borg-reborn-rs #556, `caution_breeder_stoppable` arm)
+# Human Druid 102023799: death in a giant white mouse colony after judging it unstoppable (Parametrized-Borg #556, `caution_breeder_stoppable` arm)
 
 **Dossier:** [`deaths/D-da2d8ad044d97f1fd5de584c56d2cfae7d7f03f6616ed8013d723c7333d4a3ab`](../../deaths/D-da2d8ad044d97f1fd5de584c56d2cfae7d7f03f6616ed8013d723c7333d4a3ab/)
 
 ## Provenance
-- **Source:** diegoami/borg-reborn-rs `cfd011a6b2ff41385c0b6445b26f55132d0a53dd`, branch `task/T556-breeder-avoid` (PR #632, open). That is main `3ba17e2c` plus #556's redesign: "kill breeders first; flee only what cannot be stopped". Clean build (`git_dirty=no`), source hash `1f41b613…`, binary `94e912c0…`, engine upstream `42cd156ac`.
+- **Source:** diegoami/Parametrized-Borg `cfd011a6b2ff41385c0b6445b26f55132d0a53dd`, branch `task/T556-breeder-avoid` (PR #632, open). That is main `3ba17e2c` plus #556's redesign: "kill breeders first; flee only what cannot be stopped". Clean build (`git_dirty=no`), source hash `1f41b613…`, binary `94e912c0…`, engine upstream `42cd156ac`.
 - **Run:** `BORG_CORE=borg-rs BORG_TXT_SET="borg_param_caution_breeder_stoppable=1" harness/run.sh OUT 102023799 0 2 100000 exact,menu`. classes-18's Human Druid (race 0, class 2), 100,000 game turns. The shipped `harness/borg.txt` with one line rewritten: the #556 switch on, its companions at their shipped values (births weight 200%, attack window 10 Borg turns).
 - **Outcome:** killed by a giant white mouse on DL1 at game turn 11,412, CL3.
 - **Reproduction:** verified. The key stream equals the same arm's run in the local classes-18 comparison.
@@ -28,7 +28,7 @@
 ## Reading
 The switch's decision was wrong on its inputs, not its rule. It judged the colony unstoppable on melee alone, while the Druid carried 18 flasks that each kill a mouse in one throw. Three mice at 0.39 births a turn were well within reach of a thrower.
 
-Found for borg-reborn-rs #556:
+Found for Parametrized-Borg #556:
 1. The kill rate must count thrown objects (`best_throw`, the attack planner's own choice of what to throw).
 2. A flight with no known staircase has nowhere to go. Fox Form (#551, shipped off) would at least make the Druid faster than the mice.
 3. Whether a CL1 character should flee at all with no staircase known, instead of fighting on, is a further question for the owner.

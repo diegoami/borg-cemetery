@@ -1,7 +1,7 @@
 # Local threat-weighted stair flight evidence (#765)
 
 These records cover the earlier local, directional arm described in
-[borg-reborn-rs PR #769](https://github.com/diegoami/borg-reborn-rs/pull/769).
+[Parametrized-Borg PR #769](https://github.com/diegoami/Parametrized-Borg/pull/769).
 The separate [Zoo pilot #524](https://github.com/diegoami/borg-zoo/issues/524)
 uses the later reviewed branch head.
 
@@ -15,7 +15,7 @@ retries each represent one life.
 ## Reproduction
 
 Build the original source with `harness/build.sh`. The pinned
-[scratch runner](https://github.com/diegoami/borg-reborn-rs/blob/e4bcb70f58b3d63b06b2c8fb6ba0fcb106e21786/scratch-757/zrun.py)
+[scratch runner](https://github.com/diegoami/Parametrized-Borg/blob/e4bcb70f58b3d63b06b2c8fb6ba0fcb106e21786/scratch-757/zrun.py)
 takes the game directory and the source harness directory followed by
 the output directory, seed, race index, class index and turn cap. Use the
 row from the manifest and pass the following overrides.

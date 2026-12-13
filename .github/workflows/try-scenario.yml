@@ -14,7 +14,7 @@ on:
       candidate_program:
         description: Alternative Borg project
         type: choice
-        options: [borg-rs, borg-reborn-rs]
+        options: [borg-rs, Parametrized-Borg]
         required: true
       candidate_ref:
         description: Alternative Borg commit or tag
@@ -66,14 +66,15 @@ jobs:
           program, ref = (data['origin']['program'], data['origin']['source_commit'])
           if os.environ['ROLE'] == 'candidate':
               program, ref = os.environ['CANDIDATE_PROGRAM'], os.environ['CANDIDATE_REF']
-          if program not in ('borg-rs', 'borg-reborn-rs') or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._/+-]{0,199}', ref):
+          if program not in ('borg-rs', 'borg-reborn-rs', 'Parametrized-Borg') or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._/+-]{0,199}', ref):
               raise ValueError('invalid program or ref')
+          repository = 'Parametrized-Borg' if program == 'borg-reborn-rs' else program
           with open(os.environ['GITHUB_OUTPUT'], 'a') as stream:
-              stream.write(f'program={program}\nref={ref}\nscenario={scenario}\n')
+              stream.write(f'repository={repository}\nref={ref}\nscenario={scenario}\n')
           PY
       - uses: actions/checkout@v4
         with:
-          repository: diegoami/${{ steps.version.outputs.program }}
+          repository: diegoami/${{ steps.version.outputs.repository }}
           ref: ${{ steps.version.outputs.ref }}
           path: target-borg
           persist-credentials: false

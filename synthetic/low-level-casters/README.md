@@ -60,7 +60,7 @@ Use a new output path for every attempt. Rebuild/source identity checks apply; a
 
 ## Equipment execution dependency
 
-Reborn [#382](https://github.com/diegoami/borg-reborn-rs/issues/382) owns the caster build-application extension. Current record application supports Human Warrior only. All 14 observed cases, including their normalized equipment/pack sets, remain `requires_caster_build_adapter`. The 37 frame-less and two hash-less-frame dossiers also require qualified observation capture before a build can be reconstructed. Save scenarios require original-build qualification and fresh-Borg restart semantics; they do not gain current-build compatibility from appearing here.
+Reborn [#382](https://github.com/diegoami/Parametrized-Borg/issues/382) owns the caster build-application extension. Current record application supports Human Warrior only. All 14 observed cases, including their normalized equipment/pack sets, remain `requires_caster_build_adapter`. The 37 frame-less and two hash-less-frame dossiers also require qualified observation capture before a build can be reconstructed. Save scenarios require original-build qualification and fresh-Borg restart semantics; they do not gain current-build compatibility from appearing here.
 
 Next equipment selection should use the observed equipped slots, pack resources and spell state together: preserve an observed baseline, then specify matched armor/weight, casting-stat/protection and escape-stock variants with explicit assumptions. Do not infer spell success or manufacture missing item properties from descriptions. The source contract must retain learned/forgotten spell state, book availability, mana recalculation, item legality/knowledge and fail-closed tests before these variants run.
 

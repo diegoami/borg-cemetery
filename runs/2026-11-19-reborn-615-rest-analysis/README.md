@@ -1,12 +1,12 @@
-# Where and when the Borg rests (borg-reborn-rs#615, step 1)
+# Where and when the Borg rests (Parametrized-Borg#615, step 1)
 
-borg-reborn-rs#615 asks for an analysis before any rule: for every rest,
+Parametrized-Borg#615 asks for an analysis before any rule: for every rest,
 its kind and grid, whether and how soon it was interrupted, and the deaths
 soon after an interrupted rest. This is that analysis, on one build and 108
 games. It is a lead, not a measurement (no zoo run).
 
 ## The run
-- **Build:** borg-reborn-rs main `6370643d` (borg-rs core, the shipped
+- **Build:** Parametrized-Borg main `6370643d` (borg-rs core, the shipped
   `harness/borg.txt`), plus a local diagnostic that was never committed
   ([rest-diag.patch](rest-diag.patch)). Whenever the Borg starts a rest (an
   `R` key at the head of the key queue or after Escape), it appends one line

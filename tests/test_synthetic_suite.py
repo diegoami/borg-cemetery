@@ -22,7 +22,7 @@ class FakeAdapter:
     def describe(self, commit, contracts, cores=()):
         if self.mode == 'unsupported':
             raise s.ExecutionError('unsupported', 'capability absent')
-        return dict(repository='diegoami/borg-reborn-rs', commit=commit, contracts=sorted(contracts),
+        return dict(repository='diegoami/Parametrized-Borg', commit=commit, contracts=sorted(contracts),
                     capabilities_sha256='d' * 64,
                     build=dict(impl='rust', git_rev=commit, git_dirty='no', inputs_dirty='no',
                                binary_sha256='b' * 64, source_sha256='c' * 64))
@@ -85,7 +85,7 @@ class SuiteTest(unittest.TestCase):
                              candidate_screen=dict(kind='low_hp_candidate', hp_threshold=2),
                              character_builds=[dict(id='birth', race_idx=0, class_idx=0, core='reborn', start='birth',
                                                     profile='profile.txt', profile_sha256=s.sha(self.profile))],
-                             runtime=dict(repository='diegoami/borg-reborn-rs', commit='a' * 40))
+                             runtime=dict(repository='diegoami/Parametrized-Borg', commit='a' * 40))
         self.path = self.root / 'suite.json'
         self.save()
 
@@ -153,6 +153,13 @@ class SuiteTest(unittest.TestCase):
         actual = s.run_suite(self.path, self.root, self.root / 'comparison', adapter=FakeAdapter())
         expected = copy.deepcopy(actual)
         self.assertEqual(s.verify_results(actual, expected), 4)
+        legacy = copy.deepcopy(expected)
+        for field in ('requested_runtime', 'build_identity'):
+            legacy[field]['repository'] = 'diegoami/borg-reborn-rs'
+        self.assertEqual(s.verify_results(actual, legacy), 4)
+        legacy['build_identity']['repository'] = 'diegoami/borg-rs'
+        with self.assertRaisesRegex(ValueError, 'source identity mismatch: repository'):
+            s.verify_results(actual, legacy)
         for mutation in ('keys', 'state', 'messages', 'missing_digest', 'missing_case',
                          'duplicate_case', 'status', 'runtime', 'near_death', 'source',
                          'manifest', 'death_cause', 'minimum_hp'):

@@ -1,6 +1,6 @@
 # Track R R3 defence validation
 
-Retained evidence from borg-reborn-rs task #365, published here at the
+Retained evidence from Parametrized-Borg task #365, published here at the
 owner's request. All off/check/switch full modes match 45 exact M13 donor
 play streams; both shadow modes report zero mismatches. Donor commit:
 1443c2d1b97d110ffbf5ae420d6c6b97ac15f7ea. Receiving runtime input:
@@ -17,7 +17,7 @@ retained registry. The source repository keeps an immutable receipt.
 
 Numeric IDs inside original records remain provisional and scoped by the
 reported source registry/artifact. Central final-ID assignment (#344 in
-borg-reborn-rs) remains pending; no new canonical D-number is claimed.
+Parametrized-Borg) remains pending; no new canonical D-number is claimed.
 Do not count repeated modes/exports, fault attempts or constructed cases as
 independent lives. Original published records are not removed or renumbered.
 

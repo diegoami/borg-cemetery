@@ -1,6 +1,6 @@
 # Late inventory and Home on a Gnome Mage
 
-This bank contains four constructed starts and two living continuations for Track P [quiver headroom #1168](https://github.com/diegoami/borg-reborn-rs/issues/1168) and [Zoo #764](https://github.com/diegoami/borg-zoo/issues/764). All six files derive from one [observed CL37 Mage save at turn 10815143](../mage-rubble-10815143). Each replay starts with fresh Borg memory and saved engine RNG.
+This bank contains four constructed starts and two living continuations for Track P [quiver headroom #1168](https://github.com/diegoami/Parametrized-Borg/issues/1168) and [Zoo #764](https://github.com/diegoami/borg-zoo/issues/764). All six files derive from one [observed CL37 Mage save at turn 10815143](../mage-rubble-10815143). Each replay starts with fresh Borg memory and saved engine RNG.
 
 [Receipts](receipts.json) identify the source, build, save bytes, effective configurations and stream hashes. Trials used the shipped borg-rs core at `c5501d3c5aeac2449fc47ed6ca6efe2fbafdd894`, live town planning and no errands.
 
@@ -15,7 +15,7 @@ Using the pinned engine's native level transition, move a private copy of the ob
 
 Both runs reached their 3,000-turn cap alive. Removing 260 shots recovered exactly 104 lb. Both first visits sold Restore Mana and bought no devices. This is a named headroom test. Store observations after divergence may differ.
 
-The [#1168 candidate receipt](quiver-candidate.json) reuses the 300-shot save with reserve 40. The candidate discarded 170 pebbles and reached its cap alive, with 63.2 lb still above the allowance and seven free pack slots at first departure. The option is shipped off in [the draft](https://github.com/diegoami/borg-reborn-rs/pull/1171).
+The [#1168 candidate receipt](quiver-candidate.json) reuses the 300-shot save with reserve 40. The candidate discarded 170 pebbles and reached its cap alive, with 63.2 lb still above the allowance and seven free pack slots at first departure. The option is shipped off in [the draft](https://github.com/diegoami/Parametrized-Borg/pull/1171).
 
 ## Equipped CL45 starts
 
