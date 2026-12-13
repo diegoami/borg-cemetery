@@ -4,7 +4,7 @@ Curated dossiers retained in this checkout.
 
 Recomputed from `deaths/D*/record.json` and accompanying identity/summary/assessment files in this checkout.
 
-Input inventory SHA-256: `3ac26e208168f1c7f9534c0b6d8c280cb68d64559ab27c86b7b776d85efff8e9`.
+Input inventory SHA-256: `f7692d11190a7f2baf5a8d2cc336fb9052773e30c923ef5256c474f7dbb70055`.
 
 The companion snapshot for an external source retains normalized statistical fields and per-file hashes, not raw logs, saves or executables. Unknown seeds are not replaced by requested seed values.
 
@@ -19,8 +19,8 @@ The companion snapshot for an external source retains normalized statistical fie
 | a grey mold | 14 |
 | Grip, Farmer Maggot's Dog | 14 |
 | a fatal wound | 13 |
+| a floating eye | 12 |
 | a cave spider | 11 |
-| a floating eye | 11 |
 | a giant white mouse | 10 |
 | a small kobold | 9 |
 | a cutpurse | 9 |
@@ -58,6 +58,7 @@ The companion snapshot for an external source retains normalized statistical fie
 | an apprentice | 1 |
 | a kobold archer | 1 |
 | a large kobold | 1 |
+| stat drain | 1 |
 | a yellow jelly | 1 |
 | a giant green frog | 1 |
 | a green worm mass | 1 |
@@ -79,9 +80,9 @@ Among retained death dossiers only; no comparison of survival performance is imp
 
 | Metric | Known records | Minimum | Median | Mean | Maximum |
 | --- | --- | --- | --- | --- | --- |
-| turn | 387 | 160 | 16670 | 124970.67 | 5771896 |
-| depth | 357 | 0 | 1 | 1.78 | 20 |
-| level | 357 | 1 | 2 | 3.80 | 31 |
+| turn | 389 | 160 | 16670 | 124444.54 | 5771896 |
+| depth | 359 | 0 | 1 | 1.77 | 20 |
+| level | 359 | 1 | 3 | 3.80 | 31 |
 
 ## Characters
 
@@ -99,6 +100,7 @@ Among retained death dossiers only; no comparison of survival performance is imp
 | Half-Troll Necromancer | 7 |
 | Half-Elf Mage | 7 |
 | Elf Rogue | 7 |
+| Half-Troll Priest | 7 |
 | Human Mage | 7 |
 | Dunadan Necromancer | 7 |
 | Dwarf Necromancer | 7 |
@@ -107,7 +109,6 @@ Among retained death dossiers only; no comparison of survival performance is imp
 | Elf Druid | 6 |
 | Kobold Druid | 6 |
 | Gnome Druid | 6 |
-| Half-Troll Priest | 6 |
 | Half-Orc Necromancer | 6 |
 | Hobbit Ranger | 6 |
 | Dunadan Ranger | 6 |
@@ -165,6 +166,7 @@ Among retained death dossiers only; no comparison of survival performance is imp
 | Gnome Rogue | 1 |
 | Hobbit Warrior | 1 |
 | Hobbit Blackguard | 1 |
+| Half-Troll Rogue | 1 |
 | Half-Troll Mage | 1 |
 | High-Elf Rogue | 1 |
 | Dunadan Rogue | 1 |
