@@ -10,7 +10,7 @@ Published alias: `D-9f954f62c3a9d5dd1331868a16af05271419964adb8139cf7a3dd58a5342
 | --- | --- |
 | Cause | a floating eye |
 | Death turn | 14659 |
-| Program version | [d6a9412c6c3479e0460109e2b26194fdb0f31618](https://github.com/diegoami/borg-reborn-rs/commit/d6a9412c6c3479e0460109e2b26194fdb0f31618) |
+| Program version | [d6a9412c6c3479e0460109e2b26194fdb0f31618](https://github.com/diegoami/Parametrized-Borg/commit/d6a9412c6c3479e0460109e2b26194fdb0f31618) |
 
 ## Build, watch or play
 

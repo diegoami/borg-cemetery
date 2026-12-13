@@ -10,7 +10,7 @@ Published alias: `D-78c111c8d879d1047313cba5281871261926ab478c9ce5f53dc8fdd8bab7
 | --- | --- |
 | Cause | stat drain |
 | Death turn | 30620 |
-| Program version | [d6a9412c6c3479e0460109e2b26194fdb0f31618](https://github.com/diegoami/borg-reborn-rs/commit/d6a9412c6c3479e0460109e2b26194fdb0f31618) |
+| Program version | [d6a9412c6c3479e0460109e2b26194fdb0f31618](https://github.com/diegoami/Parametrized-Borg/commit/d6a9412c6c3479e0460109e2b26194fdb0f31618) |
 
 ## Build, watch or play
 
