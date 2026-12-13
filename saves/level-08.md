@@ -4,6 +4,13 @@
 
 [All character levels](README.md) · [Download and use a save](README.md#using-a-save)
 
+## Individual downloads
+
+| Character | Race and class | Depth | State | Save | Evidence |
+| --- | --- | ---: | --- | --- | --- |
+| Borg | Dwarf Priest | 1 | alive | [c322b12de7b4f5ea9448d0742d170a87cf4f06b041e613b2a48fb735d87bcdaf.save.gz](../characters/saves/c322b12de7b4f5ea9448d0742d170a87cf4f06b041e613b2a48fb735d87bcdaf.save.gz?raw=true) | [characters](../characters/README.md) |
+| Borg | Half-Elf Rogue | 1 | alive | [655f122d8dce86f2b59ee43a51aac4cb65c89375c1bb01d43e359391bb20514e.save.gz](../characters/saves/655f122d8dce86f2b59ee43a51aac4cb65c89375c1bb01d43e359391bb20514e.save.gz?raw=true) | [characters](../characters/README.md) |
+
 ## Archived saves
 
 ### balanced-999-incidents / bank-43979480269.tgz

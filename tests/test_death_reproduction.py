@@ -34,7 +34,7 @@ class ReproductionTest(unittest.TestCase):
         r.write(self.root / 'record.json', self.original)
         r.write(self.root / 'runtime.json', dict(binary_sha256='c' * 64, game_data_files={}))
         self.recipe = dict(schema='borg-cemetery/native-death-recipe@1', start='birth',
-            repository='diegoami/borg-reborn-rs', source_commit='a' * 40,
+            repository='diegoami/Parametrized-Borg', source_commit='a' * 40,
             source_sha256='b' * 64, binary_sha256='c' * 64, seed=202, race_idx=8,
             class_idx=2, turn_cap=200, flags='menu', environment={})
         for key, name in [('record', 'record.json'), ('runtime', 'runtime.json'),

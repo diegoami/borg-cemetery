@@ -2,11 +2,11 @@
 
 This is one diagnostic replay of the Half-Elf Necromancer `453254028`
 in [D-88768638](../../deaths/D-88768638033650b62916128147e2e9ee8ce6e53590c6d119d2d538df88f09e08/analysis.md).
-It answers the handoff question in [borg-reborn-rs #1132](https://github.com/diegoami/borg-reborn-rs/issues/1132).
+It answers the handoff question in [Parametrized-Borg #1132](https://github.com/diegoami/Parametrized-Borg/issues/1132).
 Coordinates below are `(x,y)`.
 
 An unmodified build at
-[`d8b55d647ec941676ac2449ad97a786ecf8f235f`](https://github.com/diegoami/borg-reborn-rs/commit/d8b55d647ec941676ac2449ad97a786ecf8f235f)
+[`d8b55d647ec941676ac2449ad97a786ecf8f235f`](https://github.com/diegoami/Parametrized-Borg/commit/d8b55d647ec941676ac2449ad97a786ecf8f235f)
 reproduced the death at turn 77,923. Its keys, messages and states matched
 the dossier. The diagnostic build added only the stderr observations in
 [trace.patch](trace.patch). It ended at turn 77,500, with its three game
@@ -34,7 +34,7 @@ identical game streams and neither reproduced the historical death.
 
 ### Replay
 
-Use a clean scratch checkout of `borg-reborn-rs` at the commit above.
+Use a clean scratch checkout of `Parametrized-Borg` at the commit above.
 Install CMake, GCC on x86-64, Rust, Python 3 and `flock`. Run the checkout's
 `scripts/setup.sh` to fetch its pinned vendor sources and native Cemetery
 tools (`death-tools-pin.txt` at `4697893660942ed142744306c634583ec630f88a`).

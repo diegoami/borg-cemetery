@@ -19,6 +19,7 @@ import tempfile
 import time
 import urllib.request
 from human_comparison import recording_comparison, markdown as comparison_markdown, prose as comparison_prose
+from replay_instructions import source_repository
 
 ROOT = Path(__file__).resolve().parents[1]
 # Optional recording integration, separate from the original recorder-off build.
@@ -145,7 +146,7 @@ def checkout(cache, program, commit):
         dest.mkdir(parents=True, exist_ok=True)
         if not initialized:
             run(['git', 'init', '-q', dest])
-        run(['git', '-C', dest, 'fetch', '--depth', '1', f'https://github.com/diegoami/{program}.git', commit])
+        run(['git', '-C', dest, 'fetch', '--depth', '1', f'https://github.com/diegoami/{source_repository(program)}.git', commit])
         run(['git', '-C', dest, 'checkout', '--detach', 'FETCH_HEAD'])
     head = subprocess.check_output(['git', '-C', str(dest), 'rev-parse', 'HEAD'], text=True).strip()
     dirty = subprocess.check_output(['git', '-C', str(dest), 'status', '--porcelain'], text=True).strip()

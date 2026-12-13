@@ -350,7 +350,7 @@ without a separately authorized action.
 
 Publish a versioned adapter and portable scenario-bundle contract, with capability
 levels for metadata, chronology, reconstruction, shared-save trials and private
-continuation. Start with borg-rs and borg-reborn-rs adapters, but require no
+continuation. Start with borg-rs and Parametrized-Borg adapters, but require no
 sibling checkout, owner-specific repository name, fixed filesystem path or CI
 provider. Native C and Neo projects can add adapters; sharing record syntax does
 not make their seeds, clocks, observations or save formats interchangeable.

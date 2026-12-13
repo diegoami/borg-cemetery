@@ -1,17 +1,17 @@
-# Dunadan Rogue 381988580: two hasted soldiers, a walk to the stairs, borg-reborn-rs 7f8c6b80
+# Dunadan Rogue 381988580: two hasted soldiers, a walk to the stairs, Parametrized-Borg 7f8c6b80
 
 - **Dossier:** [D-d97a18672a49](../../deaths/D-d97a18672a492587c9acbfede7f83106d2dbf6bca390faa93200127d89e4f46d/README.md). It is imported by #109 (`runs/2026-11-22-fastfrag-stats-ban`), so the link works once #109 is merged.
 - **Source:** borg-zoo run [44950087466](https://github.com/diegoami/borg-zoo/actions/runs/44950087466), experiment `reborn-fast-fragile-big` (borg-zoo#596), specimen `4.2.6-reborn-rust-fast-fragile-7f8c6b80`, suite `classes-1800-big`, arm `reborn-fastfrag-stats-ban`.
 - **Character:** Dunadan Rogue, race 8, class 6, seed 381988580.
 - **Outcome:** killed by a soldier at game turn 62,965, CL4, DL2, after 8,497 keys.
 - **One life, not two samples:** the `reborn-fastfrag-ctl` arm plays the same key stream. The fast-fragile policy is not involved: at HP 23–28 the soldier is not "fast-fragile by stats" (`fast_fragile_kill_turns` 2 × 9.8 HP per turn = 19.6 HP, see the CLW branch below). So the heal ban never applied.
-- **Engine:** upstream Angband `574b618c`. Every game rule below cites `engine/angband` at that commit (borg-reborn-rs RULES 16).
+- **Engine:** upstream Angband `574b618c`. Every game rule below cites `engine/angband` at that commit (Parametrized-Borg RULES 16).
 
 ## Reproduction (verified)
 
 The zoo artifact host was not reachable from this session. Instead, the game was rebuilt from birth and replayed.
 
-- **Build:** borg-reborn-rs `7f8c6b80`, source sha256 `4ef15001…` (equal to the dossier's), rustc 1.100.0, built at the zoo's path.
+- **Build:** Parametrized-Borg `7f8c6b80`, source sha256 `4ef15001…` (equal to the dossier's), rustc 1.100.0, built at the zoo's path.
 - **Binary:** the bytes differ from the zoo's (`6098359c…`) because of the build environment. The game streams do not differ.
 - **How it ran:** through borg-zoo's own adapter (`zoo.borgrs.build` and `run_cell` with logs kept; [probe/zoo_cell.py](probe/zoo_cell.py)). It wrote the same `borg.txt` (sha256 `a98d1bb5…`).
 - **Result:** every stream equals the dossier's recorded hash:
@@ -30,7 +30,7 @@ The engine-state evidence below comes from a **probe build**: 7f8c6b80 plus [pro
 - dumps the screen, the inventory and the Black Market/Alchemist stock on arrival in town;
 - optionally injects keys at a given key count.
 
-Without injection the probe replays the same three hashes, so it does not change the game. The probe is not proposed for borg-reborn-rs.
+Without injection the probe replays the same three hashes, so it does not change the game. The probe is not proposed for Parametrized-Borg.
 
 ## The chase, turn by turn
 
@@ -193,7 +193,7 @@ With 375 gold the rogue could have bought, for example, 25 flasks (75 gold) and 
 ## 6. Counterfactuals on the exact game
 
 **Method.**
-- One named case, under the shared lock (borg-reborn-rs RULES 17, 20).
+- One named case, under the shared lock (Parametrized-Borg RULES 17, 20).
 - The probe replays the original keys from birth. When the key count reaches the think's boundary, it feeds one action instead of the Borg's. Then the unchanged Borg plays on to the 100,000-turn cap.
 - The actions are `ESC ESC r e` (read Phase Door), `ESC ESC q c` (quaff CLW) and `ESC ESC + <dir>` (melee). `ESC ESC r e` is the Borg's own key sequence for Phase Door at 36,185.
 - Each branch's keys equal the original up to the injection.
@@ -220,16 +220,16 @@ With 375 gold the rogue could have bought, for example, 25 flasks (75 gold) and 
 
 Every death after an escape in these branches comes back to the walk to the stairs, or to the fight, with a hasted soldier behind it.
 
-## Defects (filed in borg-reborn-rs; thresholds are hypotheses, RULES 14)
+## Defects (filed in Parametrized-Borg; thresholds are hypotheses, RULES 14)
 
-- borg-reborn-rs#907: monster haste is not counted by `borg_danger` or by "Desperate for Stairs (three)"'s faster-neighbour test.
-- borg-reborn-rs#908: "Desperate for Stairs (three)" keeps walking while it is hit every step, ahead of Phase Door and #457's outmatched heal.
-- borg-reborn-rs#909: CLW's random band skip is certain when danger ≥ max HP (non-priest), so the one turn a CLW was allowed it could not fire.
+- Parametrized-Borg#907: monster haste is not counted by `borg_danger` or by "Desperate for Stairs (three)"'s faster-neighbour test.
+- Parametrized-Borg#908: "Desperate for Stairs (three)" keeps walking while it is hit every step, ahead of Phase Door and #457's outmatched heal.
+- Parametrized-Borg#909: CLW's random band skip is certain when danger ≥ max HP (non-priest), so the one turn a CLW was allowed it could not fire.
 - borg-reborn-rs#910: the fight race declares "winning" on a 2.5 HP expected margin and ignores unseen group members.
-- borg-reborn-rs#911: a sleeping named scare at danger 0 makes the Borg leave a Potion of Speed two squares away.
-- Gold and oil: existing borg-reborn-rs#840 (kit restock, remedy a) and #810 (surplus gold). No new issue.
+- Parametrized-Borg#911: a sleeping named scare at danger 0 makes the Borg leave a Potion of Speed two squares away.
+- Gold and oil: existing Parametrized-Borg#840 (kit restock, remedy a) and #810 (surplus gold). No new issue.
 
-## The new switches on the exact game (borg-reborn-rs#907–#911)
+## The new switches on the exact game (Parametrized-Borg#907–#911)
 
 **Setup.**
 - The code of the five task branches (`task/T907-haste-speed` … `task/T911-scary-pickup`, track P) was ported onto 7f8c6b80 in a scratch tree: [counterfactuals/switches-port-7f8c6b80.patch](counterfactuals/switches-port-7f8c6b80.patch).
@@ -259,9 +259,9 @@ Every death after an escape in these branches comes back to the walk to the stai
 - **908 with 907b.** The danger is 84 at 62,899: no retreat, a Phase Door at once at HP 23, then a CLW.
 - **910 alone** does not attack at 62,892. It then walks to the stairs and dies, as the original did one turn later. With 908 as well, it lives.
 
-## The same switches on track-p (borg-reborn-rs 608d9fed)
+## The same switches on track-p (Parametrized-Borg 608d9fed)
 
-The arms above ran on 7f8c6b80, the death's build: a main commit, 242 commits behind `track-p` on 2026-11-22. So this section repeats the check on the stack's top, `608d9fed` (`track-p` `9085c266` plus borg-reborn-rs#920–#924).
+The arms above ran on 7f8c6b80, the death's build: a main commit, 242 commits behind `track-p` on 2026-11-22. So this section repeats the check on the stack's top, `608d9fed` (`track-p` `9085c266` plus Parametrized-Borg#920–#924).
 
 **Setup.**
 - **The seeds.** The 9 deaths of #596's `reborn-fastfrag-stats-ban` arm.

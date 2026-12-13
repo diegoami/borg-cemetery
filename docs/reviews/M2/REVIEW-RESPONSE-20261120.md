@@ -15,9 +15,9 @@ changes no runtime, build record, scenario, frozen result or historical review.
 The proposed wording correction is not applicable to the pinned engine.
 The observed record's first item field is an engine `tval`. At runtime
 `99473510940b8a7bd6e77ad61e3a2b00c72a6e6d`, the enum in
-[obj-properties.h](https://github.com/diegoami/borg-reborn-rs/blob/99473510940b8a7bd6e77ad61e3a2b00c72a6e6d/engine/angband/src/obj-properties.h)
+[obj-properties.h](https://github.com/diegoami/Parametrized-Borg/blob/99473510940b8a7bd6e77ad61e3a2b00c72a6e6d/engine/angband/src/obj-properties.h)
 expands
-[list-tvals.h](https://github.com/diegoami/borg-reborn-rs/blob/99473510940b8a7bd6e77ad61e3a2b00c72a6e6d/engine/angband/src/list-tvals.h)
+[list-tvals.h](https://github.com/diegoami/Parametrized-Borg/blob/99473510940b8a7bd6e77ad61e3a2b00c72a6e6d/engine/angband/src/list-tvals.h)
 in order, starting at zero:
 
 | tval | Pinned engine type | Review's interpretation |
