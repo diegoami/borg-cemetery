@@ -4,26 +4,26 @@ Curated dossiers retained in this checkout.
 
 Recomputed from `deaths/D*/record.json` and accompanying identity/summary/assessment files in this checkout.
 
-Input inventory SHA-256: `e9151124f80552ec2b65c84aacc3397bccefa1d549db8ab9bee294ecff572435`.
+Input inventory SHA-256: `3ac26e208168f1c7f9534c0b6d8c280cb68d64559ab27c86b7b776d85efff8e9`.
 
 The companion snapshot for an external source retains normalized statistical fields and per-file hashes, not raw logs, saves or executables. Unknown seeds are not replaced by requested seed values.
 
 | Cause | Dossiers |
 | --- | --- |
-| a crow | 41 |
-| poison | 34 |
+| a crow | 44 |
+| poison | 41 |
 | a wild cat | 27 |
+| a soldier | 27 |
 | a grey mushroom patch | 25 |
-| a soldier | 25 |
 | Fang, Farmer Maggot's Dog | 23 |
-| a grey mold | 13 |
-| Grip, Farmer Maggot's Dog | 13 |
+| a grey mold | 14 |
+| Grip, Farmer Maggot's Dog | 14 |
 | a fatal wound | 13 |
+| a cave spider | 11 |
 | a floating eye | 11 |
+| a giant white mouse | 10 |
+| a small kobold | 9 |
 | a cutpurse | 9 |
-| a giant white mouse | 9 |
-| a cave spider | 8 |
-| a small kobold | 8 |
 | a kobold shaman | 7 |
 | a giant white louse | 6 |
 | a giant yellow centipede | 6 |
@@ -32,25 +32,29 @@ The companion snapshot for an external source retains normalized statistical fie
 | a white worm mass | 4 |
 | a rock lizard | 4 |
 | burning to a cinder in lava | 3 |
+| a blacklock mage | 3 |
+| a scout | 3 |
+| a brown mold | 3 |
 | an acolyte | 3 |
 | a scrawny cat | 3 |
 | a kobold | 3 |
 | a wild dog | 3 |
 | a black naga | 3 |
 | a blue yeek | 3 |
-| a brown mold | 2 |
+| a tengu | 2 |
+| a Quarterstaff | 2 |
+| a guardian naga | 2 |
 | Sméagol | 2 |
 | an ironfist priest | 2 |
+| a blackguard | 2 |
 | starvation | 2 |
 | a snaga | 2 |
 | a blue worm mass | 2 |
 | a fruit bat | 2 |
-| a tengu | 1 |
 | an umber hulk | 1 |
 | a priest | 1 |
 | a soldier ant | 1 |
-| a scout | 1 |
-| a Quarterstaff | 1 |
+| Nár, the Dwarf | 1 |
 | an apprentice | 1 |
 | a kobold archer | 1 |
 | a large kobold | 1 |
@@ -58,7 +62,7 @@ The companion snapshot for an external source retains normalized statistical fie
 | a giant green frog | 1 |
 | a green worm mass | 1 |
 | a mean-looking mercenary | 1 |
-| a blackguard | 1 |
+| an earthquake | 1 |
 | a poison pit | 1 |
 | a pseudo-dragon | 1 |
 | a stegocentipede | 1 |
@@ -75,72 +79,74 @@ Among retained death dossiers only; no comparison of survival performance is imp
 
 | Metric | Known records | Minimum | Median | Mean | Maximum |
 | --- | --- | --- | --- | --- | --- |
-| turn | 355 | 160 | 14129 | 53351.44 | 1926215 |
-| depth | 325 | 0 | 1 | 1.48 | 20 |
-| level | 325 | 1 | 2 | 3.16 | 25 |
+| turn | 387 | 160 | 16670 | 124970.67 | 5771896 |
+| depth | 357 | 0 | 1 | 1.78 | 20 |
+| level | 357 | 1 | 2 | 3.80 | 31 |
 
 ## Characters
 
 | Character | Dossiers |
 | --- | --- |
-| Human Ranger | 18 |
-| Human Druid | 15 |
+| Human Ranger | 19 |
+| Human Druid | 18 |
+| Human Necromancer | 14 |
+| Human Priest | 10 |
 | Elf Ranger | 10 |
-| Human Necromancer | 10 |
-| Human Priest | 9 |
 | Half-Troll Ranger | 9 |
+| Human Blackguard | 9 |
 | Gnome Ranger | 8 |
 | Human Paladin | 8 |
 | Half-Troll Necromancer | 7 |
+| Half-Elf Mage | 7 |
 | Elf Rogue | 7 |
 | Human Mage | 7 |
+| Dunadan Necromancer | 7 |
 | Dwarf Necromancer | 7 |
 | Half-Orc Ranger | 7 |
 | Gnome Priest | 6 |
-| Half-Elf Mage | 6 |
+| Elf Druid | 6 |
+| Kobold Druid | 6 |
+| Gnome Druid | 6 |
 | Half-Troll Priest | 6 |
-| Dunadan Necromancer | 6 |
+| Half-Orc Necromancer | 6 |
 | Hobbit Ranger | 6 |
 | Dunadan Ranger | 6 |
-| Human Blackguard | 6 |
 | Hobbit Priest | 5 |
+| Human Rogue | 5 |
+| Human Warrior | 5 |
 | Dunadan Mage | 5 |
-| Elf Druid | 5 |
-| Kobold Druid | 5 |
+| Hobbit Paladin | 5 |
 | Half-Elf Blackguard | 5 |
-| Gnome Druid | 5 |
-| Half-Orc Necromancer | 5 |
 | Dunadan Druid | 5 |
 | Half-Elf Druid | 5 |
 | Dwarf Mage | 4 |
-| Human Warrior | 4 |
 | Kobold Priest | 4 |
 | Half-Elf Ranger | 4 |
 | Elf Warrior | 4 |
+| Half-Elf Paladin | 4 |
 | Half-Elf Necromancer | 4 |
 | Dunadan Priest | 4 |
+| Half-Troll Druid | 4 |
 | Hobbit Druid | 4 |
 | Elf Mage | 4 |
+| Gnome Necromancer | 4 |
 | Elf Priest | 3 |
-| Human Rogue | 3 |
 | High-Elf Ranger | 3 |
 | Kobold Mage | 3 |
+| Elf Paladin | 3 |
 | Kobold Ranger | 3 |
 | Dunadan Blackguard | 3 |
 | Dwarf Ranger | 3 |
 | Half-Orc Priest | 3 |
-| Half-Troll Druid | 3 |
 | Half-Elf Priest | 3 |
 | Elf Necromancer | 3 |
-| Hobbit Paladin | 3 |
-| Gnome Necromancer | 3 |
 | Human Warrior; default point buy; normal UI birth | 3 |
 | Gnome Mage | 2 |
+| Half-Orc Paladin | 2 |
 | High-Elf Necromancer | 2 |
+| Hobbit Necromancer | 2 |
 | Elf Blackguard | 2 |
-| Half-Elf Paladin | 2 |
 | Half-Elf Rogue | 2 |
-| Elf Paladin | 2 |
 | Dunadan Warrior | 2 |
 | Half-Troll Blackguard | 2 |
 | Gnome Blackguard | 2 |
@@ -152,14 +158,14 @@ Among retained death dossiers only; no comparison of survival performance is imp
 | Measure Human Necromancer | 2 |
 | Measure Elf Necromancer | 2 |
 | Half-Orc Rogue | 2 |
-| Hobbit Necromancer | 1 |
 | High-Elf Priest | 1 |
 | Kobold Paladin | 1 |
-| Half-Orc Paladin | 1 |
 | Kobold Blackguard | 1 |
 | Half-Orc Warrior | 1 |
 | Gnome Rogue | 1 |
 | Hobbit Warrior | 1 |
+| Hobbit Blackguard | 1 |
+| Half-Troll Mage | 1 |
 | High-Elf Rogue | 1 |
 | Dunadan Rogue | 1 |
 | High-Elf Blackguard | 1 |
