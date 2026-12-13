@@ -3,10 +3,10 @@
 Investigation of one death of the `reborn-fastfrag-stats-ban` arm of borg-zoo run
 [44950087466](https://github.com/diegoami/borg-zoo/actions/runs/44950087466)
 (experiment `reborn-fast-fragile-big`, [borg-zoo#596](https://github.com/diegoami/borg-zoo/issues/596),
-specimen `4.2.6-reborn-rust-fast-fragile-7f8c6b80`, borg-reborn-rs
-[`7f8c6b80`](https://github.com/diegoami/borg-reborn-rs/commit/7f8c6b80a617eba3a6f2b83e4ba9d45b7b552b73),
-PR [#847](https://github.com/diegoami/borg-reborn-rs/pull/847), issue
-[#842](https://github.com/diegoami/borg-reborn-rs/issues/842)). Dossier:
+specimen `4.2.6-reborn-rust-fast-fragile-7f8c6b80`, Parametrized-Borg
+[`7f8c6b80`](https://github.com/diegoami/Parametrized-Borg/commit/7f8c6b80a617eba3a6f2b83e4ba9d45b7b552b73),
+PR [#847](https://github.com/diegoami/Parametrized-Borg/pull/847), issue
+[#842](https://github.com/diegoami/Parametrized-Borg/issues/842)). Dossier:
 [D-af342fe11101](../../deaths/D-af342fe111018d78cd4dca016ffce4069371996a691ee9e598981e25dc15a1e7/README.md);
 run page: [runs/2026-11-22-fastfrag-stats-ban](../../runs/2026-11-22-fastfrag-stats-ban/README.md).
 
@@ -21,7 +21,7 @@ hasted from a potion drunk at 56,229 (see the correction below, #941). The fast-
 at 64,454 that the control spent on the Phase Door that saved it.
 
 **One life, one start.** Every row of the counterfactual table is a continuation of the same
-game, not an independent sample (RULES 12/14 of borg-reborn-rs). It shows what this game
+game, not an independent sample (RULES 12/14 of Parametrized-Borg). It shows what this game
 needed, not a rate. Thresholds named below are hypotheses until borg-zoo measures them.
 
 ## Reproduction
@@ -30,7 +30,7 @@ needed, not a rate. Thresholds named below are hypotheses until borg-zoo measure
   be downloaded from this session: the artifact storage host is outside its network policy.
   The game was rebuilt from birth instead. Deterministic play (seed, build, borg.txt) gives the same
   key stream. The hashes below prove it.
-- Build: borg-reborn-rs `7f8c6b80`, `BORG_IMPL=rust harness/build.sh` (engine `574b618c`,
+- Build: Parametrized-Borg `7f8c6b80`, `BORG_IMPL=rust harness/build.sh` (engine `574b618c`,
   recorder off). The binary's sha256 differs from the CI binary's (`6098359c…`), as any local
   compiler's does. The play is identical.
 - borg.txt: rebuilt with borg-zoo's own `zoo.borgrs.config_text` from the catalogue at borg-zoo
@@ -114,7 +114,7 @@ fallback in `borg_trait.rs` only ever sets `temp.fast`. **From 56,229 to its dea
 Borg believed it was hasted.** All three rules below start with "already fast →
 no", and the danger counted the rogue at +10. The reasons given in Q1 (fleeing,
 the thresholds, Phase Door in the pack) are real, but they were never reached.
-Filed as [borg-reborn-rs#941](https://github.com/diegoami/borg-reborn-rs/issues/941).
+Filed as [Parametrized-Borg#941](https://github.com/diegoami/Parametrized-Borg/issues/941).
 
 Replays of the zoo's game on `7f8c6b80` plus the fix commits (a local branch,
 never pushed). With every switch off it plays the zoo game key for key (keys `1ef12466…`):
@@ -253,7 +253,7 @@ about one bite: it spends one move following and one biting. Three spiders at th
 Borg's own 4.4-5 a turn each is about 13 a step. The walk lost 16 HP in two steps (64,434 →
 64,444) and reached cost 17 of 19. **It was not reasonable** at danger 30 with fast monsters
 waking around. The walk was allowed because #747's refusal tests one neighbour at a time (each
-under 50% of HP), not their sum. Issue [#849](https://github.com/diegoami/borg-reborn-rs/issues/849)
+under 50% of HP), not their sum. Issue [#849](https://github.com/diegoami/Parametrized-Borg/issues/849)
 already asks to refuse it from a fast-fragile monster.
 
 Speed first changes the walk. With the rogue level with the unhasted spiders, they cannot bite
@@ -265,7 +265,7 @@ Phase Doors worked because cures followed at a distance.
 ## Q6. Counterfactuals on the exact game
 
 Method: a build of `7f8c6b80` with `cf-hook.patch` (local only, never committed to
-borg-reborn-rs). With `BORG_CF=T:action`, at the first dungeon think at or after game turn
+Parametrized-Borg). With `BORG_CF=T:action`, at the first dungeon think at or after game turn
 T, after `borg_notice`, the Borg drinks or reads the named item through its own
 `borg_quaff_potion` / `borg_read_scroll`, and then plays on. With `BORG_CF_UNBAN=T`,
 `heal_banned` is false from turn T on. Nothing else changes. With neither set, this build
@@ -320,17 +320,17 @@ What the table says, for this game only:
   (lowest 6, nine Phase Doors). At 64,444 it only delays the death to 64,922. Speed is better
   at every turn where both were tried.
 
-## Defects filed in borg-reborn-rs
+## Defects filed in Parametrized-Borg
 
-- [#913](https://github.com/diegoami/borg-reborn-rs/issues/913): Speed is never drunk while fleeing from monsters faster than the Borg (Q1, Q5, Q6).
-- [#914](https://github.com/diegoami/borg-reborn-rs/issues/914): the fast-fragile policy pre-empts the emergency Phase Door against a group. Three spiders pass `group_max` 2 because it counts those "in view", and the heal ban holds with three in contact (Q2, Q3).
-- [#915](https://github.com/diegoami/borg-reborn-rs/issues/915): grouped monster messages are parsed as the player ghost, i.e. Morgoth's race (Q4).
-- [#916](https://github.com/diegoami/borg-reborn-rs/issues/916): the one-grid strategic retreat from faster monsters comes before Phase Door and the outmatched cure (64,444 and 64,462).
-- [#941](https://github.com/diegoami/borg-reborn-rs/issues/941): "You feel yourself slow down." is parsed as monster pain, so the Borg believes it is hasted for the rest of the game (see the correction above). The root cause of Q1.
-- The stair walk from faster monsters (Q5) is already [#849](https://github.com/diegoami/borg-reborn-rs/issues/849); this case is evidence for it.
+- [#913](https://github.com/diegoami/Parametrized-Borg/issues/913): Speed is never drunk while fleeing from monsters faster than the Borg (Q1, Q5, Q6).
+- [#914](https://github.com/diegoami/Parametrized-Borg/issues/914): the fast-fragile policy pre-empts the emergency Phase Door against a group. Three spiders pass `group_max` 2 because it counts those "in view", and the heal ban holds with three in contact (Q2, Q3).
+- [#915](https://github.com/diegoami/Parametrized-Borg/issues/915): grouped monster messages are parsed as the player ghost, i.e. Morgoth's race (Q4).
+- [#916](https://github.com/diegoami/Parametrized-Borg/issues/916): the one-grid strategic retreat from faster monsters comes before Phase Door and the outmatched cure (64,444 and 64,462).
+- [#941](https://github.com/diegoami/Parametrized-Borg/issues/941): "You feel yourself slow down." is parsed as monster pain, so the Borg believes it is hasted for the rest of the game (see the correction above). The root cause of Q1.
+- The stair walk from faster monsters (Q5) is already [#849](https://github.com/diegoami/Parametrized-Borg/issues/849); this case is evidence for it.
 - Observation only, not filed: at 64,394 the last Flask of oil was thrown at the remembered square of the spider killed at 64,384.
 
-All thresholds above are hypotheses (borg-reborn-rs RULES 14). The track is the owner's choice.
+All thresholds above are hypotheses (Parametrized-Borg RULES 14). The track is the owner's choice.
 
 ## Files
 

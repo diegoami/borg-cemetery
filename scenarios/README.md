@@ -3,7 +3,7 @@
 Every scenario has a written account, a screenshot animation, inventory and
 learned-spell tables, and copyable instructions for testing another Borg from
 its saved position. The original birth seed is **102**, an Elf Mage; the
-original program is borg-reborn-rs commit `e9a6a521f3ac`.
+original program is Parametrized-Borg commit `e9a6a521f3ac`.
 
 | Scenario | Situation | Saved turn | Original outcome |
 | --- | --- | --- | --- |

@@ -7,7 +7,7 @@ One folder per death, named `SEED-ARM` (`shipped` or `immobile2`). Each folder r
 
 ```sh
 git clone https://github.com/diegoami/borg-cemetery && cd borg-cemetery
-runs/replay-zoo-death.sh <this folder>/<SEED>                     # clones borg-reborn-rs at the death's commit, builds, replays, checks the keys
+runs/replay-zoo-death.sh <this folder>/<SEED>                     # clones Parametrized-Borg at the death's commit, builds, replays, checks the keys
 runs/replay-zoo-death.sh <this folder>/<SEED> /tmp/w ~/borg-reborn-rs   # the same game on your own checkout (a branch to test)
 ```
 

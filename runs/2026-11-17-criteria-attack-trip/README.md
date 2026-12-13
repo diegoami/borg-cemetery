@@ -1,4 +1,4 @@
-# borg-reborn-rs with the owner's attack-preference and return-trip criteria
+# Parametrized-Borg with the owner's attack-preference and return-trip criteria
 
 A paired run of 90 fresh starts with and without the settings below, at 1,000,000
 game turns, plus an audit of why the errands plan's depth cap does not hold.
@@ -16,7 +16,7 @@ not itself explained.
 
 | | |
 | --- | --- |
-| Source | `diegoami/borg-reborn-rs` `f02cd2940a7439a8965b3883270a9a73df7e0bf5`, clean; source hash `bb27c7c3…`; binary `d66bded1…` (the build the watched game used) |
+| Source | `diegoami/Parametrized-Borg` `f02cd2940a7439a8965b3883270a9a73df7e0bf5`, clean; source hash `bb27c7c3…`; binary `d66bded1…` (the build the watched game used) |
 | Core and plan | `BORG_CORE=borg-rs`, `harness/plans/errands_plan.txt` (`084bc3e8…`, [copy](errands_plan.txt)) in both arms |
 | Starts | 9 classes × 10 seeds (3000–3089), race = (class + k) % 11, `menu`, 1,000,000 game turns, `harness/run.sh` via `suite.sh` ([suite](suite)) |
 | Arms | **criteria** and **control**: identical starts, one difference in `borg.txt` ([diff](criteria-borg.txt.diff)) |
@@ -93,7 +93,7 @@ would settle it. The pattern is, however, reproduced as a common event in measur
 build, in both arms, so it is not caused by the criteria.
 
 The Borg treats the plan's cap as a limit on its own dives and does not veto a scroll that
-teleports it past the cap. Whether that is intended is a question for borg-reborn-rs; this report
+teleports it past the cap. Whether that is intended is a question for Parametrized-Borg; this report
 does not change play and files nothing there.
 
 ## Causes of death

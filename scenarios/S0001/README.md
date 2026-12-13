@@ -2,7 +2,7 @@
 
 # Near-death candidate · seed 102
 
-**Seed: `102`** · borg-reborn-rs
+**Seed: `102`** · Parametrized-Borg
 
 | Detail | Value |
 | --- | --- |
@@ -11,7 +11,7 @@
 | Character | Elf Mage |
 | Episode boundary | 3252 |
 | Endpoint turn | 3262 |
-| Program version | [e9a6a521f3ac2fc631aed2c2e3d6c595dde9ab71](https://github.com/diegoami/borg-reborn-rs/commit/e9a6a521f3ac2fc631aed2c2e3d6c595dde9ab71) |
+| Program version | [e9a6a521f3ac2fc631aed2c2e3d6c595dde9ab71](https://github.com/diegoami/Parametrized-Borg/commit/e9a6a521f3ac2fc631aed2c2e3d6c595dde9ab71) |
 
 [Read the chronological report](report.md)
 

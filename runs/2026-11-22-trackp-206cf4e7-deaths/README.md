@@ -1,6 +1,6 @@
 # The deaths and the stall of trackp 206cf4e7
 
-Source: borg-zoo#695 (baseline of borg-reborn-rs trackp `206cf4e7`, shipped settings, classes-1800 full slice, 900 starts, 100,000 turns), run [45070528012](https://github.com/diegoami/borg-zoo/actions/runs/45070528012), attempt 2. All 20 deaths were replayed from birth (keys match the zoo cell's); the dossiers are listed in [zoo-reborn-trackp-206cf4e7-full-45070528012](../zoo-reborn-trackp-206cf4e7-full-45070528012/README.md).
+Source: borg-zoo#695 (baseline of Parametrized-Borg trackp `206cf4e7`, shipped settings, classes-1800 full slice, 900 starts, 100,000 turns), run [45070528012](https://github.com/diegoami/borg-zoo/actions/runs/45070528012), attempt 2. All 20 deaths were replayed from birth (keys match the zoo cell's); the dossiers are listed in [zoo-reborn-trackp-206cf4e7-full-45070528012](../zoo-reborn-trackp-206cf4e7-full-45070528012/README.md).
 
 Report with each death's last recorded screens: https://claude.ai/artifact/RSq87BTmLYmrupAj9pPTYm
 Play pack: `~/borg-play/trackp206-full` (`./play.sh`).

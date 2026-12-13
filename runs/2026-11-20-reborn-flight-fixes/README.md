@@ -3,7 +3,7 @@
 **Report with each death's last recorded screens:** https://claude.ai/artifact/UrppDb4v4u7n7XV8m1Exzn
 
 ## Source
-- **Specimen:** `4.2.6-reborn-rust-flight-e8b3acfd` (borg-reborn-rs `scratch/T751-with-755`).
+- **Specimen:** `4.2.6-reborn-rust-flight-e8b3acfd` (Parametrized-Borg `scratch/T751-with-755`).
 - **Arms:** `ctl` (shipped flight) and `flight` (six switches: #743, #747, #749, #750, #751, #753).
 - **Runs:**
   - [44738419997](https://github.com/diegoami/borg-zoo/actions/runs/44738419997): the 200 classes-1800 Ranger starts, 400 games;
@@ -53,4 +53,4 @@ Play them: `~/borg-play/flight-fixes` (`./play.sh NAME --to TURN` is the exact g
 
 ## Replay inputs
 
-`replay/1653223723/` (the Warrior with the anti-teleportation robe, borg-reborn-rs#829) replays exactly without the zoo artifacts: `runs/replay-zoo-death.sh runs/2026-11-20-reborn-flight-fixes/replay/1653223723`.
+`replay/1653223723/` (the Warrior with the anti-teleportation robe, Parametrized-Borg#829) replays exactly without the zoo artifacts: `runs/replay-zoo-death.sh runs/2026-11-20-reborn-flight-fixes/replay/1653223723`.

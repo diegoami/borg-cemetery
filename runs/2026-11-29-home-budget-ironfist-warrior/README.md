@@ -20,7 +20,7 @@ Report with the last 100 recorded screens (private page): https://claude.ai/arti
 
 ## Follow-up
 
-- True Seeing as a blindness cure, behind a flag that ships at 1 (owner, 2026-11-29): [borg-reborn-rs#1499](https://github.com/diegoami/borg-reborn-rs/pull/1499), issue [borg-reborn-rs#1498](https://github.com/diegoami/borg-reborn-rs/issues/1498). On this game, with the flag on, a replay from birth matches the original until turn 770,911, where the Borg quaffs True Seeing, and it was alive at turn 900,000 (CL19, max DL8). One game on a patched copy of the specimen, not a rate.
+- True Seeing as a blindness cure, behind a flag that ships at 1 (owner, 2026-11-29): [Parametrized-Borg#1499](https://github.com/diegoami/Parametrized-Borg/pull/1499), issue [Parametrized-Borg#1498](https://github.com/diegoami/Parametrized-Borg/issues/1498). On this game, with the flag on, a replay from birth matches the original until turn 770,911, where the Borg quaffs True Seeing, and it was alive at turn 900,000 (CL19, max DL8). One game on a patched copy of the specimen, not a rate.
 
 ## Not checked
 

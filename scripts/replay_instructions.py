@@ -4,6 +4,10 @@ from pathlib import Path
 import re
 
 
+def source_repository(program):
+    return 'Parametrized-Borg' if program == 'borg-reborn-rs' else program
+
+
 def repository_path(directory):
     directory = directory.resolve()
     root = Path(__file__).resolve().parents[1]
@@ -68,7 +72,7 @@ def instructions(directory, program, source, seed, race, cls, endpoint, scenario
         work = '/tmp/cemetery-' + (case_id or directory.name) + '-' + str(source)[:8]
         lines += ['## Build the original version', '',
                   'Install Git, Rust/Cargo, a C compiler, Make, CMake and the X11 development headers. Run from the cemetery checkout; use new output directories.', '',
-                  '```bash', f'git clone https://github.com/diegoami/{program}.git {work}',
+                  '```bash', f'git clone https://github.com/diegoami/{source_repository(program)}.git {work}',
                   f'git -C {work} checkout {source}', f'BORG_IMPL=rust bash {work}/harness/build.sh', '```', '']
         if scenario and (directory / 'start.save.gz').is_file():
             path = repository_path(directory)

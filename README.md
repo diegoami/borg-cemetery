@@ -6,9 +6,9 @@ Recorded Angband Borg runs, written death investigations and playable saved scen
 [Pull a save from another repository](docs/pull-saves.md)
 
 Borg and engine code stays in [borg-rs](https://github.com/diegoami/borg-rs)
-and [borg-reborn-rs](https://github.com/diegoami/borg-reborn-rs). This repository
+and [Parametrized-Borg](https://github.com/diegoami/Parametrized-Borg). This repository
 owns the [shared native death tools](docs/native-death-tools.md), run outputs,
-reports and CI collection/analysis scripts. Borg-reborn-rs keeps compatibility
+reports and CI collection/analysis scripts. Parametrized-Borg keeps compatibility
 pointers to the shared tools. `angband-recorder` is being extracted from borg-rs
 (borg-rs#62).
 
@@ -36,7 +36,7 @@ still the current implementation.
 ## Statistics by build
 
 [Statistics](statistics/README.md) separates the seven curated cemetery dossiers
-from a pinned inventory of the historical borg-reborn-rs archive. Browse exact
+from a pinned inventory of the historical Parametrized-Borg archive. Browse exact
 builds, causes, character types, death turns and depths, seeds and source reports.
 Repeated attempts and scenario/human branches do not inflate the death counts;
 these selected death archives do not provide a mortality-rate denominator.
@@ -135,7 +135,7 @@ evidence-backed improvement hypotheses and gives per-case experiments. It is
 an analyst pass; proposed profile files are not accepted tuning changes.
 
 The [native export/rerun/reconciliation tools](scripts/native/PROVENANCE.md)
-are owned here, brought over from borg-reborn-rs with their provenance and tests.
+are owned here, brought over from Parametrized-Borg with their provenance and tests.
 That repository retains its harness and game instrumentation plus thin pointers
 to these commands. Set `BORG_CEMETERY_DIR` to this checkout when it is not beside
 the consumer checkout. Explicit `BORG_DEATH_RECORDS_DIR` overrides still support
@@ -145,7 +145,7 @@ imported as new independent deaths.
 ## Pinned seeded runs in CI
 
 Choose **Actions → Run pinned Borg → Run workflow**. Select `borg-rs` or
-`borg-reborn-rs`, enter a commit SHA (recommended), tag or branch, and supply
+`Parametrized-Borg`, enter a commit SHA (recommended), tag or branch, and supply
 1–20 explicit seeds, separated by commas. Choose race/class birth-menu indices
 (default Human Warrior), the game-turn cap and a wall limit of up to 120 seconds
 per seed. No runs are scheduled automatically.
@@ -218,7 +218,7 @@ flock /tmp/angband-validation.lock python3 scripts/animate_death.py D-02cc --tur
 | `CASE` | required | dossier directory, case ID or ID prefix |
 | `--turns N` | 50 | the last N turns, the death included; a turn is a game turn at which the Borg pressed keys (one player turn, 10 game turns apart at normal speed) |
 | `--every K` | 1 | draw every K-th of those turns, counted back from the death; 1 draws all of them (at most 300 frames) |
-| `--source-root` | the cache checkout `./build.sh` makes | borg-reborn-rs at the dossier's commit, with `build/rust` built |
+| `--source-root` | the cache checkout `./build.sh` makes | Parametrized-Borg at the dossier's commit, with `build/rust` built |
 | `--out` | `CASE/media/` | where the GIF and receipt go |
 | `--jobs` | all CPUs | frames replayed in parallel |
 
@@ -247,7 +247,7 @@ CMake, Make, C compiler and any native dependencies of the selected version):
 
 ```bash
 flock -n /tmp/angband-validation.lock python3 scripts/run_batch.py \
-  --program borg-reborn-rs --ref FULL_COMMIT_SHA --seeds 101,102 \
+  --program Parametrized-Borg --ref FULL_COMMIT_SHA --seeds 101,102 \
   --turns 100000 --out /tmp/cemetery-batch
 python3 -m pip install -r requirements-media.txt
 flock -n /tmp/angband-validation.lock python3 scripts/capture_episode_media.py /tmp/cemetery-batch

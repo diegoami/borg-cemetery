@@ -1,9 +1,9 @@
-# borg-reborn-rs da097a76, arm reborn-confusion-csw: every death of the confusion small and medium tiers
+# Parametrized-Borg da097a76, arm reborn-confusion-csw: every death of the confusion small and medium tiers
 
 **Report with each death's last recorded screens:** https://claude.ai/artifact/9n6im9yJT9x2FxiiiTokCB
 
 ## Source
-- **Specimen:** `4.2.6-reborn-rust-confusion-da097a76` (borg-reborn-rs #837 on main 12c4ce7c), 100,000 turns.
+- **Specimen:** `4.2.6-reborn-rust-confusion-da097a76` (Parametrized-Borg #837 on main 12c4ce7c), 100,000 turns.
 - **Arm:** `reborn-confusion-csw`: `town_confusion_cure_reserve = 1` and `caution_confused_clw_cure = 1`. Control `reborn-confusion-ctl` (shipped).
 - **Runs (borg-zoo#581):** 44924461733 (classes-1800 small, starts 1-90), 44936494812 (medium, starts 91-360).
 - **Run pages:** `runs/zoo-reborn-confusion-837-small-44924461733`, `runs/zoo-reborn-confusion-837-medium-44936494812`.
