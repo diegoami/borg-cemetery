@@ -6,7 +6,7 @@ Death-archive statistics, separated by registry and exact retained build. These 
 
 | Registry | Dossiers | Known start families | Missing family | Retained attempts | Explicit repeats | Build groups |
 | --- | --- | --- | --- | --- | --- | --- |
-| [cemetery](sources/cemetery.md) | 393 | 390 | 0 | 409 | 12 | 58 |
+| [cemetery](sources/cemetery.md) | 396 | 393 | 0 | 412 | 12 | 58 |
 | [reborn-historical](sources/reborn-historical.md) | 2378 | 2375 | 0 | 2378 | 0 | 114 |
 
 Shared declared/qualified family keys across registry pairs: **1**. Registry totals are not pooled into an independent-birth count. Different family keys do not prove unrelated births.
@@ -29,9 +29,9 @@ A dossier is one retained case. Start families group declared/qualified starting
 
 | Metric | Known records | Minimum | Median | Mean | Maximum |
 | --- | --- | --- | --- | --- | --- |
-| turn | 393 | 160 | 16357 | 123399.49 | 5771896 |
-| depth | 363 | 0 | 1 | 1.76 | 20 |
-| level | 363 | 1 | 2 | 3.79 | 31 |
+| turn | 396 | 160 | 16728 | 125172.49 | 5771896 |
+| depth | 366 | 0 | 1 | 1.80 | 20 |
+| level | 366 | 1 | 3 | 3.85 | 31 |
 
 ### reborn-historical
 
@@ -77,6 +77,7 @@ A build group uses project, commit, source-input hash, executable hash, implemen
 | [borg-reborn-rs · fab71554fd32 · 1b344576dc897b8f](builds/borg-reborn-rs-fab71554fd32-1b344576dc897b8f/README.md) | c-pristine | no | 7 | 7 | 26788 | 1 |
 | [borg-reborn-rs · 122ca21134e1 · cd0c494c8f07768b](builds/borg-reborn-rs-122ca21134e1-cd0c494c8f07768b/README.md) | rust | no | 6 | 6 | 68890 | 1 |
 | [better-borg-c · 867c777845fd · 53cf9896b1c37b5e](builds/better-borg-c-867c777845fd-53cf9896b1c37b5e/README.md) | Unknown | Unknown | 5 | 5 | 27770 | Unknown |
+| [borg-reborn-rs · 608b670aefd1 · 82e8ed26164eed5e](builds/borg-reborn-rs-608b670aefd1-82e8ed26164eed5e/README.md) | rust | no | 5 | 5 | 248817 | 5 |
 | [borg-reborn-rs · e5cc54697cf5 · 91efad63f300e348](builds/borg-reborn-rs-e5cc54697cf5-91efad63f300e348/README.md) | rust | no | 4 | 4 | 5100 | 0 |
 | [borg-rs · f772eb6dcb93 · 4190bcfe4490dd59](builds/borg-rs-f772eb6dcb93-4190bcfe4490dd59/README.md) | rust | yes | 4 | 4 | 5915.5 | 1 |
 | [better-borg-c · 1b95154f65b2 · e4fbfbb582213862](builds/better-borg-c-1b95154f65b2-e4fbfbb582213862/README.md) | Unknown | Unknown | 2 | 1 | 20445 | Unknown |
@@ -85,7 +86,6 @@ A build group uses project, commit, source-input hash, executable hash, implemen
 | [borg-reborn-rs · 24be98732748 · 7a1bcfe29ee1b68f](builds/borg-reborn-rs-24be98732748-7a1bcfe29ee1b68f/README.md) | c-pristine | no | 2 | 2 | 12626.5 | 1.5 |
 | [borg-reborn-rs · 24be98732748 · 7e2132ba8ad4f753](builds/borg-reborn-rs-24be98732748-7e2132ba8ad4f753/README.md) | rust | no | 2 | 2 | 12626.5 | 1.5 |
 | [borg-reborn-rs · 37e070d7959a · 3a2388e7db15ef13](builds/borg-reborn-rs-37e070d7959a-3a2388e7db15ef13/README.md) | rust | no | 2 | 2 | 80651 | 1 |
-| [borg-reborn-rs · 608b670aefd1 · 82e8ed26164eed5e](builds/borg-reborn-rs-608b670aefd1-82e8ed26164eed5e/README.md) | rust | no | 2 | 2 | 4711.5 | 1 |
 | [borg-reborn-rs · 6bac5b6fdc69 · 2187d3490773e355](builds/borg-reborn-rs-6bac5b6fdc69-2187d3490773e355/README.md) | rust | no | 2 | 2 | 38824 | 1 |
 | [borg-reborn-rs · 6cd5c8bf8245 · 36c4bcd3e05292c4](builds/borg-reborn-rs-6cd5c8bf8245-36c4bcd3e05292c4/README.md) | rust | no | 2 | 2 | 8567 | 1 |
 | [borg-reborn-rs · 9f319641a3a6 · 8bbee9a96ca5b86b](builds/borg-reborn-rs-9f319641a3a6-8bbee9a96ca5b86b/README.md) | rust | no | 2 | 2 | 4.78392e+06 | 20 |
