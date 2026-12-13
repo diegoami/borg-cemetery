@@ -9,7 +9,7 @@ has findings and each death's last 50 recorded screens.
   experiment `reborn-p8-release-post1701-full`, suite `classes-1800-full`
   (900 starts per build), [diegoami/borg-zoo#756](https://github.com/diegoami/borg-zoo/issues/756).
 - Selection: **the Track P arm only**. Specimen `4.2.6-reborn-rust-trackp-3916bf7f`
-  (borg-reborn-rs `3916bf7f2160f04ef361008bfd6b5f4c1d5fad6a`), profile
+  (Parametrized-Borg `3916bf7f2160f04ef361008bfd6b5f4c1d5fad6a`), profile
   `reborn-p8-release-gate-pilot-shipped`. Main's 11 deaths in the same run are
   not part of this case.
 - Both bundles are `reproduced`. A recorder build of `3916bf7f` replayed each

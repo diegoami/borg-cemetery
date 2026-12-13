@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 import re
-from replay_instructions import instructions
+from replay_instructions import instructions, source_repository
 from human_readable import clean_kind
 from case_launchers import launchers
 from native.death_identity import canonical_id
@@ -38,7 +38,7 @@ def save_page(directory, content):
 
 def source_link(program, source):
     if program in ('borg-rs', 'borg-reborn-rs', 'patched-borg-c') and re.fullmatch(r'[0-9a-f]{7,40}', str(source)):
-        return f'[{source}](https://github.com/diegoami/{program}/commit/{source})'
+        return f'[{source}](https://github.com/diegoami/{source_repository(program)}/commit/{source})'
     return text(source)
 
 

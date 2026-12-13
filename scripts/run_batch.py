@@ -14,8 +14,9 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from death_pages import run_page
+from replay_instructions import source_repository
 
-PROGRAMS = ('borg-rs', 'borg-reborn-rs')
+PROGRAMS = ('borg-rs', 'Parametrized-Borg', 'borg-reborn-rs')
 
 
 def write_json(path, value):
@@ -112,12 +113,12 @@ def run_batch(a):
     try:
         if a.profile:
             if a.program != 'borg-reborn-rs':
-                raise ValueError('parameter profiles currently supported only for borg-reborn-rs')
+                raise ValueError('parameter profiles currently supported only for Parametrized-Borg')
             shutil.copy2(a.profile, records / 'profile.txt')
             manifest['profile_sha256'] = digest(records / 'profile.txt')
         command(['git', 'init', '-q', str(source)])
         rc = command(['git', '-C', str(source), 'fetch', '--depth', '1',
-                      f'https://github.com/diegoami/{a.program}.git', a.ref],
+                      f'https://github.com/diegoami/{source_repository(a.program)}.git', a.ref],
                      log=evidence / 'fetch.log')
         if rc:
             raise RuntimeError(f'source fetch failed ({rc}); see fetch.log')
@@ -229,6 +230,8 @@ def parse_args(argv=None):
     p.add_argument('--checkpoint-every', type=int, default=100,
                    help='engine-turn save cadence; only selected scenario saves are archived (0 disables)')
     a = p.parse_args(argv)
+    if a.program == 'Parametrized-Borg':
+        a.program = 'borg-reborn-rs'  # Published records and caches use this identifier.
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._/+-]{0,199}', a.ref):
         p.error('invalid ref')
     try:

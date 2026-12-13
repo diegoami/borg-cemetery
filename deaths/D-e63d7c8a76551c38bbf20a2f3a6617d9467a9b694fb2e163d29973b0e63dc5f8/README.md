@@ -10,7 +10,7 @@ Published alias: `D-e63d7c8a76551c38bbf20a2f3a6617d9467a9b694fb2e163d29973b0e63d
 | --- | --- |
 | Cause | a wild cat |
 | Death turn | 1728 |
-| Program version | [608b670aefd1e4e2fe7825ed0af4cbc778a58616](https://github.com/diegoami/borg-reborn-rs/commit/608b670aefd1e4e2fe7825ed0af4cbc778a58616) |
+| Program version | [608b670aefd1e4e2fe7825ed0af4cbc778a58616](https://github.com/diegoami/Parametrized-Borg/commit/608b670aefd1e4e2fe7825ed0af4cbc778a58616) |
 
 ## Build, watch or play
 
@@ -30,6 +30,7 @@ Core decision trace: the last 200 of 408 thinks in `trace-core-tail.jsonl`, with
 
 - [Original written report](report.md)
 - [Recording download and replay instructions](REPLAY.md)
+- [Detailed written assessment](overall-assessment.md)
 
 A complete recorder recording is not retained for this case. The replay instructions distinguish a seed rerun from playback of an original recording.
 

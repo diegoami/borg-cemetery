@@ -1,6 +1,6 @@
 # The two deaths of the reborn-bfs-pilot bfs0 arm (track-p 1c071812)
 
-Source: borg-zoo#730 (does breadth-first exploration lower early deaths on borg-reborn-rs track-p `1c071812`?), run [45118195112](https://github.com/diegoami/borg-zoo/actions/runs/45118195112), attempt 1, suite classes-18, 100,000 turns, 18 seeds per arm. Both deaths are in the `reborn-bfs-bfs0` arm (`explore_breadth_first 0`); the control arm (shipped, breadth-first) had none. Both were replayed from birth with the commit's own build and their key logs match the zoo cells' `play_sha256`. The dossiers are listed in [zoo-reborn-bfs-pilot-45118195112](../zoo-reborn-bfs-pilot-45118195112/README.md).
+Source: borg-zoo#730 (does breadth-first exploration lower early deaths on Parametrized-Borg track-p `1c071812`?), run [45118195112](https://github.com/diegoami/borg-zoo/actions/runs/45118195112), attempt 1, suite classes-18, 100,000 turns, 18 seeds per arm. Both deaths are in the `reborn-bfs-bfs0` arm (`explore_breadth_first 0`); the control arm (shipped, breadth-first) had none. Both were replayed from birth with the commit's own build and their key logs match the zoo cells' `play_sha256`. The dossiers are listed in [zoo-reborn-bfs-pilot-45118195112](../zoo-reborn-bfs-pilot-45118195112/README.md).
 
 Report with each death's last 100 recorded screens: https://claude.ai/artifact/J82fh2AgLfFHixe7f8mKyJ
 Play pack: `~/borg-play/bfs-pilot-deaths` (`./play.sh`).

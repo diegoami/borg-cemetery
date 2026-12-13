@@ -1,6 +1,6 @@
 # Town quiver trim on a retained Mage
 
-These paired native replays exercise [PR #1171](https://github.com/diegoami/borg-reborn-rs/pull/1171) at 284fc47d401bbb42f19d3f4dc67b30aba58d6180, based on Track P 3c1aa9397c68fd67f0757f60c6655e0e8c4f9692. Each pair uses one input, a fresh Borg, the saved engine RNG, and the shipped borg-rs core. The only policy change between arms is the quiver reserve set to 0 or 40.
+These paired native replays exercise [PR #1171](https://github.com/diegoami/Parametrized-Borg/pull/1171) at 284fc47d401bbb42f19d3f4dc67b30aba58d6180, based on Track P 3c1aa9397c68fd67f0757f60c6655e0e8c4f9692. Each pair uses one input, a fresh Borg, the saved engine RNG, and the shipped borg-rs core. The only policy change between arms is the quiver reserve set to 0 or 40.
 
 | Starting kit | Reserve | Plain shots dropped | First departure allowance | Free pack slots |
 | --- | ---: | ---: | ---: | ---: |

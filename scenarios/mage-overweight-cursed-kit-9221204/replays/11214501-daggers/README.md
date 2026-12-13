@@ -1,7 +1,7 @@
 # Six spare daggers on current Track P
 
 Replay of the original [CL17 Mage save](../../start.save.gz) on
-borg-reborn-rs `11214501638b3d172113d41c10a304932c925f51`, with shipped
+Parametrized-Borg `11214501638b3d172113d41c10a304932c925f51`, with shipped
 borg-rs and the engine RNG preserved. The [recorded live inventory](../../inventory-screen.txt)
 has six daggers in distinct pack slots, 7.2 lb total.
 
@@ -16,9 +16,9 @@ The live pack inspection shows [First Spells].
 The native Dagger kind has the THROWING flag. The shipped Borg's throw
 chooser excludes objects with a wield slot, including daggers. Unknown
 wearable retention is tracked in
-[#1169](https://github.com/diegoami/borg-reborn-rs/issues/1169).
+[#1169](https://github.com/diegoami/Parametrized-Borg/issues/1169).
 Using known surplus objects as attacks is tracked in
-[#1200](https://github.com/diegoami/borg-reborn-rs/issues/1200).
+[#1200](https://github.com/diegoami/Parametrized-Borg/issues/1200).
 
 [Receipts](receipts.json) pin the save, build and settings and record the
 town observations. The messages and plan are compressed alongside them.

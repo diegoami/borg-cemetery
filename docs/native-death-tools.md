@@ -1,7 +1,7 @@
 # One owner for native death tooling
 
 The owner requested moving the reusable death tools into borg-cemetery and
-leaving pointers in borg-reborn-rs. This repository now owns the implementation
+leaving pointers in Parametrized-Borg. This repository now owns the implementation
 under [scripts/native](../scripts/native/PROVENANCE.md), copied with provenance
 from reborn commit `83cf442a6bc6c1dec768cab2a1f22530c9caac1e`.
 
@@ -39,12 +39,12 @@ can still use the original native index format.
 
 ## Existing plans that should inform later work
 
-- [Reborn #153](https://github.com/diegoami/borg-reborn-rs/issues/153) specifies a
+- [Reborn #153](https://github.com/diegoami/Parametrized-Borg/issues/153) specifies a
   blind diagnosis/calibration pilot, candidate fixtures and missing evidence.
   It is a useful evaluation design, not proof that an automated analysis job
   already exists. This repository's current seven-case pass read the prior
   assessments, so it is explicitly **not** a blind calibration hit-rate study.
-- [Reborn #212](https://github.com/diegoami/borg-reborn-rs/issues/212) proposes
+- [Reborn #212](https://github.com/diegoami/Parametrized-Borg/issues/212) proposes
   timed and tactical errands, outcome criteria and a counterfactual runner.
   Its command layers and engine hooks are plans with preconditions/owner gates,
   not an existing callable facility to copy. If implemented, it could test
@@ -78,7 +78,7 @@ a non-object is malformed and excluded rather than crashing the scan.
 Reconciliation prints `SKIPPED: <run>: <reason>` for each exclusion, so strict
 marker parsing cannot silently hide a run.
 
-This is the natural-registry boundary for cemetery #5 / borg-reborn-rs #371.
+This is the natural-registry boundary for cemetery #5 / Parametrized-Borg #371.
 The P1 suite/report layer is documented in [synthetic-suite.md](synthetic-suite.md).
 No existing dossier is rewritten or promoted from a synthetic result.
 
@@ -104,6 +104,19 @@ reproduction status and build identity. A death
 already in the registry is a repeat. Raw logs stay in the zoo artifact, which
 the dossier's `raw_directory` names. Exact reruns of zoo dossiers use the zoo
 path of `rerun-death.py` (#59).
+
+Import each run once. The run page records `exported` for the deaths a run
+added and `repeat` for those the registry already held, so importing a run a
+second time rewrites its page with every death as a repeat. To redo a run,
+delete its page and the dossiers it exported, then import it once more.
+
+Deaths come from the Zoo `compare` workflow, whose runs carry the
+`deaths-*` artifacts. A run is imported when `runs/zoo-*-<run id>/` exists. A
+run whose artifacts hold no bundles prints `no death bundles` and writes
+nothing. An experiment's arms replay the same seeds, so a later run can hold
+many repeats of an earlier one. A continuation of a saved life (for example
+`reborn-trackp-9f319641-continue-6m`) yields its own dossier, which remains a
+result of the original life and not an independent sample.
 
 ### Animate a zoo death's last turns
 

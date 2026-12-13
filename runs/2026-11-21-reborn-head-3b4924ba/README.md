@@ -1,4 +1,4 @@
-# borg-reborn-rs main 3b4924ba: every death of classes-1800
+# Parametrized-Borg main 3b4924ba: every death of classes-1800
 
 **Report with each death's last recorded screens:** https://claude.ai/artifact/SPjLaJ4Z8BeBQp2qQr4BwF
 

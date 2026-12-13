@@ -5,7 +5,7 @@ on:
       program:
         description: Borg project
         type: choice
-        options: [borg-rs, borg-reborn-rs]
+        options: [borg-rs, Parametrized-Borg]
         required: true
       ref:
         description: 'Version: full commit SHA recommended (tag/branch resolved once)'

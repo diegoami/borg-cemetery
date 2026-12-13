@@ -32,14 +32,14 @@ radius 10. In the accepted check, 87 samples had a ring at or inside
 that radius, and 13 lacked a ring in the retained frame. The current
 goal was already escape. These are distances in a prior frame. They
 give no verified candidate beyond radius 10 and leave the semantics
-for a missing or stale ring open. [Mixed landing issue](https://github.com/diegoami/borg-reborn-rs/issues/1116)
+for a missing or stale ring open. [Mixed landing issue](https://github.com/diegoami/Parametrized-Borg/issues/1116)
 
 ## Warrior
 
 The two arms produced the same keys through death. The emergency landing
 checks that the local mixed observer captured were already 100/100
 scary in both arms. The veto toggle left this decision unchanged.
-[Phase Door switch issue](https://github.com/diegoami/borg-reborn-rs/issues/1073)
+[Phase Door switch issue](https://github.com/diegoami/Parametrized-Borg/issues/1073)
 
 ## Reproduce
 

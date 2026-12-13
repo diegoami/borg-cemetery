@@ -7,10 +7,10 @@ point-blank penalty, and does it live? The death is
 [D-c4a44a562f58](../../deaths/D-c4a44a562f58a485219d0d93ee1cb7cc9112a58e079dda4045ff16ca1b776985/README.md)
 (runs/2026-11-22-fastfrag-stats-ban, borg-cemetery#109). The setting is
 `attack_arrow_point_blank_divisor`, set per class by
-[borg-reborn-rs#485](https://github.com/diegoami/borg-reborn-rs/issues/485).
+[Parametrized-Borg#485](https://github.com/diegoami/Parametrized-Borg/issues/485).
 
 **One start, one game per arm.** This is an anecdote, not a rate
-(borg-reborn-rs RULES 14, 20). Any general statement below is a hypothesis for a borg-zoo
+(Parametrized-Borg RULES 14, 20). Any general statement below is a hypothesis for a borg-zoo
 request.
 
 ## Answer
@@ -187,7 +187,7 @@ not investigated.
 ## Track-p (e2d8919e)
 
 Added after the owner's follow-up ("Main was many commits behind ... repeat on
-track-p"). The build is borg-reborn-rs `e2d8919e8aa314b8a3622b90bf0b1be7958bdfd4`, source
+track-p"). The build is Parametrized-Borg `e2d8919e8aa314b8a3622b90bf0b1be7958bdfd4`, source
 hash `453451d4b8a44259…`. `harness/borg.txt` sha256 is `e4bd2b87…`; its run copy hashes
 `3c0c9d8b…`. Smoke is 3/3 identical to `smoke-borg-rs`.
 
@@ -238,7 +238,7 @@ higher. Per-attack rows: [data/attacks-trackp-A.tsv](data/attacks-trackp-A.tsv),
 ## Would shooting the crow have saved it? (7f8c6b80, a scratch probe)
 
 Added at the owner's request. The probe lives in a scratch build of 7f8c6b80 and is not
-committed to borg-reborn-rs: [probe-7f8c6b80.diff](probe-7f8c6b80.diff). It adds two
+committed to Parametrized-Borg: [probe-7f8c6b80.diff](probe-7f8c6b80.diff). It adds two
 things to `focused_attack_ranked`:
 - a note with each focused candidate's rating, which does not change play: with the probe
   built and its switch unset, the keys are the death's, `b9e7f2f8…`;
@@ -305,7 +305,7 @@ it. Not measured.
    (melee against arrows by HP per turn), not this divisor. On the death game the planner
    rated the Main Gauche at 5.0 HP per turn against a 10-11 HP crow. Any such change is
    code, not a setting, and is outside this study.
-   - [borg-reborn-rs#870](https://github.com/diegoami/borg-reborn-rs/issues/870) (a
+   - [Parametrized-Borg#870](https://github.com/diegoami/Parametrized-Borg/issues/870) (a
      separate point-blank divisor for thrown oil) is merged on track-p and shipped at 1.
      Its `borg.txt` comment says "Attack on sight already bypasses it", the same as
      the arrow divisor.
