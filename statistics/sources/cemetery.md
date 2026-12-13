@@ -4,13 +4,13 @@ Curated dossiers retained in this checkout.
 
 Recomputed from `deaths/D*/record.json` and accompanying identity/summary/assessment files in this checkout.
 
-Input inventory SHA-256: `8d7c02c7940b531c5316b30eb9cde4a52b3aa381697d91e024d3d8c673683fde`.
+Input inventory SHA-256: `22fdd529be89bdb44bb0be95deccbc876465c889b45889c3ba749f3a4e57c896`.
 
 The companion snapshot for an external source retains normalized statistical fields and per-file hashes, not raw logs, saves or executables. Unknown seeds are not replaced by requested seed values.
 
 | Cause | Dossiers |
 | --- | --- |
-| a crow | 44 |
+| a crow | 46 |
 | poison | 42 |
 | a wild cat | 30 |
 | a soldier | 27 |
@@ -81,9 +81,9 @@ Among retained death dossiers only; no comparison of survival performance is imp
 
 | Metric | Known records | Minimum | Median | Mean | Maximum |
 | --- | --- | --- | --- | --- | --- |
-| turn | 396 | 160 | 16728 | 125172.49 | 5771896 |
-| depth | 366 | 0 | 1 | 1.80 | 20 |
-| level | 366 | 1 | 3 | 3.85 | 31 |
+| turn | 398 | 160 | 16513.5 | 124550.54 | 5771896 |
+| depth | 368 | 0 | 1 | 1.79 | 20 |
+| level | 368 | 1 | 2.5 | 3.83 | 31 |
 
 ## Characters
 
@@ -135,6 +135,7 @@ Among retained death dossiers only; no comparison of survival performance is imp
 | Elf Priest | 3 |
 | High-Elf Ranger | 3 |
 | Kobold Mage | 3 |
+| Hobbit Mage | 3 |
 | Elf Paladin | 3 |
 | Kobold Ranger | 3 |
 | Dunadan Blackguard | 3 |
@@ -190,7 +191,6 @@ Among retained death dossiers only; no comparison of survival performance is imp
 | Measure Kobold Mage | 1 |
 | Measure Half-Orc Mage | 1 |
 | Measure High-Elf Paladin | 1 |
-| Hobbit Mage | 1 |
 | Dwarf Priest | 1 |
 | Dwarf Druid | 1 |
 | Half-Orc Druid | 1 |
