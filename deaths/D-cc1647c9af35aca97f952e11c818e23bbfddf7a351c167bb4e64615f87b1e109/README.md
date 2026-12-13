@@ -10,7 +10,7 @@ Published alias: `D-cc1647c9af35aca97f952e11c818e23bbfddf7a351c167bb4e64615f87b1
 | --- | --- |
 | Cause | a wild cat |
 | Death turn | 1728 |
-| Program version | [6bac5b6fdc69d8b911cc73a1f4172c1091f21cf6](https://github.com/diegoami/borg-reborn-rs/commit/6bac5b6fdc69d8b911cc73a1f4172c1091f21cf6) |
+| Program version | [6bac5b6fdc69d8b911cc73a1f4172c1091f21cf6](https://github.com/diegoami/Parametrized-Borg/commit/6bac5b6fdc69d8b911cc73a1f4172c1091f21cf6) |
 
 ## Build, watch or play
 

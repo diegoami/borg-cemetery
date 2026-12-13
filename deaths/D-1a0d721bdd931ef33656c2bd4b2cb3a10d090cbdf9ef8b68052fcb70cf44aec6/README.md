@@ -10,7 +10,7 @@ Published alias: `D-1a0d721bdd931ef33656c2bd4b2cb3a10d090cbdf9ef8b68052fcb70cf44
 | --- | --- |
 | Cause | poison |
 | Death turn | 75920 |
-| Program version | [6bac5b6fdc69d8b911cc73a1f4172c1091f21cf6](https://github.com/diegoami/borg-reborn-rs/commit/6bac5b6fdc69d8b911cc73a1f4172c1091f21cf6) |
+| Program version | [6bac5b6fdc69d8b911cc73a1f4172c1091f21cf6](https://github.com/diegoami/Parametrized-Borg/commit/6bac5b6fdc69d8b911cc73a1f4172c1091f21cf6) |
 
 ## Build, watch or play
 
